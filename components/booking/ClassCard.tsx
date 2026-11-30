@@ -56,9 +56,9 @@ export function ClassCard({
             <h3 className="mt-0.5 font-display text-h2 font-medium text-neutral-ink">
               {name}
             </h3>
-            {isSpecial && specialPriceTHB && (
+            {isSpecial && (
               <span className="mt-0.5 font-sans text-caption font-medium text-primary-700">
-                ✨ Special · ฿{specialPriceTHB.toLocaleString()}
+                ✨ Special · {specialPriceTHB ? `฿${specialPriceTHB.toLocaleString()}` : "Contact admin"}
               </span>
             )}
           </div>
@@ -91,6 +91,12 @@ export function ClassCard({
           <Button size="sm" variant="secondary" disabled>
             Checking…
           </Button>
+        ) : isSpecial && !isBooked && !isFull && !specialPriceTHB ? (
+          <Link href="/contact">
+            <Button size="sm" variant="primary">
+              Contact admin
+            </Button>
+          </Link>
         ) : isSpecial && !isBooked && !isFull ? (
           <Link href={`/book/${occurrence.id}/pay`}>
             <Button size="sm" variant="primary">

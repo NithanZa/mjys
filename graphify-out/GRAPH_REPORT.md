@@ -1,17 +1,17 @@
-# Graph Report - mjys  (2026-11-29)
+# Graph Report - mjys  (2026-11-30)
 
 ## Corpus Check
-- 398 files · ~1,159,725 words
+- 399 files · ~244,674 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: .csv 2, .example 1, (none) 1)
 
 ## Summary
-- 3586 nodes · 5956 edges · 159 communities (119 shown, 40 thin omitted)
+- 3598 nodes · 6014 edges · 162 communities (122 shown, 40 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 190 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7948640d`
+- Built from commit: `b7c55d43`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,7 +22,7 @@
 - Prisma Package Model
 - Prisma ClassOccurrence Model
 - Prisma Attendance Model
-- ui/index.ts
+- cn.ts
 - Prisma PackageOffer Model
 - Prisma MemberMilestone Model
 - Prisma MemberToyPart Model
@@ -30,36 +30,36 @@
 - Prisma Instructor Model
 - Prisma ToyPart Model
 - Prisma Milestone Model
-- Card
+- [occurrenceId]/pay/page.tsx
 - Prisma CLI Skill
 - Admin Layout & Typography
 - Prisma Common Input Types
 - Prisma HomeBanner Model
 - Prisma HomeContent Model
 - Member Profile & Login
-- Package Purchase Flow
+- next
 - Supabase Auth & API Keys Guides
 - Auth API Routes
 - Home Page & Rewards
 - Agent Instructions & Home Plans
-- RecentActivityList.tsx
+- purchases.ts
 - Thai Calendar & Bottom Nav
 - Admin Auth Routes
-- bookings/route.ts
-- Home Banner Upload API
+- admin-auth.ts
+- upload-avatar/route.ts
 - About Page Tabs
 - package.json Metadata
 - Prisma Browser Namespace
 - Prisma Database Setup Guides
 - Postgres Connection Limits
-- Admin Calendar & CSV Export
+- dates.ts
 - Row Level Security Plan
 - Runtime Dependencies
 - PrismaClient Instance API
 - Classes Overhaul Plan
 - Banner Cards Plan
 - Paid Special-Class Cancellation
-- Member Request Auth & Upload
+- member-request.ts
 - MVP Schedule & Home Plans
 - MVP Foundation & Brand
 - mock/packages.ts
@@ -83,13 +83,13 @@
 - ToyPart Delegate
 - Prisma Filters & Full-Text
 - Member QR Check-in
-- PHASE 3: Member Special-Class Payment Experience
-- Purchases & Slip Upload Plan
-- LIFF Login Auth
+- PendingPurchase (Prisma model / table)
+- browser.ts
+- provider.tsx
 - ClassCard.tsx
 - Yoga Quote Cards
-- Date Strip & Inline Calendar
-- Dev Dependencies
+- members/[id]/route.ts
+- eslint.config.mjs
 - Pricing & Payment Images
 - Prisma Query Options
 - Package Revamp Overview
@@ -108,10 +108,10 @@
 - Postgres Privileges & RLS
 - LINE LIFF Skill
 - Prisma Client Class Runtime
-- Client Preferences Cache
+- client-preferences.ts
 - Workshop & Welcome Images
 - RLS Performance & Security
-- XLSX Export Route
+- db.ts
 - Instructors API & About Revamp
 - pg
 - Package Revamp Testing
@@ -119,7 +119,7 @@
 - Prisma Relation Queries
 - Prisma Raw Queries
 - Dev Member Route
-- Classes Client API
+- [occurrenceId]/page.tsx
 - Calendar Sheet
 - Party & Anniversary Stickers
 - Prisma Model Queries
@@ -144,7 +144,7 @@
 - MemberMilestone Fluent Client
 - MemberToyPart Fluent Client
 - PackageOffer Fluent Client
-- Class Intensity Levels
+- home-banners/[id]/route.ts
 - Deadlocks & Short Transactions
 - Postgres Data Types
 - MVP Packages & PromptPay
@@ -156,6 +156,7 @@
 - Tiger Image Catalog
 - Vacuum & Statistics
 - Primary Key Strategy
+- xlsx/route.ts
 - HomeBanner Fluent Client
 - HomeContent Fluent Client
 - Cursor Pagination
@@ -164,40 +165,42 @@
 - Covering Indexes
 - Partial Indexes
 - Lowercase Identifiers
-- pnpm Workspace
+- allowBuilds
 - PostCSS Config
 - Next.js File/Globe Icons
 - Vercel/Window Icons
 - Project README
 - Table Partitioning
 - Next.js Wordmark
-- privacy/page.tsx
-- Card.tsx
+- api/classes/route.ts
+- scanner/page.tsx
 - Apply Principle of Least Privilege
+- intensity.ts
+- admin/auth/logout/route.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 135 edges
-2. `next` - 95 edges
+2. `next` - 96 edges
 3. `Card()` - 67 edges
-4. `verifyAdmin()` - 63 edges
-5. `lucide-react` - 61 edges
-6. `react` - 60 edges
+4. `verifyAdmin()` - 65 edges
+5. `lucide-react` - 62 edges
+6. `react` - 61 edges
 7. `Button` - 55 edges
 8. `prisma` - 37 edges
 9. `expireCacheTags()` - 31 edges
-10. `Badge()` - 29 edges
+10. `date-fns` - 30 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `NEXT_PUBLIC_LIFF_ID Public vs Server-Only LINE Secrets` --semantically_similar_to--> `Never Expose service_role/Secret Key in Public Clients`  [INFERRED] [semantically similar]
   .devin/skills/line-liff/SKILL.md → .agents/skills/supabase/SKILL.md
 - `GET()` --calls--> `verifyAdmin()`  [EXTRACTED]
-  app/api/admin/members/affinity/route.ts → lib/admin-auth.ts
+  app/api/admin/classes/[id]/roster/route.ts → lib/admin-auth.ts
 - `GET()` --calls--> `verifyAdmin()`  [EXTRACTED]
-  app/api/admin/members/stats/route.ts → lib/admin-auth.ts
-- `proxy()` --calls--> `isAdminSessionToken()`  [EXTRACTED]
-  proxy.ts → lib/admin-auth.ts
-- `/admin/pricing PackageOffer Editor` --conceptually_related_to--> `TigerPromoCard (/api/home-banners)`  [AMBIGUOUS]
-  docs/archived-plans/archive-26-08-26/admin-dashboard/04-promotions-slips.md → AGENTS.md
+  app/api/admin/members/affinity/route.ts → lib/admin-auth.ts
+- `POST()` --calls--> `verifyAdmin()`  [EXTRACTED]
+  app/api/admin/members/bulk-grant/route.ts → lib/admin-auth.ts
+- `GET()` --calls--> `verifyAdmin()`  [EXTRACTED]
+  app/api/admin/members/export/route.ts → lib/admin-auth.ts
 
 ## Import Cycles
 - None detected.
@@ -232,11 +235,11 @@
 - **Mitr Journey Tiger Mascot Asset Family (stickers, signage, parking poster)** — public_tigers_line_album_tiger_260719_2, public_tigers_line_album_tiger_260719_3, public_tigers_line_album_tiger_260719_4, public_tigers_line_album_tiger_260719_5, public_tigers_line_album_tiger_260719_6, public_tigers_line_album_tiger_260719_3_mitr_journey_tiger_mascot [INFERRED 0.95]
 - **LINE Album Tiger Mascot Sticker Sheets (260719)** — public_tigers_line_album_tiger_260719_7, public_tigers_line_album_tiger_260719_8, public_tigers_line_album_tiger_260719_9, public_tigers_line_album_tiger_260719_7_tiger_mascot [INFERRED 0.95]
 
-## Communities (159 total, 40 thin omitted)
+## Communities (162 total, 40 thin omitted)
 
 ### Community 0 - "Prisma Namespace Internals"
 Cohesion: 0.01
-Nodes (137): AnyNull, Args, At, AtLeast, AtLoose, AtStrict, AttendanceScalarFieldEnum, BatchPayload (+129 more)
+Nodes (139): AnyNull, Args, At, AtLeast, AtLoose, AtStrict, AttendanceScalarFieldEnum, BatchPayload (+131 more)
 
 ### Community 1 - "Prisma Member Model"
 Cohesion: 0.02
@@ -258,9 +261,9 @@ Nodes (107): AggregateClassOccurrence, ClassOccurrence$attendancesArgs, ClassOcc
 Cohesion: 0.02
 Nodes (106): AggregateAttendance, Attendance$consumedPackageArgs, AttendanceAggregateArgs, AttendanceCountAggregateInputType, AttendanceCountAggregateOutputType, AttendanceCountArgs, AttendanceCountOrderByAggregateInput, AttendanceCreateArgs (+98 more)
 
-### Community 6 - "ui/index.ts"
-Cohesion: 0.04
-Nodes (65): AdminBannersPage(), handleCropConfirm(), getCroppedImg(), HomeBanner, AdminCalendarPage(), Instructor, Occurrence, RosterItem (+57 more)
+### Community 6 - "cn.ts"
+Cohesion: 0.11
+Nodes (17): Edge, SafeArea(), SafeAreaProps, Section(), SectionProps, TopBarProps, BadgeProps, Tone (+9 more)
 
 ### Community 7 - "Prisma PackageOffer Model"
 Cohesion: 0.02
@@ -275,8 +278,8 @@ Cohesion: 0.02
 Nodes (88): AggregateMemberToyPart, GetMemberToyPartAggregateType, GetMemberToyPartGroupByPayload, MemberToyPartAggregateArgs, MemberToyPartCountAggregateInputType, MemberToyPartCountAggregateOutputType, MemberToyPartCountArgs, MemberToyPartCountOrderByAggregateInput (+80 more)
 
 ### Community 10 - "Admin API Routes"
-Cohesion: 0.07
-Nodes (55): dynamic, GET(), dynamic, GET(), DELETE(), dynamic, PATCH(), dynamic (+47 more)
+Cohesion: 0.09
+Nodes (37): DELETE(), dynamic, PATCH(), dynamic, INTENSITIES, POST(), REQUIRED_HEADERS, dynamic (+29 more)
 
 ### Community 11 - "Prisma Instructor Model"
 Cohesion: 0.03
@@ -290,9 +293,9 @@ Nodes (76): AggregateToyPart, GetToyPartAggregateType, GetToyPartGroupByPayload,
 Cohesion: 0.03
 Nodes (70): AggregateMilestone, GetMilestoneAggregateType, GetMilestoneGroupByPayload, Milestone$memberMilestonesArgs, MilestoneAggregateArgs, MilestoneCountAggregateInputType, MilestoneCountAggregateOutputType, MilestoneCountArgs (+62 more)
 
-### Community 14 - "Card"
+### Community 14 - "[occurrenceId]/pay/page.tsx"
 Cohesion: 0.15
-Nodes (29): ClassDetailPage(), ClassDetailPageProps, buildQrPayload(), PayPageProps, SpecialClassPayPage(), handleSubmit(), uploadSlip(), dynamic (+21 more)
+Nodes (16): buildQrPayload(), PayPageProps, SpecialClassPayPage(), handleSubmit(), uploadSlip(), dynamic, InstructorDetailPage(), InstructorDetailPageProps (+8 more)
 
 ### Community 15 - "Prisma CLI Skill"
 Cohesion: 0.06
@@ -300,7 +303,7 @@ Nodes (58): Pipe migrate diff --script into db execute --stdin, prisma db execut
 
 ### Community 16 - "Admin Layout & Typography"
 Cohesion: 0.08
-Nodes (36): AdminLayout(), InstructorCard(), InstructorGrid(), InstructorSkeleton(), ContactShortcut(), ContactShortcutProps, HeroCard(), HeroCardProps (+28 more)
+Nodes (41): AdminLayout(), containerVariants, HomePage(), itemVariants, ContactShortcut(), ContactShortcutProps, HeroCard(), HeroCardProps (+33 more)
 
 ### Community 17 - "Prisma Common Input Types"
 Cohesion: 0.03
@@ -315,60 +318,60 @@ Cohesion: 0.04
 Nodes (52): AggregateHomeContent, GetHomeContentAggregateType, GetHomeContentGroupByPayload, HomeContentAggregateArgs, HomeContentCountAggregateInputType, HomeContentCountAggregateOutputType, HomeContentCountArgs, HomeContentCountOrderByAggregateInput (+44 more)
 
 ### Community 20 - "Member Profile & Login"
-Cohesion: 0.09
-Nodes (32): CELEBRATION_MESSAGES, ProfilePage(), CelebrationToast(), CelebrationToastProps, ClassCountSlider(), ClassCountSliderProps, LevelBadge(), LevelBadgeProps (+24 more)
+Cohesion: 0.07
+Nodes (46): MyClassesPage(), CELEBRATION_MESSAGES, ProfilePage(), TopBar(), CelebrationToast(), CelebrationToastProps, ClassCountSlider(), ClassCountSliderProps (+38 more)
 
-### Community 21 - "Package Purchase Flow"
-Cohesion: 0.08
-Nodes (39): buildStubQrPayload(), PayPage(), PayPageProps, PromotionPage(), RemainingClassesStrip(), RemainingClassesStripProps, PackageCard(), PackageCardProps (+31 more)
+### Community 21 - "next"
+Cohesion: 0.04
+Nodes (62): AdminBannersPage(), handleCropConfirm(), getCroppedImg(), HomeBanner, AdminCalendarPage(), Instructor, MemberSearchResult, Occurrence (+54 more)
 
 ### Community 22 - "Supabase Auth & API Keys Guides"
 Cohesion: 0.08
 Nodes (32): Supabase Password-based Auth Guide, /auth/confirm Token Exchange Endpoint, Email Templates with TokenHash, Mailpit local email capture, Redirect URLs configuration, supabase.auth.resetPasswordForEmail(), supabase.auth.signUp(), supabase.auth.updateUser() (password change, currentPassword) (+24 more)
 
 ### Community 23 - "Auth API Routes"
-Cohesion: 0.11
-Nodes (37): ForgotPasswordSchema, POST(), LoginSchema, POST(), POST(), ResendSchema, POST(), ResetPasswordSchema (+29 more)
+Cohesion: 0.12
+Nodes (32): ForgotPasswordSchema, POST(), LoginSchema, POST(), POST(), ResendSchema, POST(), ResetPasswordSchema (+24 more)
 
 ### Community 24 - "Home Page & Rewards"
-Cohesion: 0.14
-Nodes (23): containerVariants, HomePage(), itemVariants, MilestoneCardProps, MilestoneCelebrationCard(), MilestoneCelebrationCardProps, ToyGrid(), ToyGridProps (+15 more)
+Cohesion: 0.18
+Nodes (19): CollectionPage(), MilestoneCard(), MilestoneCardProps, MilestoneCelebrationCardProps, ToyGrid(), ToyGridProps, ICONS, ToySlot() (+11 more)
 
 ### Community 25 - "Agent Instructions & Home Plans"
 Cohesion: 0.08
 Nodes (31): AGENTS.md Agent Instructions, Home Page Assets Conventions, Home Page Rendering Order, MilestoneCelebrationCard, TigerPromoCard (/api/home-banners), WorkshopPromo (auto-hiding time-bound promo), Admin Portal Overview (MiTR Journey Yoga Studio), Purchase -> Slip Review -> On-Day Check-In Workflow (+23 more)
 
-### Community 26 - "RecentActivityList.tsx"
-Cohesion: 0.12
-Nodes (17): deriveStats(), StatsRow(), StatsRowProps, StatTile(), StatTileProps, RecentActivityListProps, statusLabel, statusTone (+9 more)
+### Community 26 - "purchases.ts"
+Cohesion: 0.08
+Nodes (37): buildStubQrPayload(), PayPage(), PayPageProps, PromotionPage(), RemainingClassesStrip(), RemainingClassesStripProps, PackageCard(), PackageCardProps (+29 more)
 
 ### Community 27 - "Thai Calendar & Bottom Nav"
-Cohesion: 0.12
-Nodes (25): ThaiCalendarCard(), ThaiCalendarCardProps, app/(shell)/page.tsx home page, Sawasdee, [Name]! greeting fallback, Thai festival calendar windows (UTC+7, 3-day grace), ThaiCalendarCard, ThaiFestival interface, Tiger asset mapping (public/tigers) (+17 more)
+Cohesion: 0.13
+Nodes (23): app/(shell)/page.tsx home page, Sawasdee, [Name]! greeting fallback, Thai festival calendar windows (UTC+7, 3-day grace), ThaiCalendarCard, ThaiFestival interface, Tiger asset mapping (public/tigers), FEATURE: Tiger-themed home page & bottom navbar redesign, TigerHeader (+15 more)
 
 ### Community 28 - "Admin Auth Routes"
-Cohesion: 0.08
-Nodes (19): dynamic, ClassTimeAffinity, dynamic, GET(), InstructorAffinity, MemberAffinity, dynamic, GET() (+11 more)
+Cohesion: 0.33
+Nodes (6): dynamic, GET(), dynamic, GET(), getCachedHomeBanners, getCachedPackageOffers
 
-### Community 29 - "bookings/route.ts"
+### Community 29 - "admin-auth.ts"
 Cohesion: 0.18
-Nodes (18): DELETE(), dynamic, PATCH(), checkRateLimit(), DELETE(), dynamic, GET(), jsonAuthError() (+10 more)
+Nodes (10): dynamic, GET(), ALLOWED_TYPES, dynamic, POST(), isAdminSessionToken(), BANNER_BUCKET, getBannerPublicUrl() (+2 more)
 
-### Community 30 - "Home Banner Upload API"
-Cohesion: 0.08
-Nodes (34): ALLOWED_TYPES, dynamic, POST(), dynamic, GET(), PATCH(), dynamic, GET() (+26 more)
+### Community 30 - "upload-avatar/route.ts"
+Cohesion: 0.15
+Nodes (19): ALLOWED_TYPES, dynamic, POST(), AvatarProps, Size, sizes, lib/supabase.ts service-role Supabase client, app/api/upload/route.ts (POST /api/upload) (+11 more)
 
 ### Community 31 - "About Page Tabs"
-Cohesion: 0.15
-Nodes (20): AboutPage(), AboutTab, AboutTabs(), AboutTabsProps, TabDef, TABS, ContactForm(), MapEmbed() (+12 more)
+Cohesion: 0.14
+Nodes (22): AboutPage(), AboutTab, AboutTabs(), AboutTabsProps, TabDef, TABS, ContactForm(), InstructorGridProps (+14 more)
 
 ### Community 32 - "package.json Metadata"
-Cohesion: 0.07
-Nodes (27): eslintConfig, name, prisma, seed, private, version, clsx, eslint (+19 more)
+Cohesion: 0.11
+Nodes (24): devDependencies, tailwindcss@^4, @tailwindcss/postcss@^4, tsx@^4.22.4, @types/node@^20, @types/papaparse@^5.5.2, @types/pg@^8.20.0, @types/react@^19 (+16 more)
 
 ### Community 33 - "Prisma Browser Namespace"
-Cohesion: 0.05
-Nodes (39): Attendance, ClassOccurrence, $Enums, HomeBanner, HomeContent, Instructor, Member, MemberMilestone (+31 more)
+Cohesion: 0.07
+Nodes (27): AnyNull, AttendanceScalarFieldEnum, ClassOccurrenceScalarFieldEnum, DbNull, Decimal, HomeBannerScalarFieldEnum, HomeContentScalarFieldEnum, InstructorScalarFieldEnum (+19 more)
 
 ### Community 34 - "Prisma Database Setup Guides"
 Cohesion: 0.14
@@ -378,17 +381,17 @@ Nodes (24): CockroachDB Setup, MySQL Setup, @prisma/adapter-mariadb (PrismaMaria
 Cohesion: 0.10
 Nodes (25): max_connections setting, pg_stat_activity, Set Appropriate Connection Limits, work_mem setting, PgBouncer, Pool size formula (CPU cores * 2 + spindle_count), Use Connection Pooling for All Applications, Session pool mode (+17 more)
 
-### Community 36 - "Admin Calendar & CSV Export"
-Cohesion: 0.10
-Nodes (22): dynamic, GET(), CSV_HEADER, dynamic, escapeCsv(), GET(), dynamic, GET() (+14 more)
+### Community 36 - "dates.ts"
+Cohesion: 0.16
+Nodes (15): dynamic, GET(), CSV_HEADER, dynamic, escapeCsv(), GET(), dynamic, MembersStats (+7 more)
 
 ### Community 37 - "Row Level Security Plan"
-Cohesion: 0.15
-Nodes (22): Dual LINE / standalone auth model, lib/db.ts Prisma client (postgres role), lib/standalone-auth.ts (mjys_sid signed cookie), FEATURE: Row Level Security Hardening, docs/guides/supabase-rls.md, Supabase Security Advisor (RLS Disabled in Public lint), RLS table classification (sensitive vs public read), ClassTemplate (Prisma model / table) (+14 more)
+Cohesion: 0.14
+Nodes (23): Dual LINE / standalone auth model, lib/db.ts Prisma client (postgres role), lib/standalone-auth.ts (mjys_sid signed cookie), FEATURE: Row Level Security Hardening, docs/guides/supabase-rls.md, Supabase Security Advisor (RLS Disabled in Public lint), RLS table classification (sensitive vs public read), ClassTemplate (Prisma model / table) (+15 more)
 
 ### Community 38 - "Runtime Dependencies"
-Cohesion: 0.08
-Nodes (25): dependencies, clsx, date-fns, date-fns-tz, exceljs, html5-qrcode, jose, @line/liff (+17 more)
+Cohesion: 0.07
+Nodes (29): dependencies, clsx@^2.1.1, date-fns@^4.3.0, date-fns-tz@^3.2.0, html5-qrcode@^2.3.8, @line/liff@2.31.2, lucide-react@^1.16.0, motion@^12.40.0 (+21 more)
 
 ### Community 40 - "Classes Overhaul Plan"
 Cohesion: 0.14
@@ -402,9 +405,9 @@ Nodes (19): Internal and External Banner Links, sortOrder and isActive Banner Co
 Cohesion: 0.16
 Nodes (15): /contact Contact Us page, FEATURE: Paid Special-Class Cancellation & Refund Contact, PHASE 1: Booking Classification & Data Access, Paid special-class booking classification, PAID_SPECIAL_CANCELLATION_CONTACT_STUDIO error code, ClassCard component, PHASE 2: Member Cancellation Contact Flow, PaidSpecialClassContactModal (+7 more)
 
-### Community 43 - "Member Request Auth & Upload"
-Cohesion: 0.17
-Nodes (12): GET(), POST(), ALLOWED_TYPES, dynamic, POST(), authenticateRequest(), AuthFailure, AuthResult (+4 more)
+### Community 43 - "member-request.ts"
+Cohesion: 0.12
+Nodes (19): DELETE(), DELETE(), dynamic, GET(), POST(), ALLOWED_TYPES, dynamic, POST() (+11 more)
 
 ### Community 44 - "MVP Schedule & Home Plans"
 Cohesion: 0.12
@@ -423,56 +426,56 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 48 - "Book Page & Class Range Cache"
-Cohesion: 0.22
-Nodes (16): BookPage(), PaidSpecialClassContactModal(), useBookings(), classMonthKey(), classMonthRange(), classNavigationRange(), ClassRange, defaultClassMonthKeys() (+8 more)
+Cohesion: 0.19
+Nodes (18): BookPage(), classMonthKey(), classMonthRange(), classNavigationRange(), ClassRange, defaultClassMonthKeys(), defaultClassRange(), ClassOccurrenceBase (+10 more)
 
 ### Community 49 - "Banner Storage Plan"
 Cohesion: 0.16
 Nodes (17): Editable Home Banner Cards Overview, Supabase banners Bucket (Public), Staff Directory Precedent, extractBannerPath, getBannerPublicUrl, Phase 2: Banner Backend API, Admin Home Banners CRUD API, POST /api/admin/home-banners/upload (+9 more)
 
 ### Community 50 - "Staff Directory Plan"
-Cohesion: 0.18
-Nodes (15): ClassOccurrence (Prisma model / table), Instructor (Prisma model / table), FEATURE: Admin Staff Directory, GET /api/instructors, /instructors/[slug] detail page, InstructorGrid (/about page), verifyAdmin (lib/admin-auth.ts), next.config.ts images.remotePatterns (Supabase host) (+7 more)
+Cohesion: 0.19
+Nodes (14): ClassOccurrence (Prisma model / table), Instructor (Prisma model / table), FEATURE: Admin Staff Directory, GET /api/instructors, /instructors/[slug] detail page, InstructorGrid (/about page), verifyAdmin (lib/admin-auth.ts), app/api/admin/staff/route.ts (GET/POST) (+6 more)
 
 ### Community 51 - "Prisma Client Exports"
-Cohesion: 0.11
-Nodes (14): Attendance, ClassOccurrence, $Enums, HomeBanner, HomeContent, Instructor, Member, MemberMilestone (+6 more)
+Cohesion: 0.12
+Nodes (13): Attendance, ClassOccurrence, $Enums, HomeBanner, HomeContent, Instructor, MemberMilestone, MemberToyPart (+5 more)
 
 ### Community 65 - "Prisma Filters & Full-Text"
 Cohesion: 0.16
 Nodes (16): Filter Conditions and Operators, Array Field Filters (has/hasSome/hasEvery/isEmpty), Prisma Full-Text Search (@@fulltext search), JSON Path Filters, Logical Operators (AND/OR/NOT), String Filters (contains/startsWith/endsWith, mode insensitive), Advanced Features (advanced) section, Postgres Rule Reference Template (+8 more)
 
 ### Community 66 - "Member QR Check-in"
-Cohesion: 0.25
-Nodes (8): dynamic, GET(), decodeMemberPass(), encodeMemberPass(), encodeMemberPassSecure(), fromBase64Url(), MemberPassPayload, toBase64Url()
-
-### Community 67 - "PHASE 3: Member Special-Class Payment Experience"
-Cohesion: 0.17
-Nodes (14): Package (Prisma model / table), FEATURE: Separate Paid Special-Class Admission, ClassOccurrence.specialPriceTHB, Booking transaction branch on isSpecial, Special-class cancellation manual refund list, PHASE 3: Member Special-Class Payment Experience, OccurrenceView type, Special-class state & CTA matrix (+6 more)
-
-### Community 68 - "Purchases & Slip Upload Plan"
 Cohesion: 0.18
-Nodes (10): PackageOffer (Prisma model / table), PendingPurchase (Prisma model / table), PendingPurchase.proofImageUrl, Member slip-upload and staff approval workflow, PurchaseKind enum (PACKAGE, SPECIAL_CLASS), PHASE 1: Schema & Migration (special class), /api/admin/purchases, /api/purchases (POST/GET/PATCH) (+2 more)
+Nodes (12): dynamic, POST(), dynamic, GET(), newlyCrossedThresholds(), decodeMemberPass(), decodeMemberPassSecure(), encodeMemberPass() (+4 more)
 
-### Community 69 - "LIFF Login Auth"
-Cohesion: 0.27
-Nodes (11): CALLBACK_PARAMS, getFreshIdToken(), getLiffLoginRedirectUri(), startLiffLogin(), startServerSession(), initLiff(), LiffContext, LiffContextValue (+3 more)
+### Community 67 - "PendingPurchase (Prisma model / table)"
+Cohesion: 0.10
+Nodes (25): Package (Prisma model / table), PendingPurchase (Prisma model / table), getSignedSlipUrl, PendingPurchase.proofImageUrl, FEATURE: Separate Paid Special-Class Admission, Member slip-upload and staff approval workflow, PurchaseKind enum (PACKAGE, SPECIAL_CLASS), PHASE 1: Schema & Migration (special class) (+17 more)
+
+### Community 68 - "browser.ts"
+Cohesion: 0.13
+Nodes (14): Attendance, ClassOccurrence, $Enums, HomeBanner, HomeContent, Instructor, Member, MemberMilestone (+6 more)
+
+### Community 69 - "provider.tsx"
+Cohesion: 0.10
+Nodes (20): metadata, STUDIO, metadata, ContactPage(), ContactRow(), ContactRowProps, tones, CALLBACK_PARAMS (+12 more)
 
 ### Community 70 - "ClassCard.tsx"
-Cohesion: 0.35
-Nodes (8): BookButton(), BookButtonProps, ClassCard(), ClassCardProps, intensityTone, PaidSpecialClassContactModalProps, SlotsRemaining(), SlotsRemainingProps
+Cohesion: 0.30
+Nodes (10): BookButton(), BookButtonProps, ClassCard(), ClassCardProps, intensityTone, InlineCalendarProps, PaidSpecialClassContactModalProps, SlotsRemaining() (+2 more)
 
 ### Community 71 - "Yoga Quote Cards"
 Cohesion: 0.20
 Nodes (15): Quote: In yoga and in travel, getting lost is often how we find the most beautiful places (Anonymous), quote2.jpg - Handstand Tiger Quote Card, Mitr Journey Brand, Orange Tiger Mascot Figurine (yoga poses), Yoga as Journey / Travel Theme, Quote: Yoga is a dance between control and surrender, between pushing and letting go, quote3.jpg - Dancer Pose Tiger Quote Card, Joel Kramer (+7 more)
 
-### Community 72 - "Date Strip & Inline Calendar"
-Cohesion: 0.25
-Nodes (9): DateStrip(), DateStripProps, InlineCalendar(), InlineCalendarProps, WEEKDAYS, formatDayNumber(), formatTimeShort(), formatWeekday() (+1 more)
+### Community 72 - "members/[id]/route.ts"
+Cohesion: 0.13
+Nodes (24): dynamic, GET(), PATCH(), POST(), dynamic, GET(), checkRateLimit(), DELETE() (+16 more)
 
-### Community 73 - "Dev Dependencies"
-Cohesion: 0.14
-Nodes (14): devDependencies, dotenv, eslint, eslint-config-next, prisma, tailwindcss, @tailwindcss/postcss, tsx (+6 more)
+### Community 73 - "eslint.config.mjs"
+Cohesion: 0.33
+Nodes (5): eslintConfig, eslint@^9, eslint-config-next@16.2.6, eslint, eslint-config-next
 
 ### Community 74 - "Pricing & Payment Images"
 Cohesion: 0.19
@@ -487,8 +490,8 @@ Cohesion: 0.21
 Nodes (11): Package Revamp Overview, Package as dated lot of remaining classes, PackageOffer catalog (5/10/20/walk-in), PendingPurchase slip/grant ledger, Purchases stack (add a new lot), Special classes as separate paid admission, "N classes left" headline copy, Live paths (bookings, occurrence detail, remaining classes, QR) (+3 more)
 
 ### Community 77 - "Database Seed Script"
-Cohesion: 0.20
-Nodes (8): PrismaClient, adapter, CLASS_DATA, INSTRUCTORS, PACKAGE_OFFERS, pool, prisma, @prisma/adapter-pg
+Cohesion: 0.18
+Nodes (9): PrismaClient, @prisma/adapter-pg@^7.8.0, adapter, CLASS_DATA, INSTRUCTORS, PACKAGE_OFFERS, pool, prisma (+1 more)
 
 ### Community 78 - "Tiger Sticker Sheets"
 Cohesion: 0.18
@@ -499,12 +502,12 @@ Cohesion: 0.18
 Nodes (10): findUnique/findFirst/findMany (+OrThrow), Transactions, Isolation Levels (ReadUncommitted..Serializable), Sequential (Array) Transactions, Transaction Options (maxWait/timeout/isolationLevel), MongoDB Setup, db push instead of migrate (no migrations), Mapped _id ObjectId field requirement (+2 more)
 
 ### Community 80 - "(shell)/layout.tsx"
-Cohesion: 0.07
-Nodes (32): ContactPage(), ContactRow(), ContactRowProps, tones, isMemberOnly(), MEMBER_ONLY_ROUTES, ShellLayout(), ShellLayoutContent() (+24 more)
+Cohesion: 0.15
+Nodes (20): isMemberOnly(), MEMBER_ONLY_ROUTES, ShellLayout(), ShellLayoutContent(), SignInGate(), BottomNav(), BottomNavSpacer(), ImageNavItem (+12 more)
 
 ### Community 81 - "line-session.ts"
-Cohesion: 0.15
-Nodes (17): dynamic, dynamic, POST(), dynamic, POST(), clearLineSessionCookie(), COOKIE_OPTIONS, createLineSessionToken() (+9 more)
+Cohesion: 0.14
+Nodes (18): dynamic, dynamic, POST(), dynamic, POST(), clearLineSessionCookie(), COOKIE_OPTIONS, createLineSessionToken() (+10 more)
 
 ### Community 82 - "Package Revamp Booking"
 Cohesion: 0.20
@@ -527,8 +530,8 @@ Cohesion: 0.24
 Nodes (10): Temp Storage Phase 2: Server Cache for Classes and Instructors, lib/cache/tags.ts (CLASSES, INSTRUCTORS), Cache key [classes, fromIso, toIso], Expire CLASSES after booking/cancel, revalidateTag on admin class/staff writes, unstable_cache for /api/classes and /api/instructors (180s), Temp Storage Phase 3: Server Cache for Catalogs, package-offers / home-banners tagged cache (+2 more)
 
 ### Community 87 - "Mock Member Store"
-Cohesion: 0.29
-Nodes (10): Level, getServerSnapshot(), MockMember, newId(), readSnapshot(), subscribe(), useMockMember(), UseMockMemberResult (+2 more)
+Cohesion: 0.36
+Nodes (8): getServerSnapshot(), MockMember, newId(), readSnapshot(), subscribe(), useMockMember(), UseMockMemberResult, writeSnapshot()
 
 ### Community 88 - "Quote Collage & Brand Poster"
 Cohesion: 0.22
@@ -543,10 +546,10 @@ Cohesion: 0.27
 Nodes (6): getLiffId() Per-Environment LIFF IDs (LINE MINI App), initLiff() Singleton Helper, LIFF Next.js Debugging Checklist, LiffProvider / useLiff Context, LINE LIFF / LINE MINI App Skill for Next.js, LIFF Login and Profile Pattern
 
 ### Community 91 - "Prisma Client Class Runtime"
-Cohesion: 0.20
-Nodes (5): config, decodeBase64AsWasm(), LogOptions, PrismaClientConstructor, @prisma/client
+Cohesion: 0.22
+Nodes (4): config, decodeBase64AsWasm(), LogOptions, PrismaClientConstructor
 
-### Community 92 - "Client Preferences Cache"
+### Community 92 - "client-preferences.ts"
 Cohesion: 0.33
 Nodes (9): AdminCalendarPreferences, BookPreferences, isReasonableDate(), readAdminCalendarPreferences(), readBookPreferences(), readSessionValue(), writeAdminCalendarPreferences(), writeBookPreferences() (+1 more)
 
@@ -558,17 +561,17 @@ Nodes (10): Inversion Workshop (Sun 28 Jun 2026, 9.00-12.00, 1500 THB, Mitr Jour
 Cohesion: 0.25
 Nodes (4): private.is_team_member SECURITY DEFINER Helper, Optimize RLS Policies for Performance, Supabase Security Checklist, Views Bypass RLS (use security_invoker)
 
-### Community 95 - "XLSX Export Route"
-Cohesion: 0.25
-Nodes (6): BRAND, dynamic, GET(), HEADERS, intensityColors(), exceljs
+### Community 95 - "db.ts"
+Cohesion: 0.11
+Nodes (16): ClassTimeAffinity, dynamic, GET(), InstructorAffinity, MemberAffinity, dynamic, POST(), dynamic (+8 more)
 
 ### Community 96 - "Instructors API & About Revamp"
 Cohesion: 0.50
 Nodes (5): Client About Page Revamp Plan, AboutTabs with Phosphor Icons, InstructorGrid Card Redesign, GET /api/instructors (Instructor[]), motion/react Hover Animations
 
 ### Community 97 - "pg"
-Cohesion: 0.33
-Nodes (3): dotenv, pg, prisma
+Cohesion: 0.22
+Nodes (6): pg@^8.21.0, dotenv@^17.4.2, prisma@^7.8.0, dotenv, pg, prisma
 
 ### Community 98 - "Package Revamp Testing"
 Cohesion: 0.25
@@ -586,13 +589,13 @@ Nodes (7): Raw Queries, BigInt Result Handling (Postgres COUNT), $executeRaw, Pr
 Cohesion: 0.25
 Nodes (6): DELETE, dynamic, GET, PATCH, POST, PUT
 
-### Community 103 - "Classes Client API"
-Cohesion: 0.43
-Nodes (7): InstructorGridProps, ClassOccurrenceBase, fetchClasses(), OccurrenceView, OccurrenceWire, toOccurrenceView(), Instructor
+### Community 103 - "[occurrenceId]/page.tsx"
+Cohesion: 0.22
+Nodes (12): ClassDetailPage(), ClassDetailPageProps, PaidSpecialClassContactModal(), useBookings(), NONE_ADMISSION, SpecialAdmission, SpecialAdmissionStatus, useSpecialAdmission() (+4 more)
 
 ### Community 104 - "Calendar Sheet"
-Cohesion: 0.32
-Nodes (6): buildMonthCells(), CalendarSheet(), CalendarSheetProps, Cell, startOfDayLocal(), WEEKDAYS
+Cohesion: 0.21
+Nodes (11): buildMonthCells(), CalendarSheet(), CalendarSheetProps, Cell, startOfDayLocal(), WEEKDAYS, DateStrip(), DateStripProps (+3 more)
 
 ### Community 105 - "Party & Anniversary Stickers"
 Cohesion: 0.32
@@ -627,8 +630,8 @@ Cohesion: 0.43
 Nodes (7): Smaller Book fetch window instead of 2-year blob, Temp Storage Phase 1: Book Window and Lazy Load, InlineCalendar onVisibleMonthChange, Lazy month load via onVisibleMonthChange, Merge occurrences by id (Map), snappedClassWindow / snappedMonthRange helpers, STUDIO_TZ owns month boundaries
 
 ### Community 113 - "Prisma Enums"
-Cohesion: 0.29
-Nodes (6): AttendanceStatus, Level, PackageStatus, PackageType, PurchaseKind, PurchaseStatus
+Cohesion: 0.33
+Nodes (5): AttendanceStatus, Level, PackageType, PurchaseKind, PurchaseStatus
 
 ### Community 118 - "Tiger Yoga Mat Renders"
 Cohesion: 0.33
@@ -658,9 +661,9 @@ Nodes (6): data-semantic-theme Runtime Switch, MVP Phase 5: Rewards, History, Po
 Cohesion: 0.40
 Nodes (6): MVP Phase 2: Profile, LINE Auth & Membership, Member Model, localStorage Mock Member Store, Prisma 7 Driver Adapter (PrismaPg) on Supabase, LINE ID Token Verification, Extended Registration Form with ToC
 
-### Community 128 - "Class Intensity Levels"
-Cohesion: 0.40
-Nodes (5): INTENSITIES, Intensity, INTENSITY_LABELS, intensityLabel(), isIntensity()
+### Community 128 - "home-banners/[id]/route.ts"
+Cohesion: 0.26
+Nodes (10): DELETE(), dynamic, GET(), POST(), RosterError, DELETE(), dynamic, PATCH() (+2 more)
 
 ### Community 129 - "Deadlocks & Short Transactions"
 Cohesion: 0.40
@@ -690,6 +693,10 @@ Nodes (4): Tiger Image Contents, Individual tiger renders (11-16) and logo (17),
 Cohesion: 0.50
 Nodes (4): ANALYZE, Autovacuum scale factor tuning, pg_stat_user_tables, Maintain Table Statistics with VACUUM and ANALYZE
 
+### Community 140 - "xlsx/route.ts"
+Cohesion: 0.22
+Nodes (7): BRAND, dynamic, GET(), HEADERS, intensityColors(), exceljs@^4.4.0, exceljs
+
 ### Community 143 - "Cursor Pagination"
 Cohesion: 0.67
 Nodes (3): Keyset (cursor) pagination, OFFSET pagination, Use Cursor-Based Pagination Instead of OFFSET
@@ -698,17 +705,25 @@ Nodes (3): Keyset (cursor) pagination, OFFSET pagination, Use Cursor-Based Pagin
 Cohesion: 0.67
 Nodes (3): INSERT ... ON CONFLICT DO UPDATE, ON CONFLICT DO NOTHING (insert-or-ignore), Use UPSERT for Insert-or-Update Operations
 
-### Community 157 - "privacy/page.tsx"
-Cohesion: 0.24
-Nodes (5): metadata, STUDIO, metadata, HOME_CONTENT, HomeContent
+### Community 149 - "allowBuilds"
+Cohesion: 0.29
+Nodes (6): allowBuilds, esbuild, prisma, @prisma/engines, sharp, unrs-resolver
 
-### Community 158 - "Card.tsx"
-Cohesion: 0.11
-Nodes (15): AdminMembersPage(), TabType, AdminDashboardPage(), dynamic, AdminStaffPage(), TabType, MembersOverviewTab(), StaffEditTab() (+7 more)
+### Community 157 - "api/classes/route.ts"
+Cohesion: 0.29
+Nodes (6): dynamic, GET(), dynamic, GET(), getCachedClassOccurrences, getCachedInstructors
+
+### Community 158 - "scanner/page.tsx"
+Cohesion: 0.09
+Nodes (27): AdminMembersPage(), TabType, AdminDashboardPage(), dynamic, AdminScannerPage(), CameraDevice, CheckInResponse, Member (+19 more)
 
 ### Community 159 - "Apply Principle of Least Privilege"
 Cohesion: 0.50
 Nodes (3): Apply Principle of Least Privilege, Read-only and Writer Roles (app_readonly / app_writer), Exposing Tables to the Data API (explicit GRANT to anon/authenticated)
+
+### Community 160 - "intensity.ts"
+Cohesion: 0.40
+Nodes (5): INTENSITIES, Intensity, INTENSITY_LABELS, intensityLabel(), isIntensity()
 
 ## Ambiguous Edges - Review These
 - `Mitr Journey Fun (studio brand tagline)` → `Welcome Greeting Stickers (party hat + champagne, confetti popper, dancing, ukulele)`  [AMBIGUOUS]
@@ -717,21 +732,21 @@ Nodes (3): Apply Principle of Least Privilege, Read-only and Writer Roles (app_r
   docs/archived-plans/archive-26-08-26/admin-dashboard/04-promotions-slips.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **188 isolated node(s):** `react-dom`, `@tailwindcss/postcss`, `@types/node`, `@types/papaparse`, `@types/pg` (+183 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2284 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **176 isolated node(s):** `Prisma CLI command categories by priority`, `Filter operators (equals, in, contains, mode)`, `Query options (select, include, omit, orderBy, cursor)`, `Relation filters (some, every, none, is, isNot)`, `Bun runtime (bunx --bun prisma)` (+171 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2245 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **40 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `@prisma/client` connect `Prisma Client Class Runtime` to `Prisma Namespace Internals`, `Prisma Browser Namespace`, `Prisma Member Model`, `Prisma Package Model`, `Prisma ClassOccurrence Model`, `Prisma Attendance Model`, `Prisma PendingPurchase Model`, `Prisma PackageOffer Model`, `Prisma MemberMilestone Model`, `Prisma MemberToyPart Model`, `package.json Metadata`, `Prisma Instructor Model`, `Prisma ToyPart Model`, `Prisma Milestone Model`, `Prisma Common Input Types`, `Prisma HomeBanner Model`, `Prisma Client Exports`, `Prisma HomeContent Model`?**
-  _High betweenness centrality (0.327) - this node is a cross-community bridge._
-- **What connects `react-dom`, `@tailwindcss/postcss`, `@types/node` to the rest of the system?**
-  _188 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `@prisma/client` connect `Prisma Browser Namespace` to `Prisma Namespace Internals`, `Prisma Member Model`, `Prisma PendingPurchase Model`, `Prisma Package Model`, `Prisma ClassOccurrence Model`, `Prisma Attendance Model`, `package.json Metadata`, `Prisma PackageOffer Model`, `Prisma MemberMilestone Model`, `Prisma MemberToyPart Model`, `Prisma Instructor Model`, `Prisma ToyPart Model`, `Prisma Milestone Model`, `Prisma Common Input Types`, `Prisma HomeBanner Model`, `Prisma Client Exports`, `Prisma HomeContent Model`, `Prisma Client Class Runtime`?**
+  _High betweenness centrality (0.329) - this node is a cross-community bridge._
+- **What connects `Prisma CLI command categories by priority`, `Filter operators (equals, in, contains, mode)`, `Query options (select, include, omit, orderBy, cursor)` to the rest of the system?**
+  _176 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Prisma Namespace Internals` be split into smaller, more focused modules?**
-  _Cohesion score 0.014492753623188406 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `Admin Auth Routes` to `ui/index.ts`, `Admin API Routes`, `Card`, `Admin Layout & Typography`, `Member Profile & Login`, `Package Purchase Flow`, `Auth API Routes`, `Home Page & Rewards`, `RecentActivityList.tsx`, `Thai Calendar & Bottom Nav`, `privacy/page.tsx`, `Home Banner Upload API`, `bookings/route.ts`, `Card.tsx`, `package.json Metadata`, `Admin Calendar & CSV Export`, `Member Request Auth & Upload`, `Member QR Check-in`, `ClassCard.tsx`, `Date Strip & Inline Calendar`, `(shell)/layout.tsx`, `line-session.ts`, `XLSX Export Route`, `Dev Member Route`, `Root Layout`?**
-  _High betweenness centrality (0.139) - this node is a cross-community bridge._
+  _Cohesion score 0.014285714285714285 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `next` to `home-banners/[id]/route.ts`, `cn.ts`, `Admin API Routes`, `xlsx/route.ts`, `[occurrenceId]/pay/page.tsx`, `Admin Layout & Typography`, `Member Profile & Login`, `Auth API Routes`, `Home Page & Rewards`, `purchases.ts`, `Admin Auth Routes`, `api/classes/route.ts`, `upload-avatar/route.ts`, `admin-auth.ts`, `scanner/page.tsx`, `admin/auth/logout/route.ts`, `package.json Metadata`, `dates.ts`, `Runtime Dependencies`, `member-request.ts`, `Member QR Check-in`, `provider.tsx`, `ClassCard.tsx`, `members/[id]/route.ts`, `(shell)/layout.tsx`, `line-session.ts`, `db.ts`, `Dev Member Route`, `[occurrenceId]/page.tsx`, `Root Layout`?**
+  _High betweenness centrality (0.161) - this node is a cross-community bridge._
 - **Should `Prisma Member Model` be split into smaller, more focused modules?**
   _Cohesion score 0.015503875968992248 - nodes in this community are weakly interconnected._
 

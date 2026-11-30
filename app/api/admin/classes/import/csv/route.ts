@@ -101,17 +101,14 @@ export async function POST(request: NextRequest) {
             const intensity = row.intensity?.trim() || "A";
             const instructorName = (row.instructorName ?? "").trim();
 
-            // Parse optional specialPriceTHB
+            // Parse optional specialPriceTHB. A special class with no price is
+            // booked by contacting the studio admin instead of paying in-app.
             let specialPriceTHB: number | null = null;
-            if (isSpecial) {
-                const rawPrice = row.specialPriceTHB?.trim();
-                if (!rawPrice) {
-                    rowErrors.push(`Row ${rowNum}: specialPriceTHB is required when isSpecial is true`);
-                    continue;
-                }
-                const parsedPrice = parseInt(rawPrice, 10);
-                if (Number.isNaN(parsedPrice) || parsedPrice <= 0) {
-                    rowErrors.push(`Row ${rowNum}: specialPriceTHB must be a positive number when isSpecial is true`);
+            const rawPrice = row.specialPriceTHB?.trim();
+            if (isSpecial && rawPrice) {
+                const parsedPrice = Number(rawPrice);
+                if (!Number.isInteger(parsedPrice) || parsedPrice <= 0) {
+                    rowErrors.push(`Row ${rowNum}: specialPriceTHB must be a positive whole number, or empty for contact admin`);
                     continue;
                 }
                 specialPriceTHB = parsedPrice;
