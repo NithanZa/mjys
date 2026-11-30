@@ -146,18 +146,21 @@ export async function PATCH(
             updateData.intensity = intensity;
         }
         // Resolve the final isSpecial/specialPriceTHB state (falling back to the
-        // existing row) and validate the required-price invariant authoritatively,
-        // regardless of which fields the client happened to send.
+        // existing row). A special class with no price is booked by contacting
+        // the studio admin; a given price must be positive.
         const finalIsSpecial = isSpecial !== undefined ? Boolean(isSpecial) : existing.isSpecial;
 
         if (finalIsSpecial) {
             const rawPrice = specialPriceTHB !== undefined ? specialPriceTHB : existing.specialPriceTHB;
-            const parsedPrice = typeof rawPrice === "number" ? rawPrice : parseInt(rawPrice, 10);
-            if (!rawPrice || Number.isNaN(parsedPrice) || parsedPrice <= 0) {
-                return NextResponse.json(
-                    { error: "Special classes require a positive price (specialPriceTHB)" },
-                    { status: 400 },
-                );
+            let parsedPrice: number | null = null;
+            if (rawPrice !== null && rawPrice !== undefined && String(rawPrice).trim() !== "") {
+                parsedPrice = typeof rawPrice === "number" ? rawPrice : parseInt(rawPrice, 10);
+                if (Number.isNaN(parsedPrice) || parsedPrice <= 0) {
+                    return NextResponse.json(
+                        { error: "Special class price must be a positive number, or empty for contact admin" },
+                        { status: 400 },
+                    );
+                }
             }
             updateData.isSpecial = true;
             updateData.specialPriceTHB = parsedPrice;

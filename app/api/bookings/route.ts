@@ -59,29 +59,12 @@ export async function GET(request: NextRequest) {
             },
         });
 
-        const specialOccurrenceIds = bookings
-            .filter((booking) => booking.classOccurrence.isSpecial)
-            .map((booking) => booking.classOccurrenceId);
-        const paidSpecialOccurrenceIds = new Set(
-            specialOccurrenceIds.length
-                ? (
-                    await prisma.pendingPurchase.findMany({
-                        where: {
-                            memberId: member.id,
-                            classOccurrenceId: { in: specialOccurrenceIds },
-                            kind: "SPECIAL_CLASS",
-                            status: "APPROVED",
-                        },
-                        select: { classOccurrenceId: true },
-                    })
-                ).flatMap((purchase) => purchase.classOccurrenceId ?? [])
-                : [],
-        );
-
         return NextResponse.json({
             bookings: bookings.map((booking) => ({
                 ...booking,
-                isPaidSpecial: paidSpecialOccurrenceIds.has(booking.classOccurrenceId),
+                // Special-class spots come from an approved payment or from the
+                // studio adding the member, so changes always go through the studio.
+                isPaidSpecial: booking.classOccurrence.isSpecial,
             })),
         });
     } catch (error) {
@@ -313,19 +296,10 @@ export async function DELETE(request: NextRequest) {
 
             if (!attendance) throw new Error("BOOKING_NOT_FOUND");
 
+            // Special-class spots are paid for or arranged with the studio,
+            // so members change them through the studio, not in the app.
             if (attendance.classOccurrence.isSpecial) {
-                const paidSpecialPurchase = await tx.pendingPurchase.findFirst({
-                    where: {
-                        memberId: member.id,
-                        classOccurrenceId: attendance.classOccurrenceId,
-                        kind: "SPECIAL_CLASS",
-                        status: "APPROVED",
-                    },
-                    select: { id: true },
-                });
-                if (paidSpecialPurchase) {
-                    throw new Error("PAID_SPECIAL_CANCELLATION_CONTACT_STUDIO");
-                }
+                throw new Error("PAID_SPECIAL_CANCELLATION_CONTACT_STUDIO");
             }
 
             // 2. Perform late cancellation checks (Phase 5: late cancel is < 12 hours)

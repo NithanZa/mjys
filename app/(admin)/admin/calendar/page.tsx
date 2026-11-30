@@ -28,6 +28,8 @@ import {
     Download,
     FileSpreadsheet,
     Grid3x3,
+    UserPlus,
+    X,
 } from "lucide-react";
 import { INTENSITIES, INTENSITY_LABELS } from "@/lib/intensity";
 import {
@@ -60,6 +62,13 @@ interface Instructor {
     name: string;
 }
 
+interface MemberSearchResult {
+    id: string;
+    displayName: string;
+    email: string;
+    phone: string;
+}
+
 interface RosterItem {
     id: string;
     checkedInAt: string | null;
@@ -89,6 +98,13 @@ export default function AdminCalendarPage() {
     const [selectedOcc, setSelectedOcc] = useState<Occurrence | null>(null);
     const [roster, setRoster] = useState<RosterItem[]>([]);
     const [loadingRoster, setLoadingRoster] = useState(false);
+
+    // Adding/removing members on special classes
+    const [memberQuery, setMemberQuery] = useState("");
+    const [memberResults, setMemberResults] = useState<MemberSearchResult[] | null>(null);
+    const [searchingMembers, setSearchingMembers] = useState(false);
+    const [rosterBusyId, setRosterBusyId] = useState<string | null>(null);
+    const [rosterError, setRosterError] = useState("");
 
     // Form states for creating a new occurrence
     const [formName, setFormName] = useState("");
@@ -225,6 +241,9 @@ export default function AdminCalendarPage() {
         setEditSpecialPrice(occ.specialPriceTHB ? String(occ.specialPriceTHB) : "");
         setLoadingRoster(true);
         setRoster([]);
+        setMemberQuery("");
+        setMemberResults(null);
+        setRosterError("");
 
         try {
             const res = await fetch(`/api/admin/classes/${occ.id}/roster`);
@@ -243,6 +262,73 @@ export default function AdminCalendarPage() {
         }
     };
 
+    // Keep the open sheet and calendar grid in step with roster changes.
+    const applyBookedCountDelta = (occId: string, delta: number) => {
+        setSelectedOcc((prev) => (prev && prev.id === occId ? { ...prev, bookedCount: prev.bookedCount + delta } : prev));
+        setOccurrences((prev) => prev.map((o) => (o.id === occId ? { ...o, bookedCount: o.bookedCount + delta } : o)));
+    };
+
+    const handleMemberSearch = async (e: React.FormEvent) => {
+        e.preventDefault();
+        const q = memberQuery.trim();
+        if (!q) return;
+        setSearchingMembers(true);
+        setRosterError("");
+        try {
+            const res = await fetch(`/api/admin/members?q=${encodeURIComponent(q)}`);
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Member search failed");
+            setMemberResults((data.members as MemberSearchResult[]).slice(0, 8));
+        } catch (err) {
+            setRosterError(err instanceof Error ? err.message : "Member search failed");
+        } finally {
+            setSearchingMembers(false);
+        }
+    };
+
+    const handleAddToRoster = async (member: MemberSearchResult) => {
+        if (!selectedOcc) return;
+        const occId = selectedOcc.id;
+        setRosterBusyId(member.id);
+        setRosterError("");
+        try {
+            const res = await fetch(`/api/admin/classes/${occId}/roster`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ memberId: member.id }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Failed to add member");
+            setRoster((prev) => [...prev, data.attendance]);
+            applyBookedCountDelta(occId, 1);
+        } catch (err) {
+            setRosterError(err instanceof Error ? err.message : "Failed to add member");
+        } finally {
+            setRosterBusyId(null);
+        }
+    };
+
+    const handleRemoveFromRoster = async (item: RosterItem) => {
+        if (!selectedOcc) return;
+        if (!confirm(`Remove ${item.member.displayName} from this class? Any refund is handled outside the app.`)) return;
+        const occId = selectedOcc.id;
+        setRosterBusyId(item.id);
+        setRosterError("");
+        try {
+            const res = await fetch(`/api/admin/classes/${occId}/roster?attendanceId=${encodeURIComponent(item.id)}`, {
+                method: "DELETE",
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Failed to remove member");
+            setRoster((prev) => prev.filter((r) => r.id !== item.id));
+            applyBookedCountDelta(occId, -1);
+        } catch (err) {
+            setRosterError(err instanceof Error ? err.message : "Failed to remove member");
+        } finally {
+            setRosterBusyId(null);
+        }
+    };
+
     // Submit new occurrence creation
     const handleAddSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -251,8 +337,8 @@ export default function AdminCalendarPage() {
             setFormError("Class name, instructor, date, and time are required.");
             return;
         }
-        if (formIsSpecial && (!formSpecialPrice || parseInt(formSpecialPrice, 10) <= 0)) {
-            setFormError("Special classes require a positive special class price.");
+        if (formIsSpecial && formSpecialPrice.trim() && !(parseInt(formSpecialPrice, 10) > 0)) {
+            setFormError("Special class price must be positive, or left empty for contact admin.");
             return;
         }
 
@@ -306,8 +392,8 @@ export default function AdminCalendarPage() {
     // Save edited class occurrence (capacity, instructor, and inline metadata)
     const handleSaveEdit = async () => {
         if (!selectedOcc) return;
-        if (editIsSpecial && (!editSpecialPrice || parseInt(editSpecialPrice, 10) <= 0)) {
-            alert("Special classes require a positive special class price.");
+        if (editIsSpecial && editSpecialPrice.trim() && !(parseInt(editSpecialPrice, 10) > 0)) {
+            alert("Special class price must be positive, or left empty for contact admin.");
             return;
         }
         setSubmittingEdit(true);
@@ -1128,13 +1214,13 @@ export default function AdminCalendarPage() {
                         </label>
                         {formIsSpecial && (
                             <div className="flex flex-col gap-1.5">
-                                <label className="text-caption font-medium text-neutral-text-2">Special Class Price (THB)</label>
+                                <label className="text-caption font-medium text-neutral-text-2">Special Class Price (THB, optional)</label>
                                 <Input
                                     type="number"
                                     min="1"
                                     value={formSpecialPrice}
                                     onChange={(e) => setFormSpecialPrice(e.target.value)}
-                                    placeholder="e.g. 850"
+                                    placeholder="e.g. 850 — empty = contact admin"
                                 />
                             </div>
                         )}
@@ -1348,13 +1434,13 @@ export default function AdminCalendarPage() {
                                 </label>
                                 {editIsSpecial && (
                                     <div className="flex flex-col gap-1.5">
-                                        <label className="text-caption font-medium text-neutral-text-2">Special Class Price (THB)</label>
+                                        <label className="text-caption font-medium text-neutral-text-2">Special Class Price (THB, optional)</label>
                                         <Input
                                             type="number"
                                             min="1"
                                             value={editSpecialPrice}
                                             onChange={(e) => setEditSpecialPrice(e.target.value)}
-                                            placeholder="e.g. 850"
+                                            placeholder="e.g. 850 — empty = contact admin"
                                         />
                                     </div>
                                 )}
@@ -1431,6 +1517,52 @@ export default function AdminCalendarPage() {
                                 </h3>
                             </div>
 
+                            {selectedOcc.isSpecial && (
+                                <div className="mb-3 flex flex-col gap-2">
+                                    <form onSubmit={handleMemberSearch} className="flex gap-2">
+                                        <Input
+                                            value={memberQuery}
+                                            onChange={(e) => setMemberQuery(e.target.value)}
+                                            placeholder="Add member: search name, email, or phone"
+                                            className="flex-1"
+                                        />
+                                        <Button type="submit" variant="secondary" disabled={searchingMembers || !memberQuery.trim()}>
+                                            {searchingMembers ? <Loader className="h-4 w-4 animate-spin" /> : "Search"}
+                                        </Button>
+                                    </form>
+                                    {rosterError && (
+                                        <p className="text-caption text-danger-fg">{rosterError}</p>
+                                    )}
+                                    {memberResults?.length === 0 && (
+                                        <p className="text-caption text-neutral-text-3">No members match that search.</p>
+                                    )}
+                                    {memberResults && memberResults.length > 0 && (
+                                        <ul className="divide-y divide-neutral-line rounded-md border border-neutral-line">
+                                            {memberResults.map((m) => {
+                                                const onRoster = roster.some((r) => r.member.id === m.id);
+                                                return (
+                                                    <li key={m.id} className="flex items-center justify-between gap-3 p-2.5">
+                                                        <div className="flex min-w-0 flex-col">
+                                                            <span className="truncate font-display text-body-sm font-semibold text-neutral-ink">{m.displayName}</span>
+                                                            <span className="truncate font-sans text-caption text-neutral-text-3">{m.phone} · {m.email}</span>
+                                                        </div>
+                                                        <Button
+                                                            size="sm"
+                                                            variant="primary"
+                                                            disabled={onRoster || rosterBusyId !== null}
+                                                            leftIcon={<UserPlus className="h-4 w-4" />}
+                                                            onClick={() => handleAddToRoster(m)}
+                                                        >
+                                                            {onRoster ? "Added" : "Add"}
+                                                        </Button>
+                                                    </li>
+                                                );
+                                            })}
+                                        </ul>
+                                    )}
+                                </div>
+                            )}
+
                             <div className="border border-neutral-line rounded-md bg-neutral-card overflow-hidden">
                                 {loadingRoster ? (
                                     <div className="flex flex-col items-center justify-center h-full gap-2 p-12">
@@ -1457,13 +1589,26 @@ export default function AdminCalendarPage() {
                                                         📞 {item.member.phone} · ✉️ {item.member.email}
                                                     </span>
                                                 </div>
-                                                {item.checkedInAt ? (
-                                                    <Badge tone="success">
-                                                        In {format(toZonedTime(parseISO(item.checkedInAt), STUDIO_TZ), "HH:mm")}
-                                                    </Badge>
-                                                ) : (
-                                                    <Badge tone="neutral">Booked</Badge>
-                                                )}
+                                                <div className="flex items-center gap-2">
+                                                    {item.checkedInAt ? (
+                                                        <Badge tone="success">
+                                                            In {format(toZonedTime(parseISO(item.checkedInAt), STUDIO_TZ), "HH:mm")}
+                                                        </Badge>
+                                                    ) : (
+                                                        <Badge tone="neutral">Booked</Badge>
+                                                    )}
+                                                    {selectedOcc.isSpecial && !item.checkedInAt && (
+                                                        <button
+                                                            type="button"
+                                                            aria-label={`Remove ${item.member.displayName}`}
+                                                            disabled={rosterBusyId !== null}
+                                                            onClick={() => handleRemoveFromRoster(item)}
+                                                            className="rounded-sm p-1 text-neutral-text-3 hover:bg-neutral-line hover:text-danger-fg disabled:opacity-50"
+                                                        >
+                                                            <X className="h-4 w-4" />
+                                                        </button>
+                                                    )}
+                                                </div>
                                             </li>
                                         ))}
                                     </ul>

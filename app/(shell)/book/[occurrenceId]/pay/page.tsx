@@ -121,6 +121,23 @@ export default function SpecialClassPayPage({ params }: PayPageProps) {
         );
     }
 
+    if (occurrence.isSpecial && !occurrence.specialPriceTHB) {
+        return (
+            <>
+                <TopBar title="Pay" back={`/book/${occurrenceId}`} />
+                <EmptyState
+                    title="Contact admin to book"
+                    description="This special class isn't paid in the app. Contact the studio admin to reserve your spot."
+                />
+                <div className="px-4 pb-4">
+                    <Link href="/contact">
+                        <Button variant="primary" fullWidth>Contact admin</Button>
+                    </Link>
+                </div>
+            </>
+        );
+    }
+
     if (!occurrence.isSpecial || !occurrence.specialPriceTHB) {
         return (
             <>

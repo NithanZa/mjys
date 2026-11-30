@@ -22,14 +22,16 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Special class must have a positive price; normal classes must not have one
-        if (isSpecial) {
-            if (!specialPriceTHB || parseInt(specialPriceTHB, 10) <= 0) {
-                return NextResponse.json(
-                    { error: "Special classes require a positive price (specialPriceTHB)" },
-                    { status: 400 },
-                );
-            }
+        // A special class price is optional (no price = contact admin to book),
+        // but when given it must be positive. Normal classes never have one.
+        const hasSpecialPrice =
+            isSpecial && specialPriceTHB !== undefined && specialPriceTHB !== null && String(specialPriceTHB).trim() !== "";
+        const parsedSpecialPrice = hasSpecialPrice ? parseInt(specialPriceTHB, 10) : null;
+        if (parsedSpecialPrice !== null && (Number.isNaN(parsedSpecialPrice) || parsedSpecialPrice <= 0)) {
+            return NextResponse.json(
+                { error: "Special class price must be a positive number, or empty for contact admin" },
+                { status: 400 },
+            );
         }
 
         // Validate instructor exists
@@ -45,7 +47,7 @@ export async function POST(request: NextRequest) {
                 tagline: tagline ?? "",
                 intensity: intensity ?? "A",
                 isSpecial: Boolean(isSpecial),
-                specialPriceTHB: isSpecial ? parseInt(specialPriceTHB, 10) : null,
+                specialPriceTHB: parsedSpecialPrice,
                 instructorId,
                 startsAt: parseISO(startsAt),
                 durationMin: parseInt(durationMin, 10),

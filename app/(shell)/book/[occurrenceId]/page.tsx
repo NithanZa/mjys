@@ -11,7 +11,7 @@ import { useSpecialAdmission } from "@/lib/api/special-purchases";
 import { usePurchases } from "@/lib/api/purchases";
 import { useMember } from "@/lib/profile/use-member";
 import { clearScheduleSnapshot } from "@/lib/cache/client-schedule";
-import { CalendarX, Clock, Sparkles } from "lucide-react";
+import { CalendarX, Clock, MessageCircle, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
 
@@ -115,10 +115,10 @@ export default function ClassDetailPage({ params }: ClassDetailPageProps) {
             <Clock strokeWidth={1.75} className="h-4 w-4" aria-hidden />
             {formatTime(startsAt)} · {durationMin} min
           </div>
-          {isSpecial && specialPriceTHB && (
+          {isSpecial && (
             <div className="flex items-center gap-2 font-sans text-body-sm font-medium text-primary-700">
               <Sparkles className="h-4 w-4" aria-hidden />
-              Special class · ฿{specialPriceTHB.toLocaleString()}
+              Special class · {specialPriceTHB ? `฿${specialPriceTHB.toLocaleString()}` : "Contact admin to book"}
             </div>
           )}
         </Card>
@@ -170,7 +170,9 @@ export default function ClassDetailPage({ params }: ClassDetailPageProps) {
               {admission.status === "APPROVED" &&
                 "Your payment was approved and your spot is reserved."}
               {admission.status === "NONE" &&
-                "This special class is purchased separately and cannot use your class pack."}
+                (specialPriceTHB
+                  ? "This special class is purchased separately and cannot use your class pack."
+                  : "To join this special class, contact the studio admin. It cannot be booked with your class pack.")}
             </div>
           )}
           <div className="flex items-center justify-between gap-3">
@@ -179,7 +181,13 @@ export default function ClassDetailPage({ params }: ClassDetailPageProps) {
               capacity={occurrence.capacity}
             />
             {isSpecial && !booked && !isFull && admission.status !== "APPROVED" ? (
-              admission.status === "PENDING" ? (
+              !specialPriceTHB ? (
+                <Link href="/contact">
+                  <Button size="md" variant="primary" leftIcon={<MessageCircle className="h-4 w-4" />}>
+                    Contact admin
+                  </Button>
+                </Link>
+              ) : admission.status === "PENDING" ? (
                 <Button size="md" variant="primary" disabled>
                   Awaiting slip approval
                 </Button>
