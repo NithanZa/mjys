@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { serverErrorResponse } from "@/lib/api/server-error";
 import { formatMailerError } from "@/lib/auth-error";
 import { supabase } from "@/lib/supabase";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -55,8 +56,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({
             message: "Confirmation email sent. Please check your inbox.",
         });
-    } catch (error: any) {
-        console.error("[api-auth-resend-confirmation] Error:", error);
-        return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    } catch (error) {
+        return serverErrorResponse("api-auth-resend-confirmation", error);
     }
 }

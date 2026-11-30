@@ -1,6 +1,7 @@
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { NextRequest, NextResponse } from "next/server";
+import { ServiceUnavailableError } from "@/lib/api/server-error";
 
 const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
 const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -93,7 +94,13 @@ export async function checkRateLimit(
     const ip = getClientIp(request);
     const key = identifier ? `${ip}:${identifier.toLowerCase()}` : ip;
 
-    const { success, limit, remaining, reset } = await limiter.limit(key);
+    let result: Awaited<ReturnType<typeof limiter.limit>>;
+    try {
+        result = await limiter.limit(key);
+    } catch (error) {
+        throw new ServiceUnavailableError("The rate-limit service (Upstash Redis)", error);
+    }
+    const { success, limit, remaining, reset } = result;
 
     if (!success) {
         const retryAfterSeconds = Math.max(

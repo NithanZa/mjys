@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { serverErrorResponse } from "@/lib/api/server-error";
 import { prisma } from "@/lib/db";
 import { formatAuthError } from "@/lib/auth-error";
 import { supabase } from "@/lib/supabase";
@@ -96,8 +97,7 @@ export async function POST(request: NextRequest) {
             SESSION_COOKIE_OPTIONS,
         );
         return res;
-    } catch (error: any) {
-        console.error("[api-auth-login] Error logging in:", error);
-        return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    } catch (error) {
+        return serverErrorResponse("api-auth-login", error);
     }
 }

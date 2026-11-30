@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { serverErrorResponse } from "@/lib/api/server-error";
 import { supabase } from "@/lib/supabase";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { isStandaloneMode } from "@/lib/auth/mode";
@@ -45,8 +46,7 @@ export async function POST(request: NextRequest) {
             message:
                 "If an account exists for that email, a password reset link has been sent.",
         });
-    } catch (error: any) {
-        console.error("[api-auth-forgot-password] Error:", error);
-        return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    } catch (error) {
+        return serverErrorResponse("api-auth-forgot-password", error);
     }
 }

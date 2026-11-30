@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { serverErrorResponse } from "@/lib/api/server-error";
 import { prisma } from "@/lib/db";
 import { formatMailerError } from "@/lib/auth-error";
 import { supabase } from "@/lib/supabase";
@@ -136,15 +137,15 @@ export async function POST(request: NextRequest) {
         expireCacheTag(CACHE_TAGS.memberStats);
 
         return NextResponse.json({ member }, { status: 201 });
-    } catch (error: any) {
-        console.error("[api-members] Error registering member:", error);
-        if (error.code === "P2002") {
+    } catch (error) {
+        if ((error as { code?: unknown } | null)?.code === "P2002") {
+            console.error("[api-members] Error registering member:", error);
             return NextResponse.json(
                 { error: "This account is already registered." },
                 { status: 409 },
             );
         }
-        return NextResponse.json({ error: "Database error" }, { status: 500 });
+        return serverErrorResponse("api-members", error);
     }
 }
 export async function PATCH(request: NextRequest) {
@@ -174,8 +175,7 @@ export async function PATCH(request: NextRequest) {
         });
         return NextResponse.json({ member });
     } catch (error) {
-        console.error("[api-members] Error updating member:", error);
-        return NextResponse.json({ error: "Database error" }, { status: 500 });
+        return serverErrorResponse("api-members", error);
     }
 }
 
