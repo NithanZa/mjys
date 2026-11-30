@@ -1,13 +1,15 @@
 {
-  "14": "ui/index.ts",
-  "26": "scanner/page.tsx",
+  "6": "ui/index.ts",
+  "14": "Card",
+  "26": "RecentActivityList.tsx",
   "29": "bookings/route.ts",
   "46": "mock/packages.ts",
   "67": "PHASE 3: Member Special-Class Payment Experience",
+  "70": "ClassCard.tsx",
   "80": "(shell)/layout.tsx",
   "81": "line-session.ts",
-  "97": "Card",
+  "97": "pg",
   "157": "privacy/page.tsx",
-  "158": "StaffOverviewTab.tsx",
+  "158": "Card.tsx",
   "159": "Apply Principle of Least Privilege"
 }

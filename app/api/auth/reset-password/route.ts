@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { serverErrorResponse } from "@/lib/api/server-error";
 import { prisma } from "@/lib/db";
 import { supabase } from "@/lib/supabase";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -77,8 +78,7 @@ export async function POST(request: NextRequest) {
             SESSION_COOKIE_OPTIONS,
         );
         return res;
-    } catch (error: any) {
-        console.error("[api-auth-reset-password] Error:", error);
-        return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    } catch (error) {
+        return serverErrorResponse("api-auth-reset-password", error);
     }
 }
