@@ -1,8 +1,8 @@
 "use client";
 
 import { TopBar } from "@/components/layout";
-import { PackageCard, SlipUpload } from "@/components/promotion";
-import { Button, Card, EmptyState, QRCode } from "@/components/ui";
+import { PackageCard, PaymentQrCard, SlipUpload } from "@/components/promotion";
+import { Button, Card, EmptyState } from "@/components/ui";
 import { fetchPackageOffer, formatTHB, type PackageOffer } from "@/lib/api/packages";
 import { usePurchases } from "@/lib/api/purchases";
 import { CheckCircle2, Clock, Copy, ImageUp, ShieldCheck } from "lucide-react";
@@ -10,12 +10,6 @@ import { use, useEffect, useState } from "react";
 
 interface PayPageProps {
     params: Promise<{ offerId: string }>;
-}
-
-const PROMPTPAY_ID = "0812345678";
-
-function buildStubQrPayload(offerId: string, amount: number, promptpayId: string) {
-    return `MJYS-PAY:v1:${promptpayId}:${offerId}:${amount}`;
 }
 
 export default function PayPage({ params }: PayPageProps) {
@@ -108,7 +102,6 @@ export default function PayPage({ params }: PayPageProps) {
         }
     }
 
-    const qrValue = buildStubQrPayload(offer.id, effectivePrice, PROMPTPAY_ID);
 
     return (
         <>
@@ -134,17 +127,7 @@ export default function PayPage({ params }: PayPageProps) {
                     </Card>
                 ) : (
                     <>
-                        <Card elevation="sm" className="flex flex-col items-center gap-3">
-                            <QRCode value={qrValue} size={208} ariaLabel="Payment QR code" />
-                            <div className="flex flex-col items-center gap-1 text-center">
-                                <p className="font-display text-h3 font-medium text-neutral-ink">
-                                    Scan to pay {formatTHB(effectivePrice)}
-                                </p>
-                                <p className="font-sans text-caption text-neutral-text-2">
-                                    PromptPay · {PROMPTPAY_ID}
-                                </p>
-                            </div>
-                        </Card>
+                        <PaymentQrCard amountLabel={formatTHB(effectivePrice)} />
 
                         <Card className="flex flex-col gap-3">
                             <div className="flex items-center justify-between border-b border-neutral-card pb-3">

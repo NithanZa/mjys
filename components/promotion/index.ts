@@ -1,5 +1,7 @@
 export { PackageCard } from "./PackageCard";
 export type { PackageCardProps } from "./PackageCard";
+export { PaymentQrCard } from "./PaymentQrCard";
+export type { PaymentQrCardProps } from "./PaymentQrCard";
 export { PaymentSheet } from "./PaymentSheet";
 export type { PaymentSheetProps } from "./PaymentSheet";
 export { RemainingClassesStrip } from "./ActivePackageStrip";

@@ -1,8 +1,8 @@
 "use client";
 
 import { TopBar } from "@/components/layout";
-import { SlipUpload } from "@/components/promotion";
-import { Button, Card, EmptyState, QRCode } from "@/components/ui";
+import { PaymentQrCard, SlipUpload } from "@/components/promotion";
+import { Button, Card, EmptyState } from "@/components/ui";
 import { formatDateLong, formatTime } from "@/lib/dates";
 import { fetchOccurrence, OccurrenceView } from "@/lib/api/classes";
 import { useSpecialAdmission } from "@/lib/api/special-purchases";
@@ -12,12 +12,6 @@ import { use, useEffect, useState } from "react";
 
 interface PayPageProps {
     params: Promise<{ occurrenceId: string }>;
-}
-
-const PROMPTPAY_ID = "0812345678";
-
-function buildQrPayload(occurrenceId: string, amount: number, promptpayId: string) {
-    return `MJYS-PAY:v1:${promptpayId}:special:${occurrenceId}:${amount}`;
 }
 
 export default function SpecialClassPayPage({ params }: PayPageProps) {
@@ -156,7 +150,6 @@ export default function SpecialClassPayPage({ params }: PayPageProps) {
     }
 
     const price = occurrence.specialPriceTHB;
-    const qrValue = buildQrPayload(occurrence.id, price, PROMPTPAY_ID);
 
     // Already approved: member has been auto-booked upon approval.
     if (admission.status === "APPROVED" && !submitted) {
@@ -238,17 +231,7 @@ export default function SpecialClassPayPage({ params }: PayPageProps) {
                 ) : (
                     <>
                         {/* QR code */}
-                        <Card elevation="sm" className="flex flex-col items-center gap-3">
-                            <QRCode value={qrValue} size={208} ariaLabel="Payment QR code" />
-                            <div className="flex flex-col items-center gap-1 text-center">
-                                <p className="font-display text-h3 font-medium text-neutral-ink">
-                                    Scan to pay ฿{price.toLocaleString()}
-                                </p>
-                                <p className="font-sans text-caption text-neutral-text-2">
-                                    PromptPay · {PROMPTPAY_ID}
-                                </p>
-                            </div>
-                        </Card>
+                        <PaymentQrCard amountLabel={`฿${price.toLocaleString()}`} />
 
                         {/* Amount + copy */}
                         <Card className="flex flex-col gap-3">
