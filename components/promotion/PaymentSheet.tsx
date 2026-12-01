@@ -5,18 +5,13 @@ import { Card } from "@/components/ui/Card";
 import { Sheet } from "@/components/ui/Sheet";
 import { formatTHB, type PackageOffer } from "@/lib/api/packages";
 import { CheckCircle2, Clock, Copy } from "lucide-react";
-import Image from "next/image";
+import { PaymentQrCard } from "./PaymentQrCard";
 import { useState } from "react";
 
 export interface PaymentSheetProps {
   open: boolean;
   onClose: () => void;
   offer: PackageOffer;
-  /**
-   * Studio's PromptPay number for QR display. In the backend pass this comes
-   * from a config record. For the frontend stub we accept a prop with a default.
-   */
-  promptpayId?: string;
   /** Called when the user has paid and asks the studio to confirm. */
   onMarkPaid: () => void;
   /** True once the user has clicked "Mark as paid" — flips the sheet to a waiting state. */
@@ -27,7 +22,6 @@ export function PaymentSheet({
   open,
   onClose,
   offer,
-  promptpayId = "0812345678",
   onMarkPaid,
   isPending,
 }: PaymentSheetProps) {
@@ -49,24 +43,7 @@ export function PaymentSheet({
         <PendingState offer={offer} onClose={onClose} />
       ) : (
         <div className="flex flex-col gap-4">
-          <Card elevation="sm" className="flex flex-col items-center gap-3">
-            <Image
-              src="/payment.JPG"
-              alt="Payment QR code"
-              width={208}
-              height={208}
-              className="rounded-md"
-              unoptimized
-            />
-            <div className="flex flex-col items-center gap-1 text-center">
-              <p className="font-display text-h3 font-medium text-neutral-ink">
-                Scan to pay {formatTHB(offer.priceTHB)}
-              </p>
-              <p className="font-sans text-caption text-neutral-text-2">
-                PromptPay · {promptpayId}
-              </p>
-            </div>
-          </Card>
+          <PaymentQrCard amountLabel={formatTHB(offer.priceTHB)} />
 
           <Card>
             <h3 className="font-display text-h3 font-medium text-neutral-ink">
