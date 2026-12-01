@@ -7,13 +7,13 @@ import {
   TopBar,
 } from "@/components/layout";
 import { LoginForm, RegistrationForm } from "@/components/profile";
-import { Button, EmptyState } from "@/components/ui";
+import { Button, EmptyState, LineSpinner } from "@/components/ui";
 import { BookingsProvider } from "@/lib/api/bookings";
 import { PurchasesProvider } from "@/lib/api/purchases";
 import { isStandaloneMode } from "@/lib/auth/mode";
 import { LiffProvider, useLiff } from "@/lib/liff";
 import { MemberProvider, useMember } from "@/lib/profile/use-member";
-import { Loader2, LogIn, Smartphone } from "lucide-react";
+import { LogIn, Smartphone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 
@@ -49,12 +49,7 @@ function ShellLayoutContent({ children }: { children: ReactNode }) {
   if (account.kind === "loading") {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-neutral-bg">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <Loader2 className="h-8 w-8 animate-spin text-primary-600" />
-          <p className="font-display text-h3 font-medium text-neutral-ink">
-            Connecting to MiTR...
-          </p>
-        </div>
+        <LineSpinner label="Connecting to MiTR" />
       </div>
     );
   }

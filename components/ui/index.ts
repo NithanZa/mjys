@@ -18,6 +18,7 @@ export { Modal } from "./Modal";
 export type { ModalProps } from "./Modal";
 export { Skeleton } from "./Skeleton";
 export { EmptyState } from "./EmptyState";
+export { LineSpinner } from "./LineSpinner";
 export type { EmptyStateProps } from "./EmptyState";
 export { QRCode } from "./QRCode";
 export type { QRCodeProps } from "./QRCode";
