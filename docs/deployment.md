@@ -1,0 +1,110 @@
+# Deployment and environments
+
+Last updated 2 December 2026.
+
+The app runs as a LINE MINI App. A MINI App channel has three internal channels:
+Developing, Review and Published. Each has its own LIFF ID, channel ID and endpoint URL,
+so each gets its own deployment.
+
+## Environments
+
+| | Published (live) | Review | Developing |
+|---|---|---|---|
+| Domain | `www.mitrjourneyyogastudio.com` (apex redirects here) | `review.mitrjourneyyogastudio.com` | `dev.mitrjourneyyogastudio.com` |
+| Git branch | `master` | `review` | `dev` |
+| Vercel project | `mjys` | `mjys-review` | `mjys-dev` |
+| LIFF ID | `2010065171-UAFYjWRq` | `2010065170-fs3PQaCX` | `2010065168-4BqiVqyW` |
+| LINE channel ID | `2010065171` | `2010065170` | `2010065168` |
+| MINI App link | `https://miniapp.line.me/2010065171-UAFYjWRq` | `https://miniapp.line.me/2010065170-fs3PQaCX` | `https://miniapp.line.me/2010065168-4BqiVqyW` |
+| Database | Supabase prod (ap-southeast-1) | Supabase `mjys-dev` (ap-southeast-1) | Supabase `mjys-dev` (ap-southeast-1) |
+
+- All three Vercel projects live in team `nithans-projects-f7d2ebe2` (Hobby plan) and
+  build from the GitHub repo `NithanZa/mjys`.
+- Each project's **production branch** is its own branch. Its custom domain is
+  therefore public, while Vercel login protection covers its other preview URLs.
+- `mjys-dev` and `mjys-review` have an **Ignored Build Step**
+  (`[ "$VERCEL_GIT_COMMIT_REF" != "dev" ]`, or `"review"`), so pushes to other branches
+  don't build there.
+- Feature branches still get preview builds in `mjys`. Those use the **prod** database
+  and stay behind the Vercel login.
+- The LINE MINI App channel sits under the same LINE provider as the old LINE Login
+  channel. LINE user IDs are issued per provider, so this keeps every existing
+  `Member.lineUserId` valid. The `@946twiod` / MitrJourney Official Account is linked
+  to it.
+
+## Environment variables
+
+Every variable is explained in `.env.example`. How they're set per project:
+
+| Variable | `mjys` (www) | `mjys-dev` / `mjys-review` |
+|---|---|---|
+| `NEXT_PUBLIC_LIFF_ID`, `LINE_CHANNEL_ID` | Published channel | That project's channel |
+| `NEXT_PUBLIC_STANDALONE_MODE` | `false` | `false` |
+| `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY` | prod | `mjys-dev` |
+| `QR_SIGNING_SECRET` | its own | its own, one per project |
+| `ADMIN_PASSPHRASE` | its own | Same as the local `.env.local` |
+| `UPSTASH_REDIS_REST_URL` / `_TOKEN` | shared | shared (rate-limit counters add up across sites) |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.mitrjourneyyogastudio.com/` | that project's domain |
+
+`NEXT_PUBLIC_*` values are compiled into the build, so changing one needs a redeploy.
+Values marked sensitive in Vercel can't be read back.
+
+## Releasing a change
+
+1. Open a PR into `master`.
+2. To try it on a phone first, push the branch to `dev`:
+   `git push origin <branch>:dev`. Then open the Developing MINI App link.
+3. Merge the PR. `www` deploys automatically.
+4. Bring `dev` and `review` back in line with `master`:
+   `git push origin origin/master:refs/heads/dev origin/master:refs/heads/review`.
+
+Vercel doesn't rebuild a commit it has already built for that project. To force a
+rebuild, redeploy from the Vercel dashboard or API.
+
+## Database changes
+
+1. Add a migration with `pnpm exec prisma migrate dev` against a local or dev database.
+2. Apply it to `mjys-dev`, then to prod, with `pnpm exec prisma migrate deploy` and
+   that database's `DIRECT_URL` and `DATABASE_URL` set as environment variables.
+   Environment variables win over `.env.local`, which points at prod.
+3. Check first with `pnpm exec prisma migrate status`. It also shows which database
+   you're connected to: pending migrations on a database you thought was current mean
+   you're on the wrong one.
+
+Never run the seed against prod. It deletes every class occurrence.
+
+## Supabase Storage
+
+The app uses three buckets: `slips` (private, payment slips), `avatars` and `banners`.
+Neither migrations nor the seed create them. A new Supabase project, `mjys-dev`
+included, needs them created by hand in the Supabase dashboard, with the same
+public/private settings as prod. Otherwise slip and image uploads fail there.
+
+## LINE console settings
+
+For each internal channel in the LINE Developers Console:
+
+- **Endpoint URL:** that channel's domain from the table above.
+- **Privacy policy URL** (`/privacy`) and **Terms of use URL** (`/terms`) in Basic
+  settings.
+- **Add friend option:** linked to the MitrJourney Official Account. Turn on the prompt
+  so it shows on the consent screen.
+- **Channel icon:** this is what LINE shows for the app. LINE doesn't use the site
+  favicon.
+
+## Status of the MINI App launch
+
+Done:
+- Readiness work: LIFF 2.31.2, session cookies, guest browsing, privacy and terms pages.
+- All three channels deployed.
+- Tested on a phone.
+- Lighthouse performance 77 on `www` (LINE needs at least 50).
+- LINE's loading spinner.
+
+Open:
+- Verified status needs certified-provider status from LINE Thailand. That requires a
+  registered company whose name matches the provider name. Without it the app works
+  fully, but it doesn't appear in LINE search and can't send service messages.
+
+`docs/line-mini-app-readiness.html` has the original assessment, from 22 October 2026,
+with LINE's rules and sources.

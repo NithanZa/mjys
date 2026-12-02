@@ -21,7 +21,8 @@ Current home page rendering order:
 3. `MilestoneCelebrationCard` — shown only when the member has an unseen milestone.
 4. `TigerPromoCard` list — dynamic home banners fetched from `/api/home-banners`.
 5. `WorkshopPromo` — links to `/book/occ_2026-06-28_0`; auto-hides after the promotion window.
-6. `QuoteCard` and `PoseCard` — weekly quote and pose.
+
+`QuoteCard` and `PoseCard` are still exported from `components/home/index.ts` but are not rendered on the home page.
 <!-- END:home-page-assets -->
 
 ## graphify
