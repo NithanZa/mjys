@@ -248,9 +248,8 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
         }
     };
 
-    // Load package choices for manual grant modal
-    const handleOpenGrantModal = async () => {
-        setGrantSheetOpen(true);
+    // Load package choices for the single and bulk grant modals
+    const loadPackageOffers = async () => {
         try {
             const res = await fetch("/api/admin/packages");
             if (res.ok) {
@@ -262,6 +261,16 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
         } catch (err) {
             console.error(err);
         }
+    };
+
+    const handleOpenGrantModal = () => {
+        setGrantSheetOpen(true);
+        void loadPackageOffers();
+    };
+
+    const handleOpenBulkGrantModal = () => {
+        setBulkGrantModalOpen(true);
+        void loadPackageOffers();
     };
 
     const handleGrantSubmit = async (e: React.FormEvent) => {
@@ -423,7 +432,7 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
                             <Button
                                 variant="secondary"
                                 size="sm"
-                                onClick={() => setBulkGrantModalOpen(true)}
+                                onClick={handleOpenBulkGrantModal}
                             >
                                 Grant Package
                             </Button>
