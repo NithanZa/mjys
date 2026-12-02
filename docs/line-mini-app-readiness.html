@@ -139,6 +139,21 @@
   </div>
 </header>
 
+<h2>Status · 2 Dec 2026</h2>
+<p class="sub" style="margin-bottom:10px">The assessment below is kept as written on 22 Oct. This section records what has happened since.</p>
+<div class="checks">
+  <div class="check"><svg class="ok-fg"><use href="#i-check"/></svg><div><b>1 · Channel created</b><span>MINI App channel sits under the same provider as the old LINE Login channel, linked to the MitrJourney Official Account.</span></div></div>
+  <div class="check"><svg class="ok-fg"><use href="#i-check"/></svg><div><b>2 · Three environments</b><span>One Vercel project per internal channel: <code>dev</code> → Developing (<code>mjys-dev</code>), <code>review</code> → Review (<code>mjys-review</code>), <code>master</code> → Published (<code>mjys</code>). Env var is now <code>LINE_CHANNEL_ID</code>. Details in <code>docs/deployment.md</code>.</span></div></div>
+  <div class="check"><svg class="ok-fg"><use href="#i-check"/></svg><div><b>3 · LIFF upgraded</b><span><code>@line/liff</code> is on 2.31.2.</span></div></div>
+  <div class="check"><svg class="ok-fg"><use href="#i-check"/></svg><div><b>4 · Privacy and terms</b><span><code>/privacy</code> and <code>/terms</code> pages exist and both URLs are set in the console.</span></div></div>
+  <div class="check"><svg class="warn-fg"><use href="#i-flag"/></svg><div><b>5 · Token expiry</b><span>The ID token is exchanged for a 30-day signed session cookie (<code>lib/auth/line-session.ts</code>). Still needs a phone test after an hour idle.</span></div></div>
+  <div class="check"><svg class="ok-fg"><use href="#i-check"/></svg><div><b>A · Login wall loosened</b><span>Only member routes need login (<code>MEMBER_ONLY_ROUTES</code> in <code>app/(shell)/layout.tsx</code>).</span></div></div>
+  <div class="check"><svg class="ok-fg"><use href="#i-check"/></svg><div><b>B · Performance and spinner</b><span>Lighthouse performance 77 on <code>www</code>, logged out (LINE needs 50+). LINE's 30×30 loading spinner replaces the old text spinner.</span></div></div>
+  <div class="check"><svg class="ok-fg"><use href="#i-check"/></svg><div><b>Dev and review access</b><span><code>dev.</code> and <code>review.</code> are public on their own Vercel projects and use the separate <code>mjys-dev</code> Supabase database.</span></div></div>
+  <div class="check"><svg class="ok-fg"><use href="#i-check"/></svg><div><b>Phone test</b><span>Opened and signed in through the Published MINI App link on a phone.</span></div></div>
+  <div class="check"><svg class="warn-fg"><use href="#i-flag"/></svg><div><b>Open · Verified status</b><span>Needs certified-provider status from LINE Thailand, which requires a registered company. Not started.</span></div></div>
+</div>
+
 <h2>Do these first · must change</h2>
 <div class="list">
 
