@@ -177,6 +177,14 @@ export async function PATCH(
             },
         });
 
+        // Rescheduled: members should be reminded again for the new time.
+        if (updateData.startsAt && updateData.startsAt.getTime() !== existing.startsAt.getTime()) {
+            await prisma.attendance.updateMany({
+                where: { classOccurrenceId: id },
+                data: { reminderSentAt: null, reminderError: null },
+            });
+        }
+
         expireCacheTags(CACHE_TAGS.classes, CACHE_TAGS.staffStats);
         return NextResponse.json({ success: true, occurrence: updated });
     } catch (error: any) {

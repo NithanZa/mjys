@@ -31,6 +31,8 @@ export type AttendanceMinAggregateOutputType = {
   consumedPackageId: string | null
   status: $Enums.AttendanceStatus | null
   checkedInAt: Date | null
+  reminderSentAt: Date | null
+  reminderError: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -42,6 +44,8 @@ export type AttendanceMaxAggregateOutputType = {
   consumedPackageId: string | null
   status: $Enums.AttendanceStatus | null
   checkedInAt: Date | null
+  reminderSentAt: Date | null
+  reminderError: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +57,8 @@ export type AttendanceCountAggregateOutputType = {
   consumedPackageId: number
   status: number
   checkedInAt: number
+  reminderSentAt: number
+  reminderError: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +72,8 @@ export type AttendanceMinAggregateInputType = {
   consumedPackageId?: true
   status?: true
   checkedInAt?: true
+  reminderSentAt?: true
+  reminderError?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +85,8 @@ export type AttendanceMaxAggregateInputType = {
   consumedPackageId?: true
   status?: true
   checkedInAt?: true
+  reminderSentAt?: true
+  reminderError?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +98,8 @@ export type AttendanceCountAggregateInputType = {
   consumedPackageId?: true
   status?: true
   checkedInAt?: true
+  reminderSentAt?: true
+  reminderError?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,6 +184,8 @@ export type AttendanceGroupByOutputType = {
   consumedPackageId: string | null
   status: $Enums.AttendanceStatus
   checkedInAt: Date | null
+  reminderSentAt: Date | null
+  reminderError: string | null
   createdAt: Date
   updatedAt: Date
   _count: AttendanceCountAggregateOutputType | null
@@ -204,6 +218,8 @@ export type AttendanceWhereInput = {
   consumedPackageId?: Prisma.StringNullableFilter<"Attendance"> | string | null
   status?: Prisma.EnumAttendanceStatusFilter<"Attendance"> | $Enums.AttendanceStatus
   checkedInAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
+  reminderSentAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
+  reminderError?: Prisma.StringNullableFilter<"Attendance"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   member?: Prisma.XOR<Prisma.MemberScalarRelationFilter, Prisma.MemberWhereInput>
@@ -218,6 +234,8 @@ export type AttendanceOrderByWithRelationInput = {
   consumedPackageId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   checkedInAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderError?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   member?: Prisma.MemberOrderByWithRelationInput
@@ -235,6 +253,8 @@ export type AttendanceWhereUniqueInput = Prisma.AtLeast<{
   consumedPackageId?: Prisma.StringNullableFilter<"Attendance"> | string | null
   status?: Prisma.EnumAttendanceStatusFilter<"Attendance"> | $Enums.AttendanceStatus
   checkedInAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
+  reminderSentAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
+  reminderError?: Prisma.StringNullableFilter<"Attendance"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   member?: Prisma.XOR<Prisma.MemberScalarRelationFilter, Prisma.MemberWhereInput>
@@ -249,6 +269,8 @@ export type AttendanceOrderByWithAggregationInput = {
   consumedPackageId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   checkedInAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderError?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AttendanceCountOrderByAggregateInput
@@ -266,6 +288,8 @@ export type AttendanceScalarWhereWithAggregatesInput = {
   consumedPackageId?: Prisma.StringNullableWithAggregatesFilter<"Attendance"> | string | null
   status?: Prisma.EnumAttendanceStatusWithAggregatesFilter<"Attendance"> | $Enums.AttendanceStatus
   checkedInAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attendance"> | Date | string | null
+  reminderSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attendance"> | Date | string | null
+  reminderError?: Prisma.StringNullableWithAggregatesFilter<"Attendance"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Attendance"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Attendance"> | Date | string
 }
@@ -274,6 +298,8 @@ export type AttendanceCreateInput = {
   id?: string
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   member: Prisma.MemberCreateNestedOneWithoutAttendancesInput
@@ -288,6 +314,8 @@ export type AttendanceUncheckedCreateInput = {
   consumedPackageId?: string | null
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -296,6 +324,8 @@ export type AttendanceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   member?: Prisma.MemberUpdateOneRequiredWithoutAttendancesNestedInput
@@ -310,6 +340,8 @@ export type AttendanceUncheckedUpdateInput = {
   consumedPackageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -321,6 +353,8 @@ export type AttendanceCreateManyInput = {
   consumedPackageId?: string | null
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -329,6 +363,8 @@ export type AttendanceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -340,6 +376,8 @@ export type AttendanceUncheckedUpdateManyInput = {
   consumedPackageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -361,6 +399,8 @@ export type AttendanceCountOrderByAggregateInput = {
   consumedPackageId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   checkedInAt?: Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrder
+  reminderError?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -372,6 +412,8 @@ export type AttendanceMaxOrderByAggregateInput = {
   consumedPackageId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   checkedInAt?: Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrder
+  reminderError?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -383,6 +425,8 @@ export type AttendanceMinOrderByAggregateInput = {
   consumedPackageId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   checkedInAt?: Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrder
+  reminderError?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -525,6 +569,8 @@ export type AttendanceCreateWithoutMemberInput = {
   id?: string
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   classOccurrence: Prisma.ClassOccurrenceCreateNestedOneWithoutAttendancesInput
@@ -537,6 +583,8 @@ export type AttendanceUncheckedCreateWithoutMemberInput = {
   consumedPackageId?: string | null
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -577,6 +625,8 @@ export type AttendanceScalarWhereInput = {
   consumedPackageId?: Prisma.StringNullableFilter<"Attendance"> | string | null
   status?: Prisma.EnumAttendanceStatusFilter<"Attendance"> | $Enums.AttendanceStatus
   checkedInAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
+  reminderSentAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
+  reminderError?: Prisma.StringNullableFilter<"Attendance"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
 }
@@ -585,6 +635,8 @@ export type AttendanceCreateWithoutClassOccurrenceInput = {
   id?: string
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   member: Prisma.MemberCreateNestedOneWithoutAttendancesInput
@@ -597,6 +649,8 @@ export type AttendanceUncheckedCreateWithoutClassOccurrenceInput = {
   consumedPackageId?: string | null
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -631,6 +685,8 @@ export type AttendanceCreateWithoutConsumedPackageInput = {
   id?: string
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   member: Prisma.MemberCreateNestedOneWithoutAttendancesInput
@@ -643,6 +699,8 @@ export type AttendanceUncheckedCreateWithoutConsumedPackageInput = {
   classOccurrenceId: string
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -679,6 +737,8 @@ export type AttendanceCreateManyMemberInput = {
   consumedPackageId?: string | null
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -687,6 +747,8 @@ export type AttendanceUpdateWithoutMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   classOccurrence?: Prisma.ClassOccurrenceUpdateOneRequiredWithoutAttendancesNestedInput
@@ -699,6 +761,8 @@ export type AttendanceUncheckedUpdateWithoutMemberInput = {
   consumedPackageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -709,6 +773,8 @@ export type AttendanceUncheckedUpdateManyWithoutMemberInput = {
   consumedPackageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -719,6 +785,8 @@ export type AttendanceCreateManyClassOccurrenceInput = {
   consumedPackageId?: string | null
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -727,6 +795,8 @@ export type AttendanceUpdateWithoutClassOccurrenceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   member?: Prisma.MemberUpdateOneRequiredWithoutAttendancesNestedInput
@@ -739,6 +809,8 @@ export type AttendanceUncheckedUpdateWithoutClassOccurrenceInput = {
   consumedPackageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -749,6 +821,8 @@ export type AttendanceUncheckedUpdateManyWithoutClassOccurrenceInput = {
   consumedPackageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -759,6 +833,8 @@ export type AttendanceCreateManyConsumedPackageInput = {
   classOccurrenceId: string
   status?: $Enums.AttendanceStatus
   checkedInAt?: Date | string | null
+  reminderSentAt?: Date | string | null
+  reminderError?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -767,6 +843,8 @@ export type AttendanceUpdateWithoutConsumedPackageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   member?: Prisma.MemberUpdateOneRequiredWithoutAttendancesNestedInput
@@ -779,6 +857,8 @@ export type AttendanceUncheckedUpdateWithoutConsumedPackageInput = {
   classOccurrenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -789,6 +869,8 @@ export type AttendanceUncheckedUpdateManyWithoutConsumedPackageInput = {
   classOccurrenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumAttendanceStatusFieldUpdateOperationsInput | $Enums.AttendanceStatus
   checkedInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -802,6 +884,8 @@ export type AttendanceSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   consumedPackageId?: boolean
   status?: boolean
   checkedInAt?: boolean
+  reminderSentAt?: boolean
+  reminderError?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
@@ -816,6 +900,8 @@ export type AttendanceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   consumedPackageId?: boolean
   status?: boolean
   checkedInAt?: boolean
+  reminderSentAt?: boolean
+  reminderError?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
@@ -830,6 +916,8 @@ export type AttendanceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   consumedPackageId?: boolean
   status?: boolean
   checkedInAt?: boolean
+  reminderSentAt?: boolean
+  reminderError?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
@@ -844,11 +932,13 @@ export type AttendanceSelectScalar = {
   consumedPackageId?: boolean
   status?: boolean
   checkedInAt?: boolean
+  reminderSentAt?: boolean
+  reminderError?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memberId" | "classOccurrenceId" | "consumedPackageId" | "status" | "checkedInAt" | "createdAt" | "updatedAt", ExtArgs["result"]["attendance"]>
+export type AttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memberId" | "classOccurrenceId" | "consumedPackageId" | "status" | "checkedInAt" | "reminderSentAt" | "reminderError" | "createdAt" | "updatedAt", ExtArgs["result"]["attendance"]>
 export type AttendanceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
   classOccurrence?: boolean | Prisma.ClassOccurrenceDefaultArgs<ExtArgs>
@@ -879,6 +969,8 @@ export type $AttendancePayload<ExtArgs extends runtime.Types.Extensions.Internal
     consumedPackageId: string | null
     status: $Enums.AttendanceStatus
     checkedInAt: Date | null
+    reminderSentAt: Date | null
+    reminderError: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["attendance"]>
@@ -1313,6 +1405,8 @@ export interface AttendanceFieldRefs {
   readonly consumedPackageId: Prisma.FieldRef<"Attendance", 'String'>
   readonly status: Prisma.FieldRef<"Attendance", 'AttendanceStatus'>
   readonly checkedInAt: Prisma.FieldRef<"Attendance", 'DateTime'>
+  readonly reminderSentAt: Prisma.FieldRef<"Attendance", 'DateTime'>
+  readonly reminderError: Prisma.FieldRef<"Attendance", 'String'>
   readonly createdAt: Prisma.FieldRef<"Attendance", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Attendance", 'DateTime'>
 }

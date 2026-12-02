@@ -101,6 +101,10 @@ model Attendance {
   consumedPackageId String?
   status            AttendanceStatus @default(BOOKED)
   checkedInAt       DateTime?
+  // Class reminder push (see lib/reminders/class-reminder.ts). Set when a send
+  // is claimed; reminderError holds LINE's reason when the push was rejected.
+  reminderSentAt    DateTime?
+  reminderError     String?
   createdAt         DateTime         @default(now())
   updatedAt         DateTime         @updatedAt
 

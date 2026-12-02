@@ -45,6 +45,7 @@ Every variable is explained in `.env.example`. How they're set per project:
 | `ADMIN_PASSPHRASE` | its own | Same as the local `.env.local` |
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` | shared | shared (rate-limit counters add up across sites) |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.mitrjourneyyogastudio.com/` | that project's domain |
+| `LINE_MESSAGING_ACCESS_TOKEN`, `QSTASH_CURRENT_SIGNING_KEY`, `QSTASH_NEXT_SIGNING_KEY` | set | not set (no reminders) |
 
 `NEXT_PUBLIC_*` values are compiled into the build, so changing one needs a redeploy.
 Values marked sensitive in Vercel can't be read back.
@@ -72,6 +73,21 @@ rebuild, redeploy from the Vercel dashboard or API.
    you're on the wrong one.
 
 Never run the seed against prod. It deletes every class occurrence.
+
+## Class reminders
+
+Members get a LINE push from the MitrJourney Official Account before each booked class:
+3 hours before, or at 21:00 the evening before for classes starting before 10:00.
+The logic is in `lib/reminders/class-reminder.ts`.
+
+- An Upstash QStash schedule (`class-reminders`, region eu-central-1) calls
+  `POST https://www.mitrjourneyyogastudio.com/api/cron/class-reminders` every 15 minutes.
+  Recreate it with `scripts/setup-reminder-schedule.ts`.
+- Only `www` has a schedule. Dev and review use the same LINE account, so a schedule
+  there would message people from test data.
+- `Attendance.reminderSentAt` records when a reminder went out. `Attendance.reminderError`
+  records why LINE refused one, usually because the member hasn't added the account as a
+  friend, or the monthly message quota is used up.
 
 ## Supabase Storage
 
