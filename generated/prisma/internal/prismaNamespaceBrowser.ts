@@ -141,6 +141,8 @@ export const AttendanceScalarFieldEnum = {
   consumedPackageId: 'consumedPackageId',
   status: 'status',
   checkedInAt: 'checkedInAt',
+  reminderSentAt: 'reminderSentAt',
+  reminderError: 'reminderError',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
