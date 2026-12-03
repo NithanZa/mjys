@@ -5,12 +5,26 @@ import { createHash } from "node:crypto";
 
 const PUSH_URL = "https://api.line.me/v2/bot/message/push";
 
-export type LineMessage = { type: "text"; text: string };
+// Minimal Flex typing: we only build bubbles; LINE validates the rest.
+export type FlexBubble = { type: "bubble"; [key: string]: unknown };
+export type LineMessage =
+    | { type: "text"; text: string }
+    | { type: "flex"; altText: string; contents: FlexBubble };
 
 export type PushResult =
     | { ok: true }
     // retryable: worth trying again on a later run (rate limit, LINE outage, network).
     | { ok: false; retryable: boolean; status: number; error: string };
+
+/**
+ * Link that opens `path` inside the LINE MINI App, e.g. miniAppUrl("/book").
+ * Uses each deployment's NEXT_PUBLIC_LIFF_ID.
+ */
+export function miniAppUrl(path: string): string {
+    const liffId = process.env.NEXT_PUBLIC_LIFF_ID;
+    if (!liffId) throw new Error("NEXT_PUBLIC_LIFF_ID is not configured");
+    return `https://miniapp.line.me/${liffId}${path}`;
+}
 
 /**
  * Deterministic UUID for LINE's X-Line-Retry-Key, so retrying the same logical

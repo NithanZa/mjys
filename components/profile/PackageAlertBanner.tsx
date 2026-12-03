@@ -1,20 +1,23 @@
 import { cn } from "@/lib/cn";
-import { differenceInCalendarDays } from "date-fns";
+import { studioDaysBetween } from "@/lib/dates";
 import { PackageIcon } from "lucide-react";
 
 export interface PackageAlertBannerProps {
     expiresAt: string;
     classesRemaining: number;
+    /** Show from this many studio days before expiry (the lot's first LINE warning); null never shows. */
+    warnFromDays: number | null;
     className?: string;
 }
 
 export function PackageAlertBanner({
     expiresAt,
     classesRemaining,
+    warnFromDays,
     className,
 }: PackageAlertBannerProps) {
-    const daysLeft = differenceInCalendarDays(new Date(expiresAt), new Date());
-    if (daysLeft > 7) return null;
+    const daysLeft = studioDaysBetween(new Date(), new Date(expiresAt));
+    if (warnFromDays === null || daysLeft > warnFromDays) return null;
 
     const expLabel = new Date(expiresAt).toLocaleDateString("en-GB", {
         day: "numeric",

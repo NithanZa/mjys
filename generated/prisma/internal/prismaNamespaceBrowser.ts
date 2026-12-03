@@ -60,6 +60,7 @@ export const ModelName = {
   PackageOffer: 'PackageOffer',
   PendingPurchase: 'PendingPurchase',
   Package: 'Package',
+  PackageExpiryWarning: 'PackageExpiryWarning',
   ToyPart: 'ToyPart',
   MemberToyPart: 'MemberToyPart',
   Milestone: 'Milestone',
@@ -194,7 +195,8 @@ export const PackageOfferScalarFieldEnum = {
   perks: 'perks',
   highlight: 'highlight',
   sortOrder: 'sortOrder',
-  active: 'active'
+  active: 'active',
+  expiryWarningDays: 'expiryWarningDays'
 } as const
 
 export type PackageOfferScalarFieldEnum = (typeof PackageOfferScalarFieldEnum)[keyof typeof PackageOfferScalarFieldEnum]
@@ -225,10 +227,22 @@ export const PackageScalarFieldEnum = {
   expiresAt: 'expiresAt',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  expiryWarningDays: 'expiryWarningDays'
 } as const
 
 export type PackageScalarFieldEnum = (typeof PackageScalarFieldEnum)[keyof typeof PackageScalarFieldEnum]
+
+
+export const PackageExpiryWarningScalarFieldEnum = {
+  id: 'id',
+  packageId: 'packageId',
+  leadDays: 'leadDays',
+  sentAt: 'sentAt',
+  error: 'error'
+} as const
+
+export type PackageExpiryWarningScalarFieldEnum = (typeof PackageExpiryWarningScalarFieldEnum)[keyof typeof PackageExpiryWarningScalarFieldEnum]
 
 
 export const ToyPartScalarFieldEnum = {

@@ -87,6 +87,11 @@ export type PendingPurchase = Prisma.PendingPurchaseModel
  */
 export type Package = Prisma.PackageModel
 /**
+ * Model PackageExpiryWarning
+ * 
+ */
+export type PackageExpiryWarning = Prisma.PackageExpiryWarningModel
+/**
  * Model ToyPart
  * 
  */

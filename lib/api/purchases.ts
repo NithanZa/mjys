@@ -35,6 +35,8 @@ export interface Purchase {
 export interface NextExpiryView {
   classesRemaining: number;
   expiresAt: Date;
+  /** Largest expiry warning stage of the lot (days before expiry); null = no warnings. */
+  warnFromDays: number | null;
 }
 
 export interface UsePurchasesResult {
@@ -78,7 +80,7 @@ interface PurchasesWire {
   packages: PackageWire[];
   pendingPurchases: PendingPurchaseWire[];
   remainingClasses: number;
-  nextExpiry: { classesRemaining: number; expiresAt: string } | null;
+  nextExpiry: { classesRemaining: number; expiresAt: string; warnFromDays: number | null } | null;
 }
 
 const PurchasesContext = createContext<UsePurchasesResult | null>(null);
@@ -156,6 +158,7 @@ function usePurchasesState(): UsePurchasesResult {
           ? {
               classesRemaining: data.nextExpiry.classesRemaining,
               expiresAt: new Date(data.nextExpiry.expiresAt),
+              warnFromDays: data.nextExpiry.warnFromDays ?? null,
             }
           : null,
       );

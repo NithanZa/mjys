@@ -28,10 +28,12 @@ export type AggregatePackage = {
 
 export type PackageAvgAggregateOutputType = {
   classesRemaining: number | null
+  expiryWarningDays: number | null
 }
 
 export type PackageSumAggregateOutputType = {
   classesRemaining: number | null
+  expiryWarningDays: number[]
 }
 
 export type PackageMinAggregateOutputType = {
@@ -65,16 +67,19 @@ export type PackageCountAggregateOutputType = {
   status: number
   createdAt: number
   updatedAt: number
+  expiryWarningDays: number
   _all: number
 }
 
 
 export type PackageAvgAggregateInputType = {
   classesRemaining?: true
+  expiryWarningDays?: true
 }
 
 export type PackageSumAggregateInputType = {
   classesRemaining?: true
+  expiryWarningDays?: true
 }
 
 export type PackageMinAggregateInputType = {
@@ -108,6 +113,7 @@ export type PackageCountAggregateInputType = {
   status?: true
   createdAt?: true
   updatedAt?: true
+  expiryWarningDays?: true
   _all?: true
 }
 
@@ -206,6 +212,7 @@ export type PackageGroupByOutputType = {
   status: $Enums.PackageStatus
   createdAt: Date
   updatedAt: Date
+  expiryWarningDays: number[]
   _count: PackageCountAggregateOutputType | null
   _avg: PackageAvgAggregateOutputType | null
   _sum: PackageSumAggregateOutputType | null
@@ -240,9 +247,11 @@ export type PackageWhereInput = {
   status?: Prisma.EnumPackageStatusFilter<"Package"> | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFilter<"Package"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Package"> | Date | string
+  expiryWarningDays?: Prisma.IntNullableListFilter<"Package">
   member?: Prisma.XOR<Prisma.MemberScalarRelationFilter, Prisma.MemberWhereInput>
   offer?: Prisma.XOR<Prisma.PackageOfferScalarRelationFilter, Prisma.PackageOfferWhereInput>
   consumedAttendances?: Prisma.AttendanceListRelationFilter
+  expiryWarnings?: Prisma.PackageExpiryWarningListRelationFilter
 }
 
 export type PackageOrderByWithRelationInput = {
@@ -254,9 +263,11 @@ export type PackageOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  expiryWarningDays?: Prisma.SortOrder
   member?: Prisma.MemberOrderByWithRelationInput
   offer?: Prisma.PackageOfferOrderByWithRelationInput
   consumedAttendances?: Prisma.AttendanceOrderByRelationAggregateInput
+  expiryWarnings?: Prisma.PackageExpiryWarningOrderByRelationAggregateInput
 }
 
 export type PackageWhereUniqueInput = Prisma.AtLeast<{
@@ -271,9 +282,11 @@ export type PackageWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumPackageStatusFilter<"Package"> | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFilter<"Package"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Package"> | Date | string
+  expiryWarningDays?: Prisma.IntNullableListFilter<"Package">
   member?: Prisma.XOR<Prisma.MemberScalarRelationFilter, Prisma.MemberWhereInput>
   offer?: Prisma.XOR<Prisma.PackageOfferScalarRelationFilter, Prisma.PackageOfferWhereInput>
   consumedAttendances?: Prisma.AttendanceListRelationFilter
+  expiryWarnings?: Prisma.PackageExpiryWarningListRelationFilter
 }, "id">
 
 export type PackageOrderByWithAggregationInput = {
@@ -285,6 +298,7 @@ export type PackageOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  expiryWarningDays?: Prisma.SortOrder
   _count?: Prisma.PackageCountOrderByAggregateInput
   _avg?: Prisma.PackageAvgOrderByAggregateInput
   _max?: Prisma.PackageMaxOrderByAggregateInput
@@ -304,6 +318,7 @@ export type PackageScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumPackageStatusWithAggregatesFilter<"Package"> | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Package"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Package"> | Date | string
+  expiryWarningDays?: Prisma.IntNullableListFilter<"Package">
 }
 
 export type PackageCreateInput = {
@@ -313,9 +328,11 @@ export type PackageCreateInput = {
   status?: $Enums.PackageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
   member: Prisma.MemberCreateNestedOneWithoutPackagesInput
   offer: Prisma.PackageOfferCreateNestedOneWithoutPackagesInput
   consumedAttendances?: Prisma.AttendanceCreateNestedManyWithoutConsumedPackageInput
+  expiryWarnings?: Prisma.PackageExpiryWarningCreateNestedManyWithoutPackageInput
 }
 
 export type PackageUncheckedCreateInput = {
@@ -327,7 +344,9 @@ export type PackageUncheckedCreateInput = {
   status?: $Enums.PackageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
   consumedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutConsumedPackageInput
+  expiryWarnings?: Prisma.PackageExpiryWarningUncheckedCreateNestedManyWithoutPackageInput
 }
 
 export type PackageUpdateInput = {
@@ -337,9 +356,11 @@ export type PackageUpdateInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
   member?: Prisma.MemberUpdateOneRequiredWithoutPackagesNestedInput
   offer?: Prisma.PackageOfferUpdateOneRequiredWithoutPackagesNestedInput
   consumedAttendances?: Prisma.AttendanceUpdateManyWithoutConsumedPackageNestedInput
+  expiryWarnings?: Prisma.PackageExpiryWarningUpdateManyWithoutPackageNestedInput
 }
 
 export type PackageUncheckedUpdateInput = {
@@ -351,7 +372,9 @@ export type PackageUncheckedUpdateInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
   consumedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutConsumedPackageNestedInput
+  expiryWarnings?: Prisma.PackageExpiryWarningUncheckedUpdateManyWithoutPackageNestedInput
 }
 
 export type PackageCreateManyInput = {
@@ -363,6 +386,7 @@ export type PackageCreateManyInput = {
   status?: $Enums.PackageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
 }
 
 export type PackageUpdateManyMutationInput = {
@@ -372,6 +396,7 @@ export type PackageUpdateManyMutationInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
 }
 
 export type PackageUncheckedUpdateManyInput = {
@@ -383,6 +408,7 @@ export type PackageUncheckedUpdateManyInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
 }
 
 export type PackageListRelationFilter = {
@@ -409,10 +435,12 @@ export type PackageCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  expiryWarningDays?: Prisma.SortOrder
 }
 
 export type PackageAvgOrderByAggregateInput = {
   classesRemaining?: Prisma.SortOrder
+  expiryWarningDays?: Prisma.SortOrder
 }
 
 export type PackageMaxOrderByAggregateInput = {
@@ -439,6 +467,12 @@ export type PackageMinOrderByAggregateInput = {
 
 export type PackageSumOrderByAggregateInput = {
   classesRemaining?: Prisma.SortOrder
+  expiryWarningDays?: Prisma.SortOrder
+}
+
+export type PackageScalarRelationFilter = {
+  is?: Prisma.PackageWhereInput
+  isNot?: Prisma.PackageWhereInput
 }
 
 export type PackageCreateNestedManyWithoutMemberInput = {
@@ -541,8 +575,31 @@ export type PackageUncheckedUpdateManyWithoutOfferNestedInput = {
   deleteMany?: Prisma.PackageScalarWhereInput | Prisma.PackageScalarWhereInput[]
 }
 
+export type PackageCreateexpiryWarningDaysInput = {
+  set: number[]
+}
+
 export type EnumPackageStatusFieldUpdateOperationsInput = {
   set?: $Enums.PackageStatus
+}
+
+export type PackageUpdateexpiryWarningDaysInput = {
+  set?: number[]
+  push?: number | number[]
+}
+
+export type PackageCreateNestedOneWithoutExpiryWarningsInput = {
+  create?: Prisma.XOR<Prisma.PackageCreateWithoutExpiryWarningsInput, Prisma.PackageUncheckedCreateWithoutExpiryWarningsInput>
+  connectOrCreate?: Prisma.PackageCreateOrConnectWithoutExpiryWarningsInput
+  connect?: Prisma.PackageWhereUniqueInput
+}
+
+export type PackageUpdateOneRequiredWithoutExpiryWarningsNestedInput = {
+  create?: Prisma.XOR<Prisma.PackageCreateWithoutExpiryWarningsInput, Prisma.PackageUncheckedCreateWithoutExpiryWarningsInput>
+  connectOrCreate?: Prisma.PackageCreateOrConnectWithoutExpiryWarningsInput
+  upsert?: Prisma.PackageUpsertWithoutExpiryWarningsInput
+  connect?: Prisma.PackageWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PackageUpdateToOneWithWhereWithoutExpiryWarningsInput, Prisma.PackageUpdateWithoutExpiryWarningsInput>, Prisma.PackageUncheckedUpdateWithoutExpiryWarningsInput>
 }
 
 export type PackageCreateWithoutMemberInput = {
@@ -552,8 +609,10 @@ export type PackageCreateWithoutMemberInput = {
   status?: $Enums.PackageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
   offer: Prisma.PackageOfferCreateNestedOneWithoutPackagesInput
   consumedAttendances?: Prisma.AttendanceCreateNestedManyWithoutConsumedPackageInput
+  expiryWarnings?: Prisma.PackageExpiryWarningCreateNestedManyWithoutPackageInput
 }
 
 export type PackageUncheckedCreateWithoutMemberInput = {
@@ -564,7 +623,9 @@ export type PackageUncheckedCreateWithoutMemberInput = {
   status?: $Enums.PackageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
   consumedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutConsumedPackageInput
+  expiryWarnings?: Prisma.PackageExpiryWarningUncheckedCreateNestedManyWithoutPackageInput
 }
 
 export type PackageCreateOrConnectWithoutMemberInput = {
@@ -605,6 +666,7 @@ export type PackageScalarWhereInput = {
   status?: Prisma.EnumPackageStatusFilter<"Package"> | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFilter<"Package"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Package"> | Date | string
+  expiryWarningDays?: Prisma.IntNullableListFilter<"Package">
 }
 
 export type PackageCreateWithoutConsumedAttendancesInput = {
@@ -614,8 +676,10 @@ export type PackageCreateWithoutConsumedAttendancesInput = {
   status?: $Enums.PackageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
   member: Prisma.MemberCreateNestedOneWithoutPackagesInput
   offer: Prisma.PackageOfferCreateNestedOneWithoutPackagesInput
+  expiryWarnings?: Prisma.PackageExpiryWarningCreateNestedManyWithoutPackageInput
 }
 
 export type PackageUncheckedCreateWithoutConsumedAttendancesInput = {
@@ -627,6 +691,8 @@ export type PackageUncheckedCreateWithoutConsumedAttendancesInput = {
   status?: $Enums.PackageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
+  expiryWarnings?: Prisma.PackageExpiryWarningUncheckedCreateNestedManyWithoutPackageInput
 }
 
 export type PackageCreateOrConnectWithoutConsumedAttendancesInput = {
@@ -652,8 +718,10 @@ export type PackageUpdateWithoutConsumedAttendancesInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
   member?: Prisma.MemberUpdateOneRequiredWithoutPackagesNestedInput
   offer?: Prisma.PackageOfferUpdateOneRequiredWithoutPackagesNestedInput
+  expiryWarnings?: Prisma.PackageExpiryWarningUpdateManyWithoutPackageNestedInput
 }
 
 export type PackageUncheckedUpdateWithoutConsumedAttendancesInput = {
@@ -665,6 +733,8 @@ export type PackageUncheckedUpdateWithoutConsumedAttendancesInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
+  expiryWarnings?: Prisma.PackageExpiryWarningUncheckedUpdateManyWithoutPackageNestedInput
 }
 
 export type PackageCreateWithoutOfferInput = {
@@ -674,8 +744,10 @@ export type PackageCreateWithoutOfferInput = {
   status?: $Enums.PackageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
   member: Prisma.MemberCreateNestedOneWithoutPackagesInput
   consumedAttendances?: Prisma.AttendanceCreateNestedManyWithoutConsumedPackageInput
+  expiryWarnings?: Prisma.PackageExpiryWarningCreateNestedManyWithoutPackageInput
 }
 
 export type PackageUncheckedCreateWithoutOfferInput = {
@@ -686,7 +758,9 @@ export type PackageUncheckedCreateWithoutOfferInput = {
   status?: $Enums.PackageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
   consumedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutConsumedPackageInput
+  expiryWarnings?: Prisma.PackageExpiryWarningUncheckedCreateNestedManyWithoutPackageInput
 }
 
 export type PackageCreateOrConnectWithoutOfferInput = {
@@ -715,6 +789,74 @@ export type PackageUpdateManyWithWhereWithoutOfferInput = {
   data: Prisma.XOR<Prisma.PackageUpdateManyMutationInput, Prisma.PackageUncheckedUpdateManyWithoutOfferInput>
 }
 
+export type PackageCreateWithoutExpiryWarningsInput = {
+  id?: string
+  classesRemaining: number
+  expiresAt: Date | string
+  status?: $Enums.PackageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
+  member: Prisma.MemberCreateNestedOneWithoutPackagesInput
+  offer: Prisma.PackageOfferCreateNestedOneWithoutPackagesInput
+  consumedAttendances?: Prisma.AttendanceCreateNestedManyWithoutConsumedPackageInput
+}
+
+export type PackageUncheckedCreateWithoutExpiryWarningsInput = {
+  id?: string
+  memberId: string
+  packageOfferId: string
+  classesRemaining: number
+  expiresAt: Date | string
+  status?: $Enums.PackageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
+  consumedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutConsumedPackageInput
+}
+
+export type PackageCreateOrConnectWithoutExpiryWarningsInput = {
+  where: Prisma.PackageWhereUniqueInput
+  create: Prisma.XOR<Prisma.PackageCreateWithoutExpiryWarningsInput, Prisma.PackageUncheckedCreateWithoutExpiryWarningsInput>
+}
+
+export type PackageUpsertWithoutExpiryWarningsInput = {
+  update: Prisma.XOR<Prisma.PackageUpdateWithoutExpiryWarningsInput, Prisma.PackageUncheckedUpdateWithoutExpiryWarningsInput>
+  create: Prisma.XOR<Prisma.PackageCreateWithoutExpiryWarningsInput, Prisma.PackageUncheckedCreateWithoutExpiryWarningsInput>
+  where?: Prisma.PackageWhereInput
+}
+
+export type PackageUpdateToOneWithWhereWithoutExpiryWarningsInput = {
+  where?: Prisma.PackageWhereInput
+  data: Prisma.XOR<Prisma.PackageUpdateWithoutExpiryWarningsInput, Prisma.PackageUncheckedUpdateWithoutExpiryWarningsInput>
+}
+
+export type PackageUpdateWithoutExpiryWarningsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  classesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
+  member?: Prisma.MemberUpdateOneRequiredWithoutPackagesNestedInput
+  offer?: Prisma.PackageOfferUpdateOneRequiredWithoutPackagesNestedInput
+  consumedAttendances?: Prisma.AttendanceUpdateManyWithoutConsumedPackageNestedInput
+}
+
+export type PackageUncheckedUpdateWithoutExpiryWarningsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  memberId?: Prisma.StringFieldUpdateOperationsInput | string
+  packageOfferId?: Prisma.StringFieldUpdateOperationsInput | string
+  classesRemaining?: Prisma.IntFieldUpdateOperationsInput | number
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
+  consumedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutConsumedPackageNestedInput
+}
+
 export type PackageCreateManyMemberInput = {
   id?: string
   packageOfferId: string
@@ -723,6 +865,7 @@ export type PackageCreateManyMemberInput = {
   status?: $Enums.PackageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
 }
 
 export type PackageUpdateWithoutMemberInput = {
@@ -732,8 +875,10 @@ export type PackageUpdateWithoutMemberInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
   offer?: Prisma.PackageOfferUpdateOneRequiredWithoutPackagesNestedInput
   consumedAttendances?: Prisma.AttendanceUpdateManyWithoutConsumedPackageNestedInput
+  expiryWarnings?: Prisma.PackageExpiryWarningUpdateManyWithoutPackageNestedInput
 }
 
 export type PackageUncheckedUpdateWithoutMemberInput = {
@@ -744,7 +889,9 @@ export type PackageUncheckedUpdateWithoutMemberInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
   consumedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutConsumedPackageNestedInput
+  expiryWarnings?: Prisma.PackageExpiryWarningUncheckedUpdateManyWithoutPackageNestedInput
 }
 
 export type PackageUncheckedUpdateManyWithoutMemberInput = {
@@ -755,6 +902,7 @@ export type PackageUncheckedUpdateManyWithoutMemberInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
 }
 
 export type PackageCreateManyOfferInput = {
@@ -765,6 +913,7 @@ export type PackageCreateManyOfferInput = {
   status?: $Enums.PackageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  expiryWarningDays?: Prisma.PackageCreateexpiryWarningDaysInput | number[]
 }
 
 export type PackageUpdateWithoutOfferInput = {
@@ -774,8 +923,10 @@ export type PackageUpdateWithoutOfferInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
   member?: Prisma.MemberUpdateOneRequiredWithoutPackagesNestedInput
   consumedAttendances?: Prisma.AttendanceUpdateManyWithoutConsumedPackageNestedInput
+  expiryWarnings?: Prisma.PackageExpiryWarningUpdateManyWithoutPackageNestedInput
 }
 
 export type PackageUncheckedUpdateWithoutOfferInput = {
@@ -786,7 +937,9 @@ export type PackageUncheckedUpdateWithoutOfferInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
   consumedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutConsumedPackageNestedInput
+  expiryWarnings?: Prisma.PackageExpiryWarningUncheckedUpdateManyWithoutPackageNestedInput
 }
 
 export type PackageUncheckedUpdateManyWithoutOfferInput = {
@@ -797,6 +950,7 @@ export type PackageUncheckedUpdateManyWithoutOfferInput = {
   status?: Prisma.EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiryWarningDays?: Prisma.PackageUpdateexpiryWarningDaysInput | number[]
 }
 
 
@@ -806,10 +960,12 @@ export type PackageUncheckedUpdateManyWithoutOfferInput = {
 
 export type PackageCountOutputType = {
   consumedAttendances: number
+  expiryWarnings: number
 }
 
 export type PackageCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   consumedAttendances?: boolean | PackageCountOutputTypeCountConsumedAttendancesArgs
+  expiryWarnings?: boolean | PackageCountOutputTypeCountExpiryWarningsArgs
 }
 
 /**
@@ -829,6 +985,13 @@ export type PackageCountOutputTypeCountConsumedAttendancesArgs<ExtArgs extends r
   where?: Prisma.AttendanceWhereInput
 }
 
+/**
+ * PackageCountOutputType without action
+ */
+export type PackageCountOutputTypeCountExpiryWarningsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PackageExpiryWarningWhereInput
+}
+
 
 export type PackageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -839,9 +1002,11 @@ export type PackageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  expiryWarningDays?: boolean
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
   offer?: boolean | Prisma.PackageOfferDefaultArgs<ExtArgs>
   consumedAttendances?: boolean | Prisma.Package$consumedAttendancesArgs<ExtArgs>
+  expiryWarnings?: boolean | Prisma.Package$expiryWarningsArgs<ExtArgs>
   _count?: boolean | Prisma.PackageCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["package"]>
 
@@ -854,6 +1019,7 @@ export type PackageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  expiryWarningDays?: boolean
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
   offer?: boolean | Prisma.PackageOfferDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["package"]>
@@ -867,6 +1033,7 @@ export type PackageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  expiryWarningDays?: boolean
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
   offer?: boolean | Prisma.PackageOfferDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["package"]>
@@ -880,13 +1047,15 @@ export type PackageSelectScalar = {
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  expiryWarningDays?: boolean
 }
 
-export type PackageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memberId" | "packageOfferId" | "classesRemaining" | "expiresAt" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["package"]>
+export type PackageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memberId" | "packageOfferId" | "classesRemaining" | "expiresAt" | "status" | "createdAt" | "updatedAt" | "expiryWarningDays", ExtArgs["result"]["package"]>
 export type PackageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   member?: boolean | Prisma.MemberDefaultArgs<ExtArgs>
   offer?: boolean | Prisma.PackageOfferDefaultArgs<ExtArgs>
   consumedAttendances?: boolean | Prisma.Package$consumedAttendancesArgs<ExtArgs>
+  expiryWarnings?: boolean | Prisma.Package$expiryWarningsArgs<ExtArgs>
   _count?: boolean | Prisma.PackageCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PackageIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -904,6 +1073,7 @@ export type $PackagePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     member: Prisma.$MemberPayload<ExtArgs>
     offer: Prisma.$PackageOfferPayload<ExtArgs>
     consumedAttendances: Prisma.$AttendancePayload<ExtArgs>[]
+    expiryWarnings: Prisma.$PackageExpiryWarningPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -914,6 +1084,7 @@ export type $PackagePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     status: $Enums.PackageStatus
     createdAt: Date
     updatedAt: Date
+    expiryWarningDays: number[]
   }, ExtArgs["result"]["package"]>
   composites: {}
 }
@@ -1311,6 +1482,7 @@ export interface Prisma__PackageClient<T, Null = never, ExtArgs extends runtime.
   member<T extends Prisma.MemberDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MemberDefaultArgs<ExtArgs>>): Prisma.Prisma__MemberClient<runtime.Types.Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   offer<T extends Prisma.PackageOfferDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PackageOfferDefaultArgs<ExtArgs>>): Prisma.Prisma__PackageOfferClient<runtime.Types.Result.GetResult<Prisma.$PackageOfferPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   consumedAttendances<T extends Prisma.Package$consumedAttendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Package$consumedAttendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  expiryWarnings<T extends Prisma.Package$expiryWarningsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Package$expiryWarningsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PackageExpiryWarningPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1348,6 +1520,7 @@ export interface PackageFieldRefs {
   readonly status: Prisma.FieldRef<"Package", 'PackageStatus'>
   readonly createdAt: Prisma.FieldRef<"Package", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Package", 'DateTime'>
+  readonly expiryWarningDays: Prisma.FieldRef<"Package", 'Int[]'>
 }
     
 
@@ -1770,6 +1943,30 @@ export type Package$consumedAttendancesArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.AttendanceScalarFieldEnum | Prisma.AttendanceScalarFieldEnum[]
+}
+
+/**
+ * Package.expiryWarnings
+ */
+export type Package$expiryWarningsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PackageExpiryWarning
+   */
+  select?: Prisma.PackageExpiryWarningSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PackageExpiryWarning
+   */
+  omit?: Prisma.PackageExpiryWarningOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PackageExpiryWarningInclude<ExtArgs> | null
+  where?: Prisma.PackageExpiryWarningWhereInput
+  orderBy?: Prisma.PackageExpiryWarningOrderByWithRelationInput | Prisma.PackageExpiryWarningOrderByWithRelationInput[]
+  cursor?: Prisma.PackageExpiryWarningWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PackageExpiryWarningScalarFieldEnum | Prisma.PackageExpiryWarningScalarFieldEnum[]
 }
 
 /**

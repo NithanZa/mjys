@@ -73,6 +73,7 @@ export async function POST(request: NextRequest) {
             packageOfferId,
             classesRemaining: offer.classCount,
             expiresAt,
+            expiryWarningDays: offer.expiryWarningDays,
             status: "ACTIVE",
           },
         })

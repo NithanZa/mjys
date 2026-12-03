@@ -32,6 +32,7 @@ export type PackageOfferAvgAggregateOutputType = {
   classCount: number | null
   validityDays: number | null
   sortOrder: number | null
+  expiryWarningDays: number | null
 }
 
 export type PackageOfferSumAggregateOutputType = {
@@ -40,6 +41,7 @@ export type PackageOfferSumAggregateOutputType = {
   classCount: number | null
   validityDays: number | null
   sortOrder: number | null
+  expiryWarningDays: number[]
 }
 
 export type PackageOfferMinAggregateOutputType = {
@@ -83,6 +85,7 @@ export type PackageOfferCountAggregateOutputType = {
   highlight: number
   sortOrder: number
   active: number
+  expiryWarningDays: number
   _all: number
 }
 
@@ -93,6 +96,7 @@ export type PackageOfferAvgAggregateInputType = {
   classCount?: true
   validityDays?: true
   sortOrder?: true
+  expiryWarningDays?: true
 }
 
 export type PackageOfferSumAggregateInputType = {
@@ -101,6 +105,7 @@ export type PackageOfferSumAggregateInputType = {
   classCount?: true
   validityDays?: true
   sortOrder?: true
+  expiryWarningDays?: true
 }
 
 export type PackageOfferMinAggregateInputType = {
@@ -144,6 +149,7 @@ export type PackageOfferCountAggregateInputType = {
   highlight?: true
   sortOrder?: true
   active?: true
+  expiryWarningDays?: true
   _all?: true
 }
 
@@ -246,6 +252,7 @@ export type PackageOfferGroupByOutputType = {
   highlight: boolean
   sortOrder: number
   active: boolean
+  expiryWarningDays: number[]
   _count: PackageOfferCountAggregateOutputType | null
   _avg: PackageOfferAvgAggregateOutputType | null
   _sum: PackageOfferSumAggregateOutputType | null
@@ -284,6 +291,7 @@ export type PackageOfferWhereInput = {
   highlight?: Prisma.BoolFilter<"PackageOffer"> | boolean
   sortOrder?: Prisma.IntFilter<"PackageOffer"> | number
   active?: Prisma.BoolFilter<"PackageOffer"> | boolean
+  expiryWarningDays?: Prisma.IntNullableListFilter<"PackageOffer">
   pendingPurchases?: Prisma.PendingPurchaseListRelationFilter
   packages?: Prisma.PackageListRelationFilter
 }
@@ -301,6 +309,7 @@ export type PackageOfferOrderByWithRelationInput = {
   highlight?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  expiryWarningDays?: Prisma.SortOrder
   pendingPurchases?: Prisma.PendingPurchaseOrderByRelationAggregateInput
   packages?: Prisma.PackageOrderByRelationAggregateInput
 }
@@ -321,6 +330,7 @@ export type PackageOfferWhereUniqueInput = Prisma.AtLeast<{
   highlight?: Prisma.BoolFilter<"PackageOffer"> | boolean
   sortOrder?: Prisma.IntFilter<"PackageOffer"> | number
   active?: Prisma.BoolFilter<"PackageOffer"> | boolean
+  expiryWarningDays?: Prisma.IntNullableListFilter<"PackageOffer">
   pendingPurchases?: Prisma.PendingPurchaseListRelationFilter
   packages?: Prisma.PackageListRelationFilter
 }, "id">
@@ -338,6 +348,7 @@ export type PackageOfferOrderByWithAggregationInput = {
   highlight?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  expiryWarningDays?: Prisma.SortOrder
   _count?: Prisma.PackageOfferCountOrderByAggregateInput
   _avg?: Prisma.PackageOfferAvgOrderByAggregateInput
   _max?: Prisma.PackageOfferMaxOrderByAggregateInput
@@ -361,6 +372,7 @@ export type PackageOfferScalarWhereWithAggregatesInput = {
   highlight?: Prisma.BoolWithAggregatesFilter<"PackageOffer"> | boolean
   sortOrder?: Prisma.IntWithAggregatesFilter<"PackageOffer"> | number
   active?: Prisma.BoolWithAggregatesFilter<"PackageOffer"> | boolean
+  expiryWarningDays?: Prisma.IntNullableListFilter<"PackageOffer">
 }
 
 export type PackageOfferCreateInput = {
@@ -376,6 +388,7 @@ export type PackageOfferCreateInput = {
   highlight?: boolean
   sortOrder: number
   active?: boolean
+  expiryWarningDays?: Prisma.PackageOfferCreateexpiryWarningDaysInput | number[]
   pendingPurchases?: Prisma.PendingPurchaseCreateNestedManyWithoutOfferInput
   packages?: Prisma.PackageCreateNestedManyWithoutOfferInput
 }
@@ -393,6 +406,7 @@ export type PackageOfferUncheckedCreateInput = {
   highlight?: boolean
   sortOrder: number
   active?: boolean
+  expiryWarningDays?: Prisma.PackageOfferCreateexpiryWarningDaysInput | number[]
   pendingPurchases?: Prisma.PendingPurchaseUncheckedCreateNestedManyWithoutOfferInput
   packages?: Prisma.PackageUncheckedCreateNestedManyWithoutOfferInput
 }
@@ -410,6 +424,7 @@ export type PackageOfferUpdateInput = {
   highlight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiryWarningDays?: Prisma.PackageOfferUpdateexpiryWarningDaysInput | number[]
   pendingPurchases?: Prisma.PendingPurchaseUpdateManyWithoutOfferNestedInput
   packages?: Prisma.PackageUpdateManyWithoutOfferNestedInput
 }
@@ -427,6 +442,7 @@ export type PackageOfferUncheckedUpdateInput = {
   highlight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiryWarningDays?: Prisma.PackageOfferUpdateexpiryWarningDaysInput | number[]
   pendingPurchases?: Prisma.PendingPurchaseUncheckedUpdateManyWithoutOfferNestedInput
   packages?: Prisma.PackageUncheckedUpdateManyWithoutOfferNestedInput
 }
@@ -444,6 +460,7 @@ export type PackageOfferCreateManyInput = {
   highlight?: boolean
   sortOrder: number
   active?: boolean
+  expiryWarningDays?: Prisma.PackageOfferCreateexpiryWarningDaysInput | number[]
 }
 
 export type PackageOfferUpdateManyMutationInput = {
@@ -459,6 +476,7 @@ export type PackageOfferUpdateManyMutationInput = {
   highlight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiryWarningDays?: Prisma.PackageOfferUpdateexpiryWarningDaysInput | number[]
 }
 
 export type PackageOfferUncheckedUpdateManyInput = {
@@ -474,6 +492,7 @@ export type PackageOfferUncheckedUpdateManyInput = {
   highlight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiryWarningDays?: Prisma.PackageOfferUpdateexpiryWarningDaysInput | number[]
 }
 
 export type StringNullableListFilter<$PrismaModel = never> = {
@@ -481,6 +500,14 @@ export type StringNullableListFilter<$PrismaModel = never> = {
   has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
   hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
   hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
+export type IntNullableListFilter<$PrismaModel = never> = {
+  equals?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  has?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  hasEvery?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  hasSome?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
   isEmpty?: boolean
 }
 
@@ -497,6 +524,7 @@ export type PackageOfferCountOrderByAggregateInput = {
   highlight?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  expiryWarningDays?: Prisma.SortOrder
 }
 
 export type PackageOfferAvgOrderByAggregateInput = {
@@ -505,6 +533,7 @@ export type PackageOfferAvgOrderByAggregateInput = {
   classCount?: Prisma.SortOrder
   validityDays?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  expiryWarningDays?: Prisma.SortOrder
 }
 
 export type PackageOfferMaxOrderByAggregateInput = {
@@ -541,6 +570,7 @@ export type PackageOfferSumOrderByAggregateInput = {
   classCount?: Prisma.SortOrder
   validityDays?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  expiryWarningDays?: Prisma.SortOrder
 }
 
 export type PackageOfferNullableScalarRelationFilter = {
@@ -557,6 +587,10 @@ export type PackageOfferCreateperksInput = {
   set: string[]
 }
 
+export type PackageOfferCreateexpiryWarningDaysInput = {
+  set: number[]
+}
+
 export type EnumPackageTypeFieldUpdateOperationsInput = {
   set?: $Enums.PackageType
 }
@@ -564,6 +598,11 @@ export type EnumPackageTypeFieldUpdateOperationsInput = {
 export type PackageOfferUpdateperksInput = {
   set?: string[]
   push?: string | string[]
+}
+
+export type PackageOfferUpdateexpiryWarningDaysInput = {
+  set?: number[]
+  push?: number | number[]
 }
 
 export type PackageOfferCreateNestedOneWithoutPendingPurchasesInput = {
@@ -609,6 +648,7 @@ export type PackageOfferCreateWithoutPendingPurchasesInput = {
   highlight?: boolean
   sortOrder: number
   active?: boolean
+  expiryWarningDays?: Prisma.PackageOfferCreateexpiryWarningDaysInput | number[]
   packages?: Prisma.PackageCreateNestedManyWithoutOfferInput
 }
 
@@ -625,6 +665,7 @@ export type PackageOfferUncheckedCreateWithoutPendingPurchasesInput = {
   highlight?: boolean
   sortOrder: number
   active?: boolean
+  expiryWarningDays?: Prisma.PackageOfferCreateexpiryWarningDaysInput | number[]
   packages?: Prisma.PackageUncheckedCreateNestedManyWithoutOfferInput
 }
 
@@ -657,6 +698,7 @@ export type PackageOfferUpdateWithoutPendingPurchasesInput = {
   highlight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiryWarningDays?: Prisma.PackageOfferUpdateexpiryWarningDaysInput | number[]
   packages?: Prisma.PackageUpdateManyWithoutOfferNestedInput
 }
 
@@ -673,6 +715,7 @@ export type PackageOfferUncheckedUpdateWithoutPendingPurchasesInput = {
   highlight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiryWarningDays?: Prisma.PackageOfferUpdateexpiryWarningDaysInput | number[]
   packages?: Prisma.PackageUncheckedUpdateManyWithoutOfferNestedInput
 }
 
@@ -689,6 +732,7 @@ export type PackageOfferCreateWithoutPackagesInput = {
   highlight?: boolean
   sortOrder: number
   active?: boolean
+  expiryWarningDays?: Prisma.PackageOfferCreateexpiryWarningDaysInput | number[]
   pendingPurchases?: Prisma.PendingPurchaseCreateNestedManyWithoutOfferInput
 }
 
@@ -705,6 +749,7 @@ export type PackageOfferUncheckedCreateWithoutPackagesInput = {
   highlight?: boolean
   sortOrder: number
   active?: boolean
+  expiryWarningDays?: Prisma.PackageOfferCreateexpiryWarningDaysInput | number[]
   pendingPurchases?: Prisma.PendingPurchaseUncheckedCreateNestedManyWithoutOfferInput
 }
 
@@ -737,6 +782,7 @@ export type PackageOfferUpdateWithoutPackagesInput = {
   highlight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiryWarningDays?: Prisma.PackageOfferUpdateexpiryWarningDaysInput | number[]
   pendingPurchases?: Prisma.PendingPurchaseUpdateManyWithoutOfferNestedInput
 }
 
@@ -753,6 +799,7 @@ export type PackageOfferUncheckedUpdateWithoutPackagesInput = {
   highlight?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiryWarningDays?: Prisma.PackageOfferUpdateexpiryWarningDaysInput | number[]
   pendingPurchases?: Prisma.PendingPurchaseUncheckedUpdateManyWithoutOfferNestedInput
 }
 
@@ -809,6 +856,7 @@ export type PackageOfferSelect<ExtArgs extends runtime.Types.Extensions.Internal
   highlight?: boolean
   sortOrder?: boolean
   active?: boolean
+  expiryWarningDays?: boolean
   pendingPurchases?: boolean | Prisma.PackageOffer$pendingPurchasesArgs<ExtArgs>
   packages?: boolean | Prisma.PackageOffer$packagesArgs<ExtArgs>
   _count?: boolean | Prisma.PackageOfferCountOutputTypeDefaultArgs<ExtArgs>
@@ -827,6 +875,7 @@ export type PackageOfferSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   highlight?: boolean
   sortOrder?: boolean
   active?: boolean
+  expiryWarningDays?: boolean
 }, ExtArgs["result"]["packageOffer"]>
 
 export type PackageOfferSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -842,6 +891,7 @@ export type PackageOfferSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   highlight?: boolean
   sortOrder?: boolean
   active?: boolean
+  expiryWarningDays?: boolean
 }, ExtArgs["result"]["packageOffer"]>
 
 export type PackageOfferSelectScalar = {
@@ -857,9 +907,10 @@ export type PackageOfferSelectScalar = {
   highlight?: boolean
   sortOrder?: boolean
   active?: boolean
+  expiryWarningDays?: boolean
 }
 
-export type PackageOfferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "type" | "priceTHB" | "discountPriceTHB" | "classCount" | "validityDays" | "tagline" | "perks" | "highlight" | "sortOrder" | "active", ExtArgs["result"]["packageOffer"]>
+export type PackageOfferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "type" | "priceTHB" | "discountPriceTHB" | "classCount" | "validityDays" | "tagline" | "perks" | "highlight" | "sortOrder" | "active" | "expiryWarningDays", ExtArgs["result"]["packageOffer"]>
 export type PackageOfferInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pendingPurchases?: boolean | Prisma.PackageOffer$pendingPurchasesArgs<ExtArgs>
   packages?: boolean | Prisma.PackageOffer$packagesArgs<ExtArgs>
@@ -887,6 +938,7 @@ export type $PackageOfferPayload<ExtArgs extends runtime.Types.Extensions.Intern
     highlight: boolean
     sortOrder: number
     active: boolean
+    expiryWarningDays: number[]
   }, ExtArgs["result"]["packageOffer"]>
   composites: {}
 }
@@ -1324,6 +1376,7 @@ export interface PackageOfferFieldRefs {
   readonly highlight: Prisma.FieldRef<"PackageOffer", 'Boolean'>
   readonly sortOrder: Prisma.FieldRef<"PackageOffer", 'Int'>
   readonly active: Prisma.FieldRef<"PackageOffer", 'Boolean'>
+  readonly expiryWarningDays: Prisma.FieldRef<"PackageOffer", 'Int[]'>
 }
     
 

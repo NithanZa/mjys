@@ -294,6 +294,7 @@ export async function POST(
                     packageOfferId,
                     classesRemaining: offer.classCount,
                     expiresAt,
+                    expiryWarningDays: offer.expiryWarningDays,
                     status: "ACTIVE",
                 },
                 include: { offer: true },

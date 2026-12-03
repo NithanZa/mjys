@@ -64,3 +64,13 @@ export function studioDaysBetween(a: Date, b: Date): number {
     toZonedTime(a, STUDIO_TZ),
   );
 }
+
+/** Studio calendar date as a `yyyy-MM-dd` key. */
+export function studioDateKey(date: Date): string {
+  return format(toZonedTime(date, STUDIO_TZ), "yyyy-MM-dd");
+}
+
+/** Short studio date, e.g. "9 Dec". */
+export function formatDayMonth(date: Date): string {
+  return format(toZonedTime(date, STUDIO_TZ), "d MMM");
+}

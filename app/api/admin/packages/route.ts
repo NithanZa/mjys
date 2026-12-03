@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { verifyAdmin } from "@/lib/admin-auth";
 import { CACHE_TAGS, expireCacheTags } from "@/lib/cache/tags";
+import { defaultExpiryWarningDays, parseExpiryWarningDays } from "@/lib/packages/expiry-warnings";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +27,8 @@ export async function GET(request: NextRequest) {
 
 /**
  * POST /api/admin/packages
- * Creates a new PackageOffer.
+ * Creates a new PackageOffer. `expiryWarningDays` is optional and defaults to
+ * the formula in lib/packages/expiry-warnings.ts.
  */
 export async function POST(request: NextRequest) {
     const authError = await verifyAdmin(request);
@@ -46,6 +48,7 @@ export async function POST(request: NextRequest) {
             highlight,
             sortOrder,
             active,
+            expiryWarningDays,
         } = body;
 
         // Validation
@@ -73,6 +76,18 @@ export async function POST(request: NextRequest) {
             );
         }
 
+        const validity = parseInt(validityDays, 10);
+        let warningDays: number[];
+        if (expiryWarningDays === undefined) {
+            warningDays = defaultExpiryWarningDays(validity);
+        } else {
+            const parsed = parseExpiryWarningDays(expiryWarningDays, validity);
+            if (!parsed.ok) {
+                return NextResponse.json({ error: parsed.error }, { status: 400 });
+            }
+            warningDays = parsed.value;
+        }
+
         const offer = await prisma.packageOffer.create({
             data: {
                 name,
@@ -80,7 +95,8 @@ export async function POST(request: NextRequest) {
                 priceTHB: parseInt(priceTHB, 10),
                 discountPriceTHB: discountPriceTHB !== null && discountPriceTHB !== undefined && discountPriceTHB !== "" ? parseInt(discountPriceTHB, 10) : null,
                 classCount: parsedClassCount,
-                validityDays: parseInt(validityDays, 10),
+                validityDays: validity,
+                expiryWarningDays: warningDays,
                 tagline,
                 perks: Array.isArray(perks) ? perks : [],
                 highlight: Boolean(highlight),
