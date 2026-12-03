@@ -45,9 +45,11 @@ Every variable is explained in `.env.example`. How they're set per project:
 | `ADMIN_PASSPHRASE` | its own | Same as the local `.env.local` |
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` | shared | shared (rate-limit counters add up across sites) |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.mitrjourneyyogastudio.com/` | that project's domain |
-| `LINE_MESSAGING_ACCESS_TOKEN`, `QSTASH_CURRENT_SIGNING_KEY`, `QSTASH_NEXT_SIGNING_KEY` | set | not set (no reminders) |
+| `LINE_MESSAGING_ACCESS_TOKEN`, `QSTASH_CURRENT_SIGNING_KEY`, `QSTASH_NEXT_SIGNING_KEY` | set | not set (no reminders or expiry warnings) |
 
 `NEXT_PUBLIC_*` values are compiled into the build, so changing one needs a redeploy.
+`NEXT_PUBLIC_LIFF_ID` is also read on the server, to build the MINI App link on the
+expiry warning's "Book a class" button.
 Values marked sensitive in Vercel can't be read back.
 
 ## Releasing a change
@@ -88,6 +90,30 @@ The logic is in `lib/reminders/class-reminder.ts`.
 - `Attendance.reminderSentAt` records when a reminder went out. `Attendance.reminderError`
   records why LINE refused one, usually because the member hasn't added the account as a
   friend, or the monthly message quota is used up.
+
+## Package expiry warnings
+
+Members with unused classes get at most one LINE Flex card a day, at 10:00 studio time,
+listing every lot whose warning stage is due. A stage due tomorrow is sent along with
+today's, so the member isn't messaged two days running. The card's "Book a class" button
+opens `https://miniapp.line.me/<NEXT_PUBLIC_LIFF_ID>/book`, so it follows each
+deployment's LIFF ID.
+
+- The stages come from each offer's `expiryWarningDays`, which staff edit in
+  Admin > Pricing. They're copied onto each lot (`Package.expiryWarningDays`) when it's
+  created, so editing an offer only affects packages sold afterwards. The default is a
+  first warning `ceil(validityDays × 0.25)` days before expiry, plus a second at 7 days
+  when the first is 14 or more (7 → 2, 30 → 8, 60 → 15 and 7, 120 → 30 and 7).
+- The logic is in `lib/reminders/package-expiry.ts` (load, claim, push, record) and
+  `lib/reminders/package-expiry-plan.ts` (which stages are due, and the message).
+- An Upstash QStash schedule (`package-expiry-warnings`, region eu-central-1) calls
+  `POST https://www.mitrjourneyyogastudio.com/api/cron/package-expiry-warnings` daily at
+  10:00 Asia/Bangkok. Recreate it with `scripts/setup-package-expiry-schedule.ts`.
+- Only `www` has a schedule, for the same reason as class reminders.
+- `PackageExpiryWarning` has one row per (lot, stage) sent. `error` records why LINE
+  refused, for example the member isn't a friend of the OA or the monthly quota is used
+  up. Rows with an error are not retried. Rows with `error = 'skipped: before launch'`
+  were inserted by the migration for stages already past at launch; they were never sent.
 
 ## Supabase Storage
 

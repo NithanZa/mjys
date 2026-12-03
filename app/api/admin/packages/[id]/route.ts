@@ -3,12 +3,15 @@ import { prisma } from "@/lib/db";
 import { verifyAdmin } from "@/lib/admin-auth";
 import type { Prisma } from "@/generated/prisma/client";
 import { CACHE_TAGS, expireCacheTags } from "@/lib/cache/tags";
+import { parseExpiryWarningDays } from "@/lib/packages/expiry-warnings";
 
 export const dynamic = "force-dynamic";
 
 /**
  * PATCH /api/admin/packages/[id]
- * Updates properties of a specific PackageOffer (name, type, priceTHB, classCount, validityDays, tagline, perks, active, highlight, sortOrder).
+ * Updates properties of a specific PackageOffer (name, type, priceTHB, discountPriceTHB, classCount, validityDays,
+ * expiryWarningDays, tagline, perks, active, highlight, sortOrder). The warning days are checked against the
+ * effective validityDays (the new value if sent, otherwise the stored one).
  */
 export async function PATCH(
     request: NextRequest,
@@ -20,7 +23,7 @@ export async function PATCH(
     const { id } = await props.params;
     try {
         const body = await request.json();
-        const { name, type, priceTHB, discountPriceTHB, classCount, validityDays, tagline, perks, active, highlight, sortOrder } = body;
+        const { name, type, priceTHB, discountPriceTHB, classCount, validityDays, expiryWarningDays, tagline, perks, active, highlight, sortOrder } = body;
 
         const updateData: Prisma.PackageOfferUpdateInput = {};
         if (name !== undefined) updateData.name = name;
@@ -49,6 +52,24 @@ export async function PATCH(
             updateData.classCount = parsedClassCount;
         }
         if (validityDays !== undefined) updateData.validityDays = parseInt(validityDays, 10);
+        if (expiryWarningDays !== undefined || validityDays !== undefined) {
+            const current = await prisma.packageOffer.findUnique({
+                where: { id },
+                select: { validityDays: true, expiryWarningDays: true },
+            });
+            if (!current) {
+                return NextResponse.json({ error: "Package offer not found" }, { status: 404 });
+            }
+            const effectiveValidity = validityDays !== undefined ? parseInt(validityDays, 10) : current.validityDays;
+            const parsed = parseExpiryWarningDays(
+                expiryWarningDays !== undefined ? expiryWarningDays : current.expiryWarningDays,
+                effectiveValidity,
+            );
+            if (!parsed.ok) {
+                return NextResponse.json({ error: parsed.error }, { status: 400 });
+            }
+            if (expiryWarningDays !== undefined) updateData.expiryWarningDays = parsed.value;
+        }
         if (tagline !== undefined) updateData.tagline = tagline;
         if (perks !== undefined) updateData.perks = perks;
         if (active !== undefined) updateData.active = Boolean(active);
@@ -128,7 +149,8 @@ export async function DELETE(
                 );
             }
 
-            // Move members' packages and pending purchases to the target package offer, then delete
+            // Move members' packages and pending purchases to the target package offer, then delete.
+            // Moved lots keep their own expiryWarningDays snapshot (not the target offer's).
             await prisma.$transaction([
                 prisma.package.updateMany({
                     where: { packageOfferId: id },

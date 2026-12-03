@@ -131,11 +131,12 @@ export default function ProfilePage() {
                     classesAttended={member.classesAttended}
                 />
 
-                {/* 2. Remaining-classes expiry alert (shows only when ≤7 days left) */}
+                {/* 2. Remaining-classes expiry alert (shows from the lot's first LINE expiry warning) */}
                 {nextExpiry && (
                     <PackageAlertBanner
                         expiresAt={nextExpiry.expiresAt.toISOString()}
                         classesRemaining={nextExpiry.classesRemaining}
+                        warnFromDays={nextExpiry.warnFromDays}
                     />
                 )}
 

@@ -393,6 +393,7 @@ export const ModelName = {
   PackageOffer: 'PackageOffer',
   PendingPurchase: 'PendingPurchase',
   Package: 'Package',
+  PackageExpiryWarning: 'PackageExpiryWarning',
   ToyPart: 'ToyPart',
   MemberToyPart: 'MemberToyPart',
   Milestone: 'Milestone',
@@ -412,7 +413,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "member" | "instructor" | "classOccurrence" | "attendance" | "homeContent" | "homeBanner" | "packageOffer" | "pendingPurchase" | "package" | "toyPart" | "memberToyPart" | "milestone" | "memberMilestone"
+    modelProps: "member" | "instructor" | "classOccurrence" | "attendance" | "homeContent" | "homeBanner" | "packageOffer" | "pendingPurchase" | "package" | "packageExpiryWarning" | "toyPart" | "memberToyPart" | "milestone" | "memberMilestone"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1082,6 +1083,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PackageExpiryWarning: {
+      payload: Prisma.$PackageExpiryWarningPayload<ExtArgs>
+      fields: Prisma.PackageExpiryWarningFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PackageExpiryWarningFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageExpiryWarningPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PackageExpiryWarningFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageExpiryWarningPayload>
+        }
+        findFirst: {
+          args: Prisma.PackageExpiryWarningFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageExpiryWarningPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PackageExpiryWarningFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageExpiryWarningPayload>
+        }
+        findMany: {
+          args: Prisma.PackageExpiryWarningFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageExpiryWarningPayload>[]
+        }
+        create: {
+          args: Prisma.PackageExpiryWarningCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageExpiryWarningPayload>
+        }
+        createMany: {
+          args: Prisma.PackageExpiryWarningCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PackageExpiryWarningCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageExpiryWarningPayload>[]
+        }
+        delete: {
+          args: Prisma.PackageExpiryWarningDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageExpiryWarningPayload>
+        }
+        update: {
+          args: Prisma.PackageExpiryWarningUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageExpiryWarningPayload>
+        }
+        deleteMany: {
+          args: Prisma.PackageExpiryWarningDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PackageExpiryWarningUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PackageExpiryWarningUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageExpiryWarningPayload>[]
+        }
+        upsert: {
+          args: Prisma.PackageExpiryWarningUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PackageExpiryWarningPayload>
+        }
+        aggregate: {
+          args: Prisma.PackageExpiryWarningAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePackageExpiryWarning>
+        }
+        groupBy: {
+          args: Prisma.PackageExpiryWarningGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PackageExpiryWarningGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PackageExpiryWarningCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PackageExpiryWarningCountAggregateOutputType> | number
+        }
+      }
+    }
     ToyPart: {
       payload: Prisma.$ToyPartPayload<ExtArgs>
       fields: Prisma.ToyPartFieldRefs
@@ -1529,7 +1604,8 @@ export const PackageOfferScalarFieldEnum = {
   perks: 'perks',
   highlight: 'highlight',
   sortOrder: 'sortOrder',
-  active: 'active'
+  active: 'active',
+  expiryWarningDays: 'expiryWarningDays'
 } as const
 
 export type PackageOfferScalarFieldEnum = (typeof PackageOfferScalarFieldEnum)[keyof typeof PackageOfferScalarFieldEnum]
@@ -1560,10 +1636,22 @@ export const PackageScalarFieldEnum = {
   expiresAt: 'expiresAt',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  expiryWarningDays: 'expiryWarningDays'
 } as const
 
 export type PackageScalarFieldEnum = (typeof PackageScalarFieldEnum)[keyof typeof PackageScalarFieldEnum]
+
+
+export const PackageExpiryWarningScalarFieldEnum = {
+  id: 'id',
+  packageId: 'packageId',
+  leadDays: 'leadDays',
+  sentAt: 'sentAt',
+  error: 'error'
+} as const
+
+export type PackageExpiryWarningScalarFieldEnum = (typeof PackageExpiryWarningScalarFieldEnum)[keyof typeof PackageExpiryWarningScalarFieldEnum]
 
 
 export const ToyPartScalarFieldEnum = {
@@ -1934,6 +2022,7 @@ export type GlobalOmitConfig = {
   packageOffer?: Prisma.PackageOfferOmit
   pendingPurchase?: Prisma.PendingPurchaseOmit
   package?: Prisma.PackageOmit
+  packageExpiryWarning?: Prisma.PackageExpiryWarningOmit
   toyPart?: Prisma.ToyPartOmit
   memberToyPart?: Prisma.MemberToyPartOmit
   milestone?: Prisma.MilestoneOmit

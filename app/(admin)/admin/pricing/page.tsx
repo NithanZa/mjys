@@ -12,7 +12,9 @@ import {
     Loader,
     Trash2,
     Plus,
+    X,
 } from "lucide-react";
+import { defaultExpiryWarningDays } from "@/lib/packages/expiry-warnings";
 
 type PackageType = "CLASSES_5" | "CLASSES_10" | "CLASSES_20" | "WALK_IN";
 
@@ -29,6 +31,14 @@ interface Offer {
     highlight: boolean;
     sortOrder: number;
     active: boolean;
+    expiryWarningDays: number[];
+}
+
+/** A stage being edited; "" is a newly added stage not filled in yet. */
+type WarningStage = number | "";
+
+function warningsLabel(days: number[]): string {
+    return days.length === 0 ? "no warnings" : `warns ${days.map((d) => `${d}d`).join(", ")}`;
 }
 
 export default function AdminPricingPage() {
@@ -56,6 +66,35 @@ export default function AdminPricingPage() {
     const [formActive, setFormActive] = useState(true);
     const [formHighlight, setFormHighlight] = useState(false);
     const [formSortOrder, setFormSortOrder] = useState(0);
+    const [formWarningDays, setFormWarningDays] = useState<WarningStage[]>([]);
+    // True once staff change the stages by hand; until then they follow validity.
+    const [warningsEdited, setWarningsEdited] = useState(false);
+
+    const handleValidityChange = (v: number) => {
+        setFormValidity(v);
+        if (!warningsEdited && Number.isInteger(v) && v >= 1) {
+            setFormWarningDays(defaultExpiryWarningDays(v));
+        }
+    };
+
+    const handleWarningDaysChange = (days: WarningStage[]) => {
+        setFormWarningDays(days);
+        setWarningsEdited(true);
+    };
+
+    const handleUseSuggestedWarnings = () => {
+        setFormWarningDays(Number.isInteger(formValidity) && formValidity >= 1 ? defaultExpiryWarningDays(formValidity) : []);
+        setWarningsEdited(false);
+    };
+
+    /** The stages to send, or null (after alerting) if a stage is still empty. */
+    const warningDaysForSubmit = (): number[] | null => {
+        if (formWarningDays.some((d) => d === "")) {
+            alert("Fill in or remove the empty expiry warning.");
+            return null;
+        }
+        return formWarningDays as number[];
+    };
 
     const loadOffers = useCallback(async () => {
         setLoading(true);
@@ -90,6 +129,8 @@ export default function AdminPricingPage() {
         setFormActive(true);
         setFormHighlight(false);
         setFormSortOrder(0);
+        setFormWarningDays(defaultExpiryWarningDays(30));
+        setWarningsEdited(false);
         setAddModalOpen(true);
     };
 
@@ -106,6 +147,8 @@ export default function AdminPricingPage() {
         setFormActive(offer.active);
         setFormHighlight(offer.highlight);
         setFormSortOrder(offer.sortOrder);
+        setFormWarningDays(offer.expiryWarningDays);
+        setWarningsEdited(true);
     };
 
     const handleDeleteClick = (offer: Offer) => {
@@ -143,6 +186,8 @@ export default function AdminPricingPage() {
 
     const handleCreateSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        const expiryWarningDays = warningDaysForSubmit();
+        if (!expiryWarningDays) return;
         setSubmitting(true);
         try {
             const perks = formPerksStr
@@ -160,6 +205,7 @@ export default function AdminPricingPage() {
                     discountPriceTHB: formDiscountPrice === "" ? null : parseInt(String(formDiscountPrice), 10),
                     classCount: parseInt(String(formClassCount), 10),
                     validityDays: formValidity,
+                    expiryWarningDays,
                     tagline: formTagline,
                     perks,
                     active: formActive,
@@ -187,6 +233,8 @@ export default function AdminPricingPage() {
     const handleEditSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!selectedOffer) return;
+        const expiryWarningDays = warningDaysForSubmit();
+        if (!expiryWarningDays) return;
 
         setSubmitting(true);
         try {
@@ -205,6 +253,7 @@ export default function AdminPricingPage() {
                     discountPriceTHB: formDiscountPrice === "" ? null : parseInt(String(formDiscountPrice), 10),
                     classCount: parseInt(String(formClassCount), 10),
                     validityDays: formValidity,
+                    expiryWarningDays,
                     tagline: formTagline,
                     perks,
                     active: formActive,
@@ -359,7 +408,7 @@ export default function AdminPricingPage() {
                                         </span>
                                     )}
                                     <span className="font-sans text-caption text-neutral-text-3">
-                                        / {offer.classCount} class{offer.classCount !== 1 ? "es" : ""} · {offer.validityDays}d
+                                        / {offer.classCount} class{offer.classCount !== 1 ? "es" : ""} · {offer.validityDays}d · {warningsLabel(offer.expiryWarningDays)}
                                     </span>
                                 </div>
 
@@ -484,7 +533,7 @@ export default function AdminPricingPage() {
                             label="Validity (Days)"
                             type="number"
                             value={formValidity}
-                            onChange={(e) => setFormValidity(parseInt(e.target.value, 10))}
+                            onChange={(e) => handleValidityChange(parseInt(e.target.value, 10))}
                             required
                         />
                         <TextField
@@ -496,6 +545,13 @@ export default function AdminPricingPage() {
                             required
                         />
                     </div>
+
+                    <ExpiryWarningsField
+                        days={formWarningDays}
+                        validityDays={formValidity}
+                        onChange={handleWarningDaysChange}
+                        onUseSuggested={handleUseSuggestedWarnings}
+                    />
 
                     <TextField
                         label="Tagline / Description slogan"
@@ -638,7 +694,7 @@ export default function AdminPricingPage() {
                                 label="Validity (Days)"
                                 type="number"
                                 value={formValidity}
-                                onChange={(e) => setFormValidity(parseInt(e.target.value, 10))}
+                                onChange={(e) => handleValidityChange(parseInt(e.target.value, 10))}
                                 required
                             />
                             <TextField
@@ -650,6 +706,13 @@ export default function AdminPricingPage() {
                                 required
                             />
                         </div>
+
+                        <ExpiryWarningsField
+                            days={formWarningDays}
+                            validityDays={formValidity}
+                            onChange={handleWarningDaysChange}
+                            onUseSuggested={handleUseSuggestedWarnings}
+                        />
 
                         <TextField
                             label="Tagline / Description slogan"
@@ -840,6 +903,81 @@ export default function AdminPricingPage() {
                     </form>
                 )}
             </Modal>
+        </div>
+    );
+}
+
+function ExpiryWarningsField({
+    days,
+    validityDays,
+    onChange,
+    onUseSuggested,
+}: {
+    days: WarningStage[];
+    validityDays: number;
+    onChange: (days: WarningStage[]) => void;
+    onUseSuggested: () => void;
+}) {
+    const max = Number.isInteger(validityDays) && validityDays > 1 ? validityDays - 1 : undefined;
+    return (
+        <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-2">
+                <label className="text-caption font-medium text-neutral-text-2">Expiry warnings (LINE)</label>
+                <button
+                    type="button"
+                    onClick={onUseSuggested}
+                    className="text-caption font-medium text-primary-600 hover:underline"
+                >
+                    Use suggested
+                </button>
+            </div>
+            {days.length === 0 && (
+                <p className="text-caption text-neutral-text-3">No warnings for this package.</p>
+            )}
+            {days.map((d, i) => (
+                <div key={i} className="flex items-center gap-2">
+                    <input
+                        type="number"
+                        min={1}
+                        max={max}
+                        step={1}
+                        required
+                        value={d}
+                        onChange={(e) => {
+                            const next = [...days];
+                            next[i] = e.target.value === "" ? "" : parseInt(e.target.value, 10);
+                            onChange(next);
+                        }}
+                        aria-label={`Warning ${i + 1}, days before expiry`}
+                        className="w-24 h-11 px-3 rounded-sm bg-neutral-card border border-neutral-line text-neutral-text focus-visible:outline-primary-500"
+                    />
+                    <span className="text-body-sm text-neutral-text-2">days before expiry</span>
+                    <button
+                        type="button"
+                        onClick={() => onChange(days.filter((_, j) => j !== i))}
+                        className="ml-auto p-2 rounded-sm text-neutral-text-3 hover:bg-error-bg hover:text-error-fg"
+                        title="Remove warning"
+                        aria-label={`Remove warning ${i + 1}`}
+                    >
+                        <X className="h-4 w-4" />
+                    </button>
+                </div>
+            ))}
+            <div>
+                <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    leftIcon={<Plus className="h-4 w-4" />}
+                    onClick={() => onChange([...days, ""])}
+                >
+                    Add warning
+                </Button>
+            </div>
+            <p className="text-caption text-neutral-text-3">
+                Members with unused classes get a LINE message this many days before the lot expires. Changes apply to
+                packages sold from now on.
+            </p>
         </div>
     );
 }

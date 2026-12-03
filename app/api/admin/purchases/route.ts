@@ -110,6 +110,7 @@ export async function POST(request: NextRequest) {
                             packageOfferId: pending.packageOfferId!,
                             classesRemaining: pending.offer!.classCount,
                             expiresAt: expiresAt,
+                            expiryWarningDays: pending.offer!.expiryWarningDays,
                             status: "ACTIVE",
                         },
                         include: { offer: true },

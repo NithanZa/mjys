@@ -169,6 +169,8 @@ model PackageOffer {
   highlight       Boolean     @default(false)
   sortOrder       Int
   active          Boolean     @default(true)
+  // Lead days before expiry for LINE expiry warnings, sorted descending. Copied onto each Package at creation.
+  expiryWarningDays Int[]     @default([])
 
   pendingPurchases PendingPurchase[]
   packages         Package[]
@@ -222,13 +224,31 @@ model Package {
   status           PackageStatus @default(ACTIVE)
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
+  // Snapshot of the offer's warning days when this lot was created. Editing the offer doesn't change it.
+  expiryWarningDays Int[]        @default([])
 
   member Member       @relation(fields: [memberId], references: [id], onDelete: Cascade)
   offer  PackageOffer @relation(fields: [packageOfferId], references: [id], onDelete: Cascade)
   consumedAttendances Attendance[]
+  expiryWarnings      PackageExpiryWarning[]
 
   @@index([memberId])
   @@index([packageOfferId])
+}
+
+// LINE expiry warning per (lot, stage). See lib/reminders/package-expiry.ts.
+// A row is the claim: sentAt is set when the send is claimed; error holds
+// LINE's reason when the push was rejected permanently (not retried).
+model PackageExpiryWarning {
+  id        String   @id @default(cuid())
+  packageId String
+  leadDays  Int
+  sentAt    DateTime @default(now())
+  error     String?
+
+  package Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@unique([packageId, leadDays])
 }
 
 // -----------------------------------------------------------------------------

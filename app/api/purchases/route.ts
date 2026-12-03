@@ -62,6 +62,10 @@ export async function GET(request: NextRequest) {
                 ? {
                     classesRemaining: nextLot.classesRemaining,
                     expiresAt: nextLot.expiresAt,
+                    // The lot's first LINE expiry warning, so the Profile banner appears the same day.
+                    warnFromDays: nextLot.expiryWarningDays.length > 0
+                        ? Math.max(...nextLot.expiryWarningDays)
+                        : null,
                 }
                 : null,
         });
@@ -219,6 +223,7 @@ export async function PATCH(request: NextRequest) {
                             packageOfferId: pending.packageOfferId!,
                             classesRemaining: pending.offer!.classCount,
                             expiresAt: expiresAt,
+                            expiryWarningDays: pending.offer!.expiryWarningDays,
                             status: "ACTIVE",
                         },
                         include: { offer: true },
