@@ -106,3 +106,18 @@ export function shapeAttendeesResponse(input: ShapeAttendeesInput): AttendeesRes
         },
     };
 }
+
+/** Compact "Who's going" for a class card in the schedule list. */
+export interface AttendeesPreview {
+    count: number;
+    /** Up to PREVIEW_SIZE visible attendees, viewer first. */
+    attendees: PublicAttendee[];
+}
+
+export const PREVIEW_SIZE = 3;
+
+/** Trims a member response for a list card. Guests never get a preview. */
+export function toAttendeesPreview(res: AttendeesResponse): AttendeesPreview | null {
+    if (res.audience !== "member") return null;
+    return { count: res.count, attendees: res.attendees.slice(0, PREVIEW_SIZE) };
+}

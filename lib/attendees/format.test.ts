@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { formatGoingLine } from "./format";
+import { formatGoingCaption, formatGoingLine } from "./format";
 import type { PublicAttendee } from "./shape";
 
 const p = (name: string, isYou = false): PublicAttendee => ({ name, pictureUrl: null, isYou });
@@ -27,5 +27,16 @@ describe("formatGoingLine", () => {
 
     test("nobody named", () => {
         assert.equal(formatGoingLine([], 3), "3 going");
+    });
+});
+
+describe("formatGoingCaption", () => {
+    const a = (name: string, isYou = false) => ({ name, pictureUrl: null, isYou });
+    test("adds 'going' only when the line doesn't already say it", () => {
+        assert.equal(formatGoingCaption([a("Mint"), a("Ploy")], 8), "Mint, Ploy and 6 others going");
+        assert.equal(formatGoingCaption([a("Mint"), a("Ploy")], 2), "Mint and Ploy going");
+        assert.equal(formatGoingCaption([a("Mint")], 1), "Mint is going");
+        assert.equal(formatGoingCaption([a("Me", true)], 1), "You're going");
+        assert.equal(formatGoingCaption([], 4), "4 going");
     });
 });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { AttendeesResponse } from "@/lib/attendees/shape";
+import type { AttendeesPreview, AttendeesResponse } from "@/lib/attendees/shape";
 
 export type { AttendeesResponse, PublicAttendee } from "@/lib/attendees/shape";
 
@@ -96,4 +96,62 @@ export function useOccurrenceAttendees(
         status: current ? state.status : "loading",
         refresh,
     };
+}
+
+export type { AttendeesPreview } from "@/lib/attendees/shape";
+
+/**
+ * "Who's going" previews for the class cards in the schedule list, fetched in
+ * one request per set of ids and kept in memory only. Guests get an empty map.
+ * Call `refresh` after booking or cancelling.
+ */
+export function useAttendeesPreviews(
+    occurrenceIds: string[],
+    enabled: boolean,
+    viewerKey: string,
+): { previews: Record<string, AttendeesPreview>; refresh: () => void } {
+    const idsKey = occurrenceIds.join(",");
+    // Keyed by viewer so a different member (or a changed visibility setting) never sees stale previews.
+    const [state, setState] = useState<{ viewerKey: string; previews: Record<string, AttendeesPreview> }>({
+        viewerKey: "",
+        previews: {},
+    });
+    const [tick, setTick] = useState(0);
+
+    useEffect(() => {
+        if (!enabled || idsKey === "") return;
+        const ac = new AbortController();
+        fetch(`/api/classes/attendees-preview?ids=${encodeURIComponent(idsKey)}`, {
+            cache: "no-store",
+            signal: ac.signal,
+        })
+            .then((res) => {
+                if (!res.ok) throw new Error(`Failed to load previews (${res.status})`);
+                return res.json() as Promise<{ previews: Record<string, AttendeesPreview> }>;
+            })
+            .then((data) =>
+                setState((prev) => ({
+                    viewerKey,
+                    previews: {
+                        ...(prev.viewerKey === viewerKey ? prev.previews : {}),
+                        ...emptyFor(idsKey, data.previews),
+                        ...data.previews,
+                    },
+                })),
+            )
+            .catch((err: unknown) => {
+                if (!ac.signal.aborted) console.error("Failed to load attendee previews:", err);
+            });
+        return () => ac.abort();
+    }, [enabled, idsKey, viewerKey, tick]);
+
+    const refresh = useCallback(() => setTick((t) => t + 1), []);
+    return { previews: enabled && state.viewerKey === viewerKey ? state.previews : {}, refresh };
+}
+
+/** Classes with nobody booked come back missing; clear any stale preview for them. */
+function emptyFor(idsKey: string, got: Record<string, AttendeesPreview>): Record<string, AttendeesPreview> {
+    const out: Record<string, AttendeesPreview> = {};
+    for (const id of idsKey.split(",")) if (!got[id]) out[id] = { count: 0, attendees: [] };
+    return out;
 }

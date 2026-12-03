@@ -21,3 +21,9 @@ export function formatGoingLine(attendees: PublicAttendee[], count: number): str
     if (named.length === 1) return `${named[0]} and ${others(rest)}`;
     return `${named[0]}, ${named[1]} and ${others(rest)}`;
 }
+
+/** The one-line caption on a schedule card, e.g. "Mint, Ploy and 6 others going". */
+export function formatGoingCaption(attendees: PublicAttendee[], count: number): string {
+    const line = formatGoingLine(attendees, count);
+    return line.endsWith("going") ? line : `${line} going`;
+}

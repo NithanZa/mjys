@@ -4,6 +4,7 @@ import {
     ACTIVE_ATTENDANCE_STATUSES,
     isVisibleToOthers,
     shapeAttendeesResponse,
+    toAttendeesPreview,
     toPublicName,
     type AttendeeRow,
 } from "./shape";
@@ -136,5 +137,26 @@ describe("shapeAttendeesResponse", () => {
 
     test("active statuses are BOOKED and CHECKED_IN", () => {
         assert.deepEqual([...ACTIVE_ATTENDANCE_STATUSES], ["BOOKED", "CHECKED_IN"]);
+    });
+});
+
+describe("toAttendeesPreview", () => {
+    test("guests get no preview", () => {
+        const res = shapeAttendeesResponse({ viewer: null, capacity: 15, count: 4 });
+        assert.equal(toAttendeesPreview(res), null);
+    });
+
+    test("members get the count and at most 3 visible attendees, viewer first", () => {
+        const rows = [A, B, C, row("member_d", "Dao X"), row("member_e", "Ek Y"), V];
+        const res = shapeAttendeesResponse({
+            viewer: { memberId: V.memberId, showInAttendeeList: true, attendeeListNoticeAt: NOTICED },
+            capacity: 15,
+            rows,
+        });
+        const preview = toAttendeesPreview(res);
+        assert.ok(preview);
+        assert.equal(preview.count, 6);
+        assert.deepEqual(preview.attendees.map((a) => a.name), ["Vee", "Anong", "Dao"]);
+        assert.ok(!JSON.stringify(preview).includes("Bua") && !JSON.stringify(preview).includes("Chai"));
     });
 });
