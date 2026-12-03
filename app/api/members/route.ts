@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { authenticateRequest, resolveAuthenticatedMember } from "@/lib/auth/member-request";
 import { isStandaloneMode } from "@/lib/auth/mode";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { LEVEL_THRESHOLDS } from "@/lib/levels";
 import {
     createSessionToken,
     SESSION_COOKIE_NAME,
@@ -149,11 +150,13 @@ export async function POST(request: NextRequest) {
     }
 }
 export async function PATCH(request: NextRequest) {
-    const updateSchema = z.object({
-        classesAttended: z.number().int().nonnegative().optional(),
-        celebratedLevels: z.array(z.enum(["CAT", "TIGER", "LEOPARD"])).optional(),
-        level: z.enum(["CAT", "TIGER", "LEOPARD"]).optional(),
-    });
+    // Members may only record which level celebrations they've seen.
+    // classesAttended and level are set server-side (check-in) and never by the member.
+    const updateSchema = z
+        .object({
+            celebratedLevels: z.array(z.enum(["CAT", "TIGER", "LEOPARD"])).max(3),
+        })
+        .strict();
 
     const result = await resolveAuthenticatedMember(request);
     if (!result.ok) {
@@ -169,9 +172,17 @@ export async function PATCH(request: NextRequest) {
                 { status: 400 },
             );
         }
+        // Only levels the member has actually reached can be marked as celebrated.
+        const reached = new Set(
+            LEVEL_THRESHOLDS.filter((t) => result.member.classesAttended >= t.at).map((t) => t.level),
+        );
+        const celebratedLevels = [...new Set(parsed.data.celebratedLevels)];
+        if (celebratedLevels.some((level) => !reached.has(level))) {
+            return NextResponse.json({ error: "Level not reached yet" }, { status: 400 });
+        }
         const member = await prisma.member.update({
             where: { id: result.member.id },
-            data: parsed.data,
+            data: { celebratedLevels },
         });
         return NextResponse.json({ member });
     } catch (error) {
