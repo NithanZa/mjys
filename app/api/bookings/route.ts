@@ -123,6 +123,7 @@ export async function POST(request: NextRequest) {
 
             if (!occurrence) throw new Error("CLASS_NOT_FOUND");
             if (occurrence.isCancelled) throw new Error("CLASS_CANCELLED");
+            if (occurrence.startsAt <= now) throw new Error("CLASS_STARTED");
             if (occurrence.bookedCount >= occurrence.capacity) {
                 throw new Error("CLASS_FULL");
             }
@@ -132,7 +133,7 @@ export async function POST(request: NextRequest) {
                 where: {
                     memberId: member.id,
                     classOccurrenceId,
-                    status: "BOOKED",
+                    status: { in: ["BOOKED", "CHECKED_IN"] },
                 },
             });
             if (duplicate) throw new Error("ALREADY_BOOKED");
@@ -218,6 +219,9 @@ export async function POST(request: NextRequest) {
         }
         if (msg === "CLASS_CANCELLED") {
             return NextResponse.json({ error: "This class has been cancelled." }, { status: 409 });
+        }
+        if (msg === "CLASS_STARTED") {
+            return NextResponse.json({ error: "This class has already started." }, { status: 409 });
         }
         if (msg === "CLASS_FULL") {
             return NextResponse.json({ error: "Sorry, this class is fully booked." }, { status: 409 });
