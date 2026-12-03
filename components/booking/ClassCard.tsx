@@ -97,7 +97,7 @@ export function ClassCard({
                     decorative
                     src={a.pictureUrl}
                     alt={a.name}
-                    fallback={a.name}
+                    fallback={Array.from(a.name)[0]}
                     className={cn("h-6 w-6 text-[10px]", i > 0 && "-ml-1.5 ring-2 ring-neutral-card")}
                   />
                 ))}

@@ -105,7 +105,7 @@ export function WhosGoing({ data, status, onRetry, className }: WhosGoingProps) 
                                 decorative
                                 src={a.pictureUrl}
                                 alt={a.name}
-                                fallback={a.name}
+                                fallback={Array.from(a.name)[0]}
                                 className={cn(i > 0 && STACKED)}
                             />
                         ))}
