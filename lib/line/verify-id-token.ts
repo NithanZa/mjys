@@ -39,7 +39,12 @@ function claimedAudience(idToken: string): string | null {
  */
 export async function verifyLineIdToken(
     idToken: string,
-): Promise<{ lineUserId: string; displayName?: string; email?: string } | null> {
+): Promise<{
+    lineUserId: string;
+    displayName?: string;
+    email?: string;
+    pictureUrl?: string;
+} | null> {
     const channelIds = allowedChannelIds();
     if (channelIds.length === 0) {
         throw new Error("LINE_CHANNEL_ID is not configured");
@@ -97,6 +102,7 @@ export async function verifyLineIdToken(
             lineUserId: data.sub,
             displayName: data.name,
             email: data.email,
+            pictureUrl: data.picture,
         };
     } catch (error) {
         console.error(

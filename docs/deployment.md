@@ -115,6 +115,27 @@ deployment's LIFF ID.
   up. Rows with an error are not retried. Rows with `error = 'skipped: before launch'`
   were inserted by the migration for stages already past at launch; they were never sent.
 
+## Who's going
+
+Class pages list who is booked. Members see the first name and LINE profile picture of
+other members who are shown; guests only see a count. The rules are in
+`lib/attendees/shape.ts`, and the plan is in `docs/plans/whos-going/`.
+
+- **Release order.** Apply `20261203090000_add_member_attendee_list` (after
+  `20261202090000_add_package_expiry_warnings`) to `mjys-dev`, then prod, before the code
+  deploys. The privacy policy update ships in the same deploy as the feature.
+- **Image host.** `next.config.ts` allows `profile.line-scdn.net` in
+  `images.remotePatterns`. It must match `LINE_PICTURE_HOST` in `lib/line/picture-url.ts`.
+  If real tokens carry another `*.line-scdn.net` host, add it in both places.
+- **LIFF scopes.** The `picture` claim is only in the ID token with the `openid` and
+  `profile` scopes. Check both are on for every channel ID in `LINE_CHANNEL_ID`.
+- **Who is shown.** A member is shown only when `showInAttendeeList` is true and
+  `attendeeListNoticeAt` is set. Existing members have no notice date until they tap a
+  button on the one-time notice, so they count only as "others" until then. New members
+  see the notice on the registration form and are shown at once.
+- **Picture link.** `Member.pictureUrl` is refreshed on each LINE session exchange while
+  the member is shown, and cleared when they opt out from Profile.
+
 ## Supabase Storage
 
 The app uses three buckets: `slips` (private, payment slips), `avatars` and `banners`.

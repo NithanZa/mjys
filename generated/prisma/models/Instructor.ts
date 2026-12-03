@@ -427,10 +427,6 @@ export type InstructorScalarRelationFilter = {
   isNot?: Prisma.InstructorWhereInput
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type InstructorCreateNestedOneWithoutOccurrencesInput = {
   create?: Prisma.XOR<Prisma.InstructorCreateWithoutOccurrencesInput, Prisma.InstructorUncheckedCreateWithoutOccurrencesInput>
   connectOrCreate?: Prisma.InstructorCreateOrConnectWithoutOccurrencesInput

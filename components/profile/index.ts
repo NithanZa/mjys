@@ -23,3 +23,5 @@ export { StatsRow } from "./StatsRow";
 export type { StatsRowProps } from "./StatsRow";
 export { LoginForm } from "./LoginForm";
 export type { LoginFormProps, LoginInput } from "./LoginForm";
+export { AttendeeVisibilityCard } from "./AttendeeVisibilityCard";
+export { AttendeeListNotice } from "./AttendeeListNotice";

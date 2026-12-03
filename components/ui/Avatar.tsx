@@ -1,5 +1,8 @@
+"use client";
+
 import { cn } from "@/lib/cn";
 import Image from "next/image";
+import { useState } from "react";
 
 type Size = "sm" | "md" | "lg" | "xl";
 
@@ -7,8 +10,10 @@ export interface AvatarProps {
   src?: string | null;
   alt: string;
   size?: Size;
-  /** Fallback initial(s) when src is missing. */
+  /** Fallback initial(s) when src is missing or fails to load. */
   fallback?: string;
+  /** Hide from assistive tech when a visible label sits next to the avatar. */
+  decorative?: boolean;
   className?: string;
 }
 
@@ -24,9 +29,13 @@ export function Avatar({
   alt,
   size = "md",
   fallback,
+  decorative = false,
   className,
 }: AvatarProps) {
   const s = sizes[size];
+  // The src that failed to load, so a new src gets a fresh attempt.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const showImage = !!src && src !== failedSrc;
   return (
     <span
       className={cn(
@@ -36,15 +45,17 @@ export function Avatar({
         s.text,
         className,
       )}
-      aria-label={alt}
+      aria-label={decorative ? undefined : alt}
+      aria-hidden={decorative || undefined}
     >
-      {src ? (
+      {showImage ? (
         <Image
           src={src}
-          alt={alt}
+          alt={decorative ? "" : alt}
           width={s.px}
           height={s.px}
           className="h-full w-full object-cover"
+          onError={() => setFailedSrc(src)}
         />
       ) : (
         <span>{(fallback ?? alt).slice(0, 2).toUpperCase()}</span>

@@ -1,12 +1,13 @@
 "use client";
 
 import { TopBar } from "@/components/layout";
-import { BookButton, PaidSpecialClassContactModal, SlotsRemaining } from "@/components/booking";
+import { BookButton, PaidSpecialClassContactModal, SlotsRemaining, WhosGoing } from "@/components/booking";
 import { Avatar, Badge, Button, Card, EmptyState } from "@/components/ui";
 import { formatDateLong, formatTime } from "@/lib/dates";
 import { fetchOccurrence, OccurrenceView } from "@/lib/api/classes";
 import { INTENSITY_LABELS } from "@/lib/intensity";
 import { useBookings } from "@/lib/api/bookings";
+import { useOccurrenceAttendees } from "@/lib/api/attendees";
 import { useSpecialAdmission } from "@/lib/api/special-purchases";
 import { usePurchases } from "@/lib/api/purchases";
 import { useMember } from "@/lib/profile/use-member";
@@ -36,7 +37,18 @@ export default function ClassDetailPage({ params }: ClassDetailPageProps) {
     remainingClasses,
     loading: balanceLoading,
   } = usePurchases();
-  const { member } = useMember();
+  const { account, member } = useMember();
+  // Wait for the session so a member never gets the guest shape. The key
+  // includes the visibility toggle so the card refetches when it changes.
+  const {
+    data: attendees,
+    status: attendeesStatus,
+    refresh: refreshAttendees,
+  } = useOccurrenceAttendees(
+    occurrenceId,
+    account.kind !== "loading",
+    `${member?.id ?? "guest"}:${member?.showInAttendeeList}`,
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -57,6 +69,7 @@ export default function ClassDetailPage({ params }: ClassDetailPageProps) {
 
   const refreshOccurrence = async () => {
     clearScheduleSnapshot();
+    void refreshAttendees();
     try {
       setOccurrence(await fetchOccurrence(occurrenceId));
     } catch (error) {
@@ -156,6 +169,14 @@ export default function ClassDetailPage({ params }: ClassDetailPageProps) {
             </span>
           </Link>
         </Card>
+
+        {!occurrence.isCancelled && (
+          <WhosGoing
+            data={attendees}
+            status={attendeesStatus}
+            onRetry={() => void refreshAttendees()}
+          />
+        )}
 
         {/* Slots + book CTA */}
         <Card className="flex flex-col gap-3">

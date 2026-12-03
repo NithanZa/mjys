@@ -2,6 +2,7 @@
 
 import { TopBar } from "@/components/layout";
 import {
+    AttendeeVisibilityCard,
     CelebrationToast,
     LevelProgress,
     MemberQRCard,
@@ -180,6 +181,11 @@ export default function ProfilePage() {
                 {/* 8. Member QR */}
                 <MemberQRCard />
 
+                {/* 8b. Who's going visibility */}
+                <section id="privacy" className="scroll-mt-20">
+                    <AttendeeVisibilityCard />
+                </section>
+
                 {/* 9. Privacy note */}
                 <p className="text-center font-sans text-caption text-neutral-text-3">
                     <LockIcon
@@ -187,8 +193,9 @@ export default function ProfilePage() {
                         className="mr-1 inline h-3 w-3"
                         aria-hidden
                     />
-                    Your profile and class history are private — only visible to
-                    you.
+                    Your profile and class history are private. Other members can
+                    see your first name and picture on classes you&apos;ve booked
+                    unless you turn that off above.
                 </p>
 
                 {/* 11. Danger Zone */}

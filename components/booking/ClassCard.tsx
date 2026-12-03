@@ -9,6 +9,8 @@ import { Card } from "@/components/ui/Card";
 import { cn } from "@/lib/cn";
 import { formatTime } from "@/lib/dates";
 import type { OccurrenceView } from "@/lib/api/classes";
+import type { AttendeesPreview } from "@/lib/api/attendees";
+import { formatGoingCaption } from "@/lib/attendees/format";
 import { INTENSITY_LABELS } from "@/lib/intensity";
 import Link from "next/link";
 
@@ -18,6 +20,8 @@ export interface ClassCardProps {
   bookingLoading?: boolean;
   onBook: () => void;
   onCancel: () => void;
+  /** "Who's going" preview; members only. Nothing is shown without it. */
+  going?: AttendeesPreview;
   className?: string;
 }
 
@@ -36,6 +40,7 @@ export function ClassCard({
   bookingLoading = false,
   onBook,
   onCancel,
+  going,
   className,
 }: ClassCardProps) {
   const isFull = occurrence.slotsLeft <= 0;
@@ -80,6 +85,29 @@ export function ClassCard({
         <p className="font-sans text-body-sm text-neutral-text-2 line-clamp-2">
           {tagline}
         </p>
+
+        {going && going.count > 0 && (
+          <div className="flex items-center gap-2">
+            {going.attendees.length > 0 && (
+              <div className="flex items-center" aria-hidden>
+                {going.attendees.map((a, i) => (
+                  <Avatar
+                    key={i}
+                    size="sm"
+                    decorative
+                    src={a.pictureUrl}
+                    alt={a.name}
+                    fallback={Array.from(a.name)[0]}
+                    className={cn("h-6 w-6 text-[10px]", i > 0 && "-ml-1.5 ring-2 ring-neutral-card")}
+                  />
+                ))}
+              </div>
+            )}
+            <span className="font-sans text-caption text-neutral-text-2 truncate">
+              {formatGoingCaption(going.attendees, going.count)}
+            </span>
+          </div>
+        )}
       </Link>
 
       <div className="flex items-center justify-between gap-3 pt-1">

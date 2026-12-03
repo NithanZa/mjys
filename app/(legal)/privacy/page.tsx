@@ -22,7 +22,7 @@ export default function PrivacyPage() {
             <ul>
                 <li>
                     <strong>From your LINE account</strong>, when you sign in with LINE: your LINE
-                    user ID and display name. We do not receive your LINE password, friends or chats.
+                    user ID, display name and the link to your LINE profile picture. We do not receive your LINE password, friends or chats.
                 </li>
                 <li>
                     <strong>Your member profile</strong>: name, email address, phone number, date of
@@ -49,11 +49,51 @@ export default function PrivacyPage() {
                 <li>To confirm your payments.</li>
                 <li>To contact you about your bookings and account.</li>
                 <li>To keep the service secure.</li>
+                <li>
+                    To show your first name and LINE picture to other members of the same class (see{" "}
+                    <a href="#whos-going">Who&apos;s going</a>).
+                </li>
             </ul>
             <p>
                 We rely on our contract with you to provide the service, and on our legitimate interest
-                in keeping it secure. We do not sell your data or use it for advertising.
+                in keeping it secure. The Who&apos;s going list relies on our legitimate interest in
+                running a friendly class community, and you can object to it at any time. We do not
+                sell your data or use it for advertising.
             </p>
+
+            <h2 id="whos-going">Who&apos;s going</h2>
+            <p>Each class page shows who is booked into that class.</p>
+            <ul>
+                <li>
+                    <strong>What we show</strong>: your first name (the first word of the name on your
+                    profile) and your LINE profile picture.
+                </li>
+                <li>
+                    <strong>Who sees it</strong>: other signed-in members who open the page of a class
+                    you&apos;re booked into. People who aren&apos;t signed in only see how many are
+                    going. We never show your surname, contact details or LINE ID.
+                </li>
+                <li>
+                    <strong>Why</strong>: so members can see who is coming to class.
+                </li>
+                <li>
+                    <strong>Legal basis</strong>: our legitimate interest in running a friendly class
+                    community. You&apos;re not shown until you&apos;ve seen this notice in the app.
+                </li>
+                <li>
+                    <strong>How to opt out</strong>: turn off &ldquo;Show me in Who&apos;s going&rdquo;
+                    in Profile, or contact us. It takes effect immediately, and we delete the stored
+                    picture link.
+                </li>
+                <li>
+                    <strong>Purpose limit</strong>: we keep and refresh the picture link only for this
+                    list, only while you&apos;re shown in it, and update it each time you sign in.
+                </li>
+                <li>
+                    <strong>Cached copies</strong>: our hosting provider may keep a resized copy of the
+                    picture in its image cache for a few hours.
+                </li>
+            </ul>
 
             <h2>Who we share it with</h2>
             <p>We share personal data only with the providers that run this service for us:</p>
@@ -83,13 +123,15 @@ export default function PrivacyPage() {
                 We keep your data while your account is active. When you delete your account from your
                 profile page, we delete your member profile, bookings, attendance, packages and purchase
                 records. Uploaded payment slip images are kept as payment records. Contact us to have
-                them removed.
+                them removed. We delete your picture link when you opt out of Who&apos;s going or delete
+                your account.
             </p>
 
             <h2>Your rights</h2>
             <p>
                 You can ask to see, correct, export or delete your data, object to how we use it, or
-                withdraw consent. You can delete your account yourself from the profile page. For
+                withdraw consent. You can delete your account yourself from the profile page, and you can stop being shown
+                in Who&apos;s going from your profile page. For
                 anything else, contact us below. You can also complain to Thailand&apos;s Personal Data
                 Protection Committee.
             </p>

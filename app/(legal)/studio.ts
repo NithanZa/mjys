@@ -6,5 +6,5 @@ export const STUDIO = {
     address: HOME_CONTENT.contact.address,
     phone: HOME_CONTENT.contact.phone,
     lineId: HOME_CONTENT.contact.lineBasicId,
-    policyDate: "22 October 2026",
+    policyDate: "2 December 2026",
 };

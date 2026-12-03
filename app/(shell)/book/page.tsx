@@ -29,6 +29,8 @@ import {
 } from "@/lib/cache/client-preferences";
 import { INTENSITIES, INTENSITY_LABELS } from "@/lib/intensity";
 import { useBookings } from "@/lib/api/bookings";
+import { useAttendeesPreviews } from "@/lib/api/attendees";
+import { useMember } from "@/lib/profile/use-member";
 import {
   CalendarX,
   Filter,
@@ -358,6 +360,18 @@ export default function BookPage() {
     loading: bookingsLoading,
   } = useBookings();
   const [contactRequestClassName, setContactRequestClassName] = useState<string | null>(null);
+
+  // "Who's going" previews for the cards on screen (members only; guests get none).
+  const { account, member } = useMember();
+  const previewIds = useMemo(
+    () => filteredOccurrences.slice(0, 60).map((occ) => occ.id),
+    [filteredOccurrences],
+  );
+  const { previews: goingPreviews, refresh: refreshGoing } = useAttendeesPreviews(
+    previewIds,
+    account.kind === "member",
+    `${member?.id ?? "guest"}:${member?.showInAttendeeList}`,
+  );
   const feedRef = useRef<HTMLDivElement>(null);
 
   // Handle calendar day select / toggle
@@ -571,9 +585,11 @@ export default function BookPage() {
                           occurrence={occ}
                           bookingLoading={bookingsLoading}
                           isBooked={isBooked(occ.id)}
+                          going={goingPreviews[occ.id]}
                           onBook={async () => {
                             await book(occ.id);
                             await refreshOccurrence(occ.id);
+                            refreshGoing();
                           }}
                           onCancel={async () => {
                             if (isPaidSpecialBooking(occ.id)) {
@@ -582,6 +598,7 @@ export default function BookPage() {
                             }
                             await cancel(occ.id);
                             await refreshOccurrence(occ.id);
+                            refreshGoing();
                           }}
                         />
                       ))}

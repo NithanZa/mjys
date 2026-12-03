@@ -265,6 +265,12 @@ export function RegistrationForm({
                     )}
                 </div>
 
+                <p className="font-sans text-body-sm text-neutral-text-2">
+                    Members booked into the same class can see your{" "}
+                    {isStandalone ? "first name" : "first name and LINE profile picture"}.
+                    You can turn this off at any time in Profile.
+                </p>
+
                 <label className="flex items-start gap-3 cursor-pointer">
                     <input
                         type="checkbox"

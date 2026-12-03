@@ -30,7 +30,7 @@ export function SlotsRemaining({
       <Users strokeWidth={1.75} className="h-3.5 w-3.5" aria-hidden />
       {isFull
         ? "Full"
-        : `${slotsLeft} of ${capacity} left`}
+        : `${capacity - slotsLeft} / ${capacity} booked`}
     </span>
   );
 }

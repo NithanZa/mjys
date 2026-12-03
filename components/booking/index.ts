@@ -12,3 +12,5 @@ export { SlotsRemaining } from "./SlotsRemaining";
 export type { SlotsRemainingProps } from "./SlotsRemaining";
 export { InlineCalendar } from "./InlineCalendar";
 export type { InlineCalendarProps } from "./InlineCalendar";
+export { WhosGoing } from "./WhosGoing";
+export type { WhosGoingProps } from "./WhosGoing";

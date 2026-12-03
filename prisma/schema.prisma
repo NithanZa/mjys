@@ -25,6 +25,14 @@ model Member {
   id               String   @id @default(cuid())
   lineUserId       String   @unique
   displayName      String
+  // LINE profile picture URL. Used only for the class "Who's going" list.
+  // Refreshed on session exchange while showInAttendeeList is true; cleared on opt-out.
+  pictureUrl           String?
+  // Opt-out for the "Who's going" list (PDPA right to object). See docs/plans/whos-going.
+  showInAttendeeList   Boolean   @default(true)
+  // When the member was shown the "Who's going" notice (registration or one-time notice).
+  // Until it is set, the member is never shown to others, whatever showInAttendeeList says.
+  attendeeListNoticeAt DateTime?
   email            String
   phone            String
   dob              String
