@@ -38,6 +38,9 @@ export type MemberMinAggregateOutputType = {
   id: string | null
   lineUserId: string | null
   displayName: string | null
+  pictureUrl: string | null
+  showInAttendeeList: boolean | null
+  attendeeListNoticeAt: Date | null
   email: string | null
   phone: string | null
   dob: string | null
@@ -53,6 +56,9 @@ export type MemberMaxAggregateOutputType = {
   id: string | null
   lineUserId: string | null
   displayName: string | null
+  pictureUrl: string | null
+  showInAttendeeList: boolean | null
+  attendeeListNoticeAt: Date | null
   email: string | null
   phone: string | null
   dob: string | null
@@ -68,6 +74,9 @@ export type MemberCountAggregateOutputType = {
   id: number
   lineUserId: number
   displayName: number
+  pictureUrl: number
+  showInAttendeeList: number
+  attendeeListNoticeAt: number
   email: number
   phone: number
   dob: number
@@ -94,6 +103,9 @@ export type MemberMinAggregateInputType = {
   id?: true
   lineUserId?: true
   displayName?: true
+  pictureUrl?: true
+  showInAttendeeList?: true
+  attendeeListNoticeAt?: true
   email?: true
   phone?: true
   dob?: true
@@ -109,6 +121,9 @@ export type MemberMaxAggregateInputType = {
   id?: true
   lineUserId?: true
   displayName?: true
+  pictureUrl?: true
+  showInAttendeeList?: true
+  attendeeListNoticeAt?: true
   email?: true
   phone?: true
   dob?: true
@@ -124,6 +139,9 @@ export type MemberCountAggregateInputType = {
   id?: true
   lineUserId?: true
   displayName?: true
+  pictureUrl?: true
+  showInAttendeeList?: true
+  attendeeListNoticeAt?: true
   email?: true
   phone?: true
   dob?: true
@@ -227,6 +245,9 @@ export type MemberGroupByOutputType = {
   id: string
   lineUserId: string
   displayName: string
+  pictureUrl: string | null
+  showInAttendeeList: boolean
+  attendeeListNoticeAt: Date | null
   email: string
   phone: string
   dob: string
@@ -266,6 +287,9 @@ export type MemberWhereInput = {
   id?: Prisma.StringFilter<"Member"> | string
   lineUserId?: Prisma.StringFilter<"Member"> | string
   displayName?: Prisma.StringFilter<"Member"> | string
+  pictureUrl?: Prisma.StringNullableFilter<"Member"> | string | null
+  showInAttendeeList?: Prisma.BoolFilter<"Member"> | boolean
+  attendeeListNoticeAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
   email?: Prisma.StringFilter<"Member"> | string
   phone?: Prisma.StringFilter<"Member"> | string
   dob?: Prisma.StringFilter<"Member"> | string
@@ -287,6 +311,9 @@ export type MemberOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   lineUserId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
+  pictureUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  showInAttendeeList?: Prisma.SortOrder
+  attendeeListNoticeAt?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   dob?: Prisma.SortOrder
@@ -311,6 +338,9 @@ export type MemberWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.MemberWhereInput[]
   NOT?: Prisma.MemberWhereInput | Prisma.MemberWhereInput[]
   displayName?: Prisma.StringFilter<"Member"> | string
+  pictureUrl?: Prisma.StringNullableFilter<"Member"> | string | null
+  showInAttendeeList?: Prisma.BoolFilter<"Member"> | boolean
+  attendeeListNoticeAt?: Prisma.DateTimeNullableFilter<"Member"> | Date | string | null
   email?: Prisma.StringFilter<"Member"> | string
   phone?: Prisma.StringFilter<"Member"> | string
   dob?: Prisma.StringFilter<"Member"> | string
@@ -332,6 +362,9 @@ export type MemberOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   lineUserId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
+  pictureUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  showInAttendeeList?: Prisma.SortOrder
+  attendeeListNoticeAt?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   dob?: Prisma.SortOrder
@@ -356,6 +389,9 @@ export type MemberScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Member"> | string
   lineUserId?: Prisma.StringWithAggregatesFilter<"Member"> | string
   displayName?: Prisma.StringWithAggregatesFilter<"Member"> | string
+  pictureUrl?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
+  showInAttendeeList?: Prisma.BoolWithAggregatesFilter<"Member"> | boolean
+  attendeeListNoticeAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Member"> | Date | string | null
   email?: Prisma.StringWithAggregatesFilter<"Member"> | string
   phone?: Prisma.StringWithAggregatesFilter<"Member"> | string
   dob?: Prisma.StringWithAggregatesFilter<"Member"> | string
@@ -372,6 +408,9 @@ export type MemberCreateInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -393,6 +432,9 @@ export type MemberUncheckedCreateInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -414,6 +456,9 @@ export type MemberUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -435,6 +480,9 @@ export type MemberUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -456,6 +504,9 @@ export type MemberCreateManyInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -472,6 +523,9 @@ export type MemberUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -488,6 +542,9 @@ export type MemberUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -512,6 +569,9 @@ export type MemberCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   lineUserId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
+  pictureUrl?: Prisma.SortOrder
+  showInAttendeeList?: Prisma.SortOrder
+  attendeeListNoticeAt?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   dob?: Prisma.SortOrder
@@ -532,6 +592,9 @@ export type MemberMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   lineUserId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
+  pictureUrl?: Prisma.SortOrder
+  showInAttendeeList?: Prisma.SortOrder
+  attendeeListNoticeAt?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   dob?: Prisma.SortOrder
@@ -547,6 +610,9 @@ export type MemberMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   lineUserId?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
+  pictureUrl?: Prisma.SortOrder
+  showInAttendeeList?: Prisma.SortOrder
+  attendeeListNoticeAt?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   dob?: Prisma.SortOrder
@@ -575,8 +641,16 @@ export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -674,6 +748,9 @@ export type MemberCreateWithoutAttendancesInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -694,6 +771,9 @@ export type MemberUncheckedCreateWithoutAttendancesInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -730,6 +810,9 @@ export type MemberUpdateWithoutAttendancesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -750,6 +833,9 @@ export type MemberUncheckedUpdateWithoutAttendancesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -770,6 +856,9 @@ export type MemberCreateWithoutPendingPurchasesInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -790,6 +879,9 @@ export type MemberUncheckedCreateWithoutPendingPurchasesInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -826,6 +918,9 @@ export type MemberUpdateWithoutPendingPurchasesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -846,6 +941,9 @@ export type MemberUncheckedUpdateWithoutPendingPurchasesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -866,6 +964,9 @@ export type MemberCreateWithoutPackagesInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -886,6 +987,9 @@ export type MemberUncheckedCreateWithoutPackagesInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -922,6 +1026,9 @@ export type MemberUpdateWithoutPackagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -942,6 +1049,9 @@ export type MemberUncheckedUpdateWithoutPackagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -962,6 +1072,9 @@ export type MemberCreateWithoutToyPartsInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -982,6 +1095,9 @@ export type MemberUncheckedCreateWithoutToyPartsInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -1018,6 +1134,9 @@ export type MemberUpdateWithoutToyPartsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1038,6 +1157,9 @@ export type MemberUncheckedUpdateWithoutToyPartsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1058,6 +1180,9 @@ export type MemberCreateWithoutMilestonesInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -1078,6 +1203,9 @@ export type MemberUncheckedCreateWithoutMilestonesInput = {
   id?: string
   lineUserId: string
   displayName: string
+  pictureUrl?: string | null
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: Date | string | null
   email: string
   phone: string
   dob: string
@@ -1114,6 +1242,9 @@ export type MemberUpdateWithoutMilestonesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1134,6 +1265,9 @@ export type MemberUncheckedUpdateWithoutMilestonesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineUserId?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  showInAttendeeList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  attendeeListNoticeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   dob?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1221,6 +1355,9 @@ export type MemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   lineUserId?: boolean
   displayName?: boolean
+  pictureUrl?: boolean
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: boolean
   email?: boolean
   phone?: boolean
   dob?: boolean
@@ -1243,6 +1380,9 @@ export type MemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   lineUserId?: boolean
   displayName?: boolean
+  pictureUrl?: boolean
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: boolean
   email?: boolean
   phone?: boolean
   dob?: boolean
@@ -1259,6 +1399,9 @@ export type MemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   lineUserId?: boolean
   displayName?: boolean
+  pictureUrl?: boolean
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: boolean
   email?: boolean
   phone?: boolean
   dob?: boolean
@@ -1275,6 +1418,9 @@ export type MemberSelectScalar = {
   id?: boolean
   lineUserId?: boolean
   displayName?: boolean
+  pictureUrl?: boolean
+  showInAttendeeList?: boolean
+  attendeeListNoticeAt?: boolean
   email?: boolean
   phone?: boolean
   dob?: boolean
@@ -1287,7 +1433,7 @@ export type MemberSelectScalar = {
   updatedAt?: boolean
 }
 
-export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lineUserId" | "displayName" | "email" | "phone" | "dob" | "address" | "tocAccepted" | "classesAttended" | "level" | "celebratedLevels" | "createdAt" | "updatedAt", ExtArgs["result"]["member"]>
+export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lineUserId" | "displayName" | "pictureUrl" | "showInAttendeeList" | "attendeeListNoticeAt" | "email" | "phone" | "dob" | "address" | "tocAccepted" | "classesAttended" | "level" | "celebratedLevels" | "createdAt" | "updatedAt", ExtArgs["result"]["member"]>
 export type MemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attendances?: boolean | Prisma.Member$attendancesArgs<ExtArgs>
   pendingPurchases?: boolean | Prisma.Member$pendingPurchasesArgs<ExtArgs>
@@ -1312,6 +1458,9 @@ export type $MemberPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     id: string
     lineUserId: string
     displayName: string
+    pictureUrl: string | null
+    showInAttendeeList: boolean
+    attendeeListNoticeAt: Date | null
     email: string
     phone: string
     dob: string
@@ -1753,6 +1902,9 @@ export interface MemberFieldRefs {
   readonly id: Prisma.FieldRef<"Member", 'String'>
   readonly lineUserId: Prisma.FieldRef<"Member", 'String'>
   readonly displayName: Prisma.FieldRef<"Member", 'String'>
+  readonly pictureUrl: Prisma.FieldRef<"Member", 'String'>
+  readonly showInAttendeeList: Prisma.FieldRef<"Member", 'Boolean'>
+  readonly attendeeListNoticeAt: Prisma.FieldRef<"Member", 'DateTime'>
   readonly email: Prisma.FieldRef<"Member", 'String'>
   readonly phone: Prisma.FieldRef<"Member", 'String'>
   readonly dob: Prisma.FieldRef<"Member", 'String'>

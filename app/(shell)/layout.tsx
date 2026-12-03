@@ -6,7 +6,7 @@ import {
   Container,
   TopBar,
 } from "@/components/layout";
-import { LoginForm, RegistrationForm } from "@/components/profile";
+import { AttendeeListNotice, LoginForm, RegistrationForm } from "@/components/profile";
 import { Button, EmptyState, LineSpinner } from "@/components/ui";
 import { BookingsProvider } from "@/lib/api/bookings";
 import { PurchasesProvider } from "@/lib/api/purchases";
@@ -81,6 +81,7 @@ function ShellLayoutContent({ children }: { children: ReactNode }) {
         <BottomNavSpacer />
       </main>
       <BottomNav />
+      <AttendeeListNotice />
     </div>
   );
 }

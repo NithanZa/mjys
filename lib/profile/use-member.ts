@@ -2,6 +2,7 @@
 
 import { isStandaloneMode } from "@/lib/auth/mode";
 import { useLiff } from "@/lib/liff";
+import { startServerSession } from "@/lib/liff/auth";
 import {
     createContext,
     createElement,
@@ -17,6 +18,9 @@ export interface Member {
     id: string;
     lineUserId: string;
     displayName: string;
+    pictureUrl: string | null;
+    showInAttendeeList: boolean;
+    attendeeListNoticeAt: string | null;
     email: string;
     phone: string;
     dob: string;
@@ -38,6 +42,11 @@ export type Account =
     | { kind: "signedOut" }
     | { kind: "unregistered" }
     | { kind: "member"; member: Member };
+
+export interface AttendeePrivacyUpdate {
+    showInAttendeeList?: boolean;
+    acknowledgeAttendeeNotice?: true;
+}
 
 export interface UseMemberResult {
     account: Account;
@@ -62,6 +71,8 @@ export interface UseMemberResult {
         password?: string;
     }) => Promise<Member>;
     markCelebrated: (threshold: number) => Promise<void>;
+    /** Set the "Who's going" opt-out and/or acknowledge its notice. Throws on failure. */
+    updateAttendeePrivacy: (body: AttendeePrivacyUpdate) => Promise<void>;
     reset: () => Promise<void>;
     deleteAccount: () => Promise<void>;
 }
@@ -164,13 +175,15 @@ function useMemberState(): UseMemberResult {
                     return data;
                 }
                 setMember(data.member);
+                // Exchange the ID token again so the server stores the LINE picture now.
+                if (!isStandaloneMode && liff) void startServerSession(liff);
                 return data.member;
             } catch (err: any) {
                 setError(err.message);
                 throw err;
             }
         },
-        [setMember],
+        [liff, setMember],
     );
 
     const login = useCallback(
@@ -236,6 +249,27 @@ function useMemberState(): UseMemberResult {
         [member, setMember],
     );
 
+    const updateAttendeePrivacy = useCallback(
+        async (body: AttendeePrivacyUpdate) => {
+            const res = await fetch("/api/members/me/privacy", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+                cache: "no-store",
+            });
+            if (!res.ok) throw new Error("Failed to update privacy setting");
+            const data = (await res.json()) as {
+                privacy: Pick<Member, "showInAttendeeList" | "attendeeListNoticeAt" | "pictureUrl">;
+            };
+            setAccount((prev) =>
+                prev.kind === "member"
+                    ? { kind: "member", member: { ...prev.member, ...data.privacy } }
+                    : prev,
+            );
+        },
+        [],
+    );
+
     const reset = useCallback(async () => {
         if (!isStandaloneMode && DEV) {
             try {
@@ -286,6 +320,7 @@ function useMemberState(): UseMemberResult {
         register,
         login,
         markCelebrated,
+        updateAttendeePrivacy,
         reset,
         deleteAccount,
     };

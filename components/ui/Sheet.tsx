@@ -16,6 +16,8 @@ export interface SheetProps {
     title?: ReactNode;
     className?: string;
     desktopSidebar?: boolean;
+    /** Accessible name for the dialog. */
+    ariaLabel?: string;
 }
 
 /**
@@ -30,6 +32,7 @@ export function Sheet({
     title,
     className,
     desktopSidebar = false,
+    ariaLabel,
 }: SheetProps) {
     useEffect(() => {
         if (!open) return;
@@ -69,6 +72,7 @@ export function Sheet({
                     <motion.div
                         role="dialog"
                         aria-modal="true"
+                        aria-label={ariaLabel}
                         initial={{ y: "100%" }}
                         animate={{ y: 0 }}
                         exit={{ y: "100%" }}

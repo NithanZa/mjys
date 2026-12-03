@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  :root{--bg:#fff8ec;--card:#fdf2e2;--line:#f7c9a3;--t1:#181411;--t2:#5f5148;--t3:#a8998d;--p1:#fbe8d0;--p6:#dc7a3d;--p8:#874621;}
+  *{box-sizing:border-box}
+  .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;font-family:"IBM Plex Sans Thai",system-ui,sans-serif}
+  .opt{display:flex;flex-direction:column;gap:8px}
+  .label{font-size:13px;font-weight:600;color:var(--foreground)}
+  .label span{display:block;font-weight:400;color:var(--muted-foreground);font-size:12px;margin-top:2px}
+  .phone{background:var(--bg);border-radius:20px;padding:14px;color:var(--t1);border:1px solid #00000014;display:flex;flex-direction:column;gap:10px;min-height:440px;position:relative;overflow:hidden}
+  .hdr{background:linear-gradient(135deg,#f6ae7e,#dc7a3d);border-radius:14px;height:78px;padding:10px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+  .hdr b{font-size:15px}.hdr small{font-size:11px;opacity:.9}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .ttl{font-size:12px;font-weight:600;color:var(--t2);margin-bottom:8px;display:flex;justify-content:space-between}
+  .ttl em{font-style:normal;color:var(--t3);font-weight:400}
+  .av{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;border:2px solid var(--card);flex-shrink:0}
+  .stack{display:flex;align-items:center}.stack .av+.av{margin-left:-9px}
+  .more{background:var(--p1);color:var(--p8)}
+  .names{font-size:12px;color:var(--t2);margin-top:8px;line-height:1.35}
+  .names b{color:var(--t1)}
+  .chev{margin-left:auto;color:var(--t3);font-size:16px}
+  .row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12.5px}
+  .row+.row{border-top:1px solid #f7c9a366}
+  .you{font-size:10px;background:var(--p1);color:var(--p8);border-radius:99px;padding:1px 6px;margin-left:auto}
+  .btn{margin-top:auto;background:var(--p6);color:#fff;text-align:center;border-radius:12px;padding:11px;font-size:13px;font-weight:600}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:10px 14px 14px;box-shadow:0 -8px 24px #0000002a}
+  .grab{width:36px;height:4px;border-radius:9px;background:#e5d8cc;margin:0 auto 8px}
+  .dim{position:absolute;inset:0;background:#18141155}
+  .count{font-size:12px;color:var(--t2);margin-top:6px}
+  .c1{background:#c98a5b}.c2{background:#7c9a6b}.c3{background:#3d6d8f}.c4{background:#b25f2d}.c5{background:#9a6fa8}.c6{background:#5f8f8a}.c7{background:#d49b3a}.c8{background:#8a5a44}
+</style></head><body>
+<div class="wrap">
+
+  <!-- A -->
+  <div class="opt">
+    <div class="label">A · Avatar stack + tap for list<span>Compact; full list opens in a sheet</span></div>
+    <div class="phone">
+      <div class="hdr"><b>Vinyasa Flow</b><small>Thu 4 Dec · 18:00 · with Kru Ploy</small></div>
+      <div class="card">
+        <div class="ttl">Who's going <em>8 / 12</em></div>
+        <div class="stack">
+          <span class="av c1">MI</span><span class="av c2">PL</span><span class="av c3">NA</span><span class="av c4">JO</span><span class="av c5">AE</span><span class="av more">+3</span>
+          <span class="chev">›</span>
+        </div>
+        <div class="names"><b>Mint</b>, <b>Ploy</b> and 6 others</div>
+      </div>
+      <div class="btn">Book this class</div>
+    </div>
+  </div>
+
+  <!-- A tapped -->
+  <div class="opt">
+    <div class="label">A · after tapping<span>Bottom sheet with everyone</span></div>
+    <div class="phone">
+      <div class="hdr"><b>Vinyasa Flow</b><small>Thu 4 Dec · 18:00 · with Kru Ploy</small></div>
+      <div class="card"><div class="ttl">Who's going <em>8 / 12</em></div><div class="stack"><span class="av c1">MI</span><span class="av c2">PL</span><span class="av c3">NA</span><span class="av more">+5</span></div></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="ttl">8 going</div>
+        <div class="row"><span class="av c1">MI</span>Mint</div>
+        <div class="row"><span class="av c2">PL</span>Ploy</div>
+        <div class="row"><span class="av c3">NA</span>Nat</div>
+        <div class="row"><span class="av c4">JO</span>Joy</div>
+        <div class="row"><span class="av c5">AE</span>Aey</div>
+        <div class="row"><span class="av c6">BE</span>Bee</div>
+        <div class="row" style="opacity:.5"><span class="av c7">…</span>2 more</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B -->
+  <div class="opt">
+    <div class="label">B · Full list inline<span>Everything visible; grows with class size</span></div>
+    <div class="phone">
+      <div class="hdr"><b>Vinyasa Flow</b><small>Thu 4 Dec · 18:00 · with Kru Ploy</small></div>
+      <div class="card">
+        <div class="ttl">Who's going <em>8 / 12</em></div>
+        <div class="row"><span class="av c1">MI</span>Mint<span class="you">You</span></div>
+        <div class="row"><span class="av c2">PL</span>Ploy</div>
+        <div class="row"><span class="av c3">NA</span>Nat</div>
+        <div class="row"><span class="av c4">JO</span>Joy</div>
+        <div class="row"><span class="av c5">AE</span>Aey</div>
+        <div class="row"><span class="av c6">BE</span>Bee</div>
+        <div class="row"><span class="av c7">FA</span>Fah</div>
+        <div class="row"><span class="av c8">TO</span>Tor</div>
+      </div>
+      <div class="btn">Book this class</div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="opt">
+    <div class="label">C · Stack only, no names<span>Social proof without naming anyone</span></div>
+    <div class="phone">
+      <div class="hdr"><b>Vinyasa Flow</b><small>Thu 4 Dec · 18:00 · with Kru Ploy</small></div>
+      <div class="card">
+        <div class="ttl">Who's going <em>8 / 12</em></div>
+        <div class="stack">
+          <span class="av c1">MI</span><span class="av c2">PL</span><span class="av c3">NA</span><span class="av c4">JO</span><span class="av c5">AE</span><span class="av c6">BE</span><span class="av c7">FA</span><span class="av c8">TO</span>
+        </div>
+        <div class="count">8 people going</div>
+      </div>
+      <div class="btn">Book this class</div>
+    </div>
+  </div>
+
+</div>
+</body></html>

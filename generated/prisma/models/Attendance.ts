@@ -519,10 +519,6 @@ export type EnumAttendanceStatusFieldUpdateOperationsInput = {
   set?: $Enums.AttendanceStatus
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type AttendanceCreateNestedManyWithoutConsumedPackageInput = {
   create?: Prisma.XOR<Prisma.AttendanceCreateWithoutConsumedPackageInput, Prisma.AttendanceUncheckedCreateWithoutConsumedPackageInput> | Prisma.AttendanceCreateWithoutConsumedPackageInput[] | Prisma.AttendanceUncheckedCreateWithoutConsumedPackageInput[]
   connectOrCreate?: Prisma.AttendanceCreateOrConnectWithoutConsumedPackageInput | Prisma.AttendanceCreateOrConnectWithoutConsumedPackageInput[]

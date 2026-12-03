@@ -107,7 +107,17 @@ export async function POST(request: NextRequest) {
             const emailVerified = !!signUpData.user.email_confirmed_at;
 
             const member = await prisma.member.create({
-                data: { lineUserId, displayName, email, phone, dob, address, tocAccepted },
+                data: {
+                    lineUserId,
+                    displayName,
+                    email,
+                    phone,
+                    dob,
+                    address,
+                    tocAccepted,
+                    // The registration form shows the "Who's going" notice.
+                    attendeeListNoticeAt: new Date(),
+                },
             });
             expireCacheTag(CACHE_TAGS.memberStats);
 
@@ -133,7 +143,17 @@ export async function POST(request: NextRequest) {
         }
 
         const member = await prisma.member.create({
-            data: { lineUserId, displayName, email, phone, dob, address, tocAccepted },
+            data: {
+                lineUserId,
+                displayName,
+                email,
+                phone,
+                dob,
+                address,
+                tocAccepted,
+                // The registration form shows the "Who's going" notice.
+                attendeeListNoticeAt: new Date(),
+            },
         });
         expireCacheTag(CACHE_TAGS.memberStats);
 

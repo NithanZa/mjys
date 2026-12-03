@@ -5,6 +5,8 @@ import {
     setLineSessionCookie,
 } from "@/lib/auth/line-session";
 import { isStandaloneMode } from "@/lib/auth/mode";
+import { prisma } from "@/lib/db";
+import { normalizeLinePictureUrl } from "@/lib/line/picture-url";
 import { verifyLineIdToken } from "@/lib/line/verify-id-token";
 
 export const dynamic = "force-dynamic";
@@ -29,6 +31,24 @@ export async function POST(request: NextRequest) {
             const res = NextResponse.json({ error: "Invalid LINE ID token" }, { status: 401 });
             clearLineSessionCookie(res);
             return res;
+        }
+
+        // Keep the "Who's going" picture current, only for members who are shown
+        // in the list. updateMany is a no-op when there is no Member row.
+        const pictureUrl = normalizeLinePictureUrl(claims.pictureUrl);
+        try {
+            await prisma.member.updateMany({
+                where: {
+                    lineUserId: claims.lineUserId,
+                    showInAttendeeList: true,
+                    ...(pictureUrl === null
+                        ? { pictureUrl: { not: null } }
+                        : { OR: [{ pictureUrl: null }, { pictureUrl: { not: pictureUrl } }] }),
+                },
+                data: { pictureUrl },
+            });
+        } catch (error) {
+            console.error("[api-line-session] Failed to sync LINE picture:", error);
         }
 
         const res = NextResponse.json(
