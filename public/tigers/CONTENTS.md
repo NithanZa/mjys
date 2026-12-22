@@ -29,3 +29,5 @@ Dimensions/file sizes below are the real on-disk values (checked via PowerShell 
 - **LINE_ALBUM_tiger_260719_15.jpg** — 447×558px, 55 KB. Single tiger figure, standing facing forward, holding a rolled blue yoga mat with both paws, plain white background. Individual render, direct use.
 - **LINE_ALBUM_tiger_260719_16.jpg** — 634×394px, 32 KB. Single tiger figure, standing, holding a small rolled blue mat/item in one paw and waving the other paw up, plain white background. Individual render, direct use.
 - **LINE_ALBUM_tiger_260719_17.jpg** — 1024×1024px, 120 KB. Logo-style graphic: tiger figure with arms/paws raised outward in a "ta-da" pose, with "MITR JOURNEY" text across its body and a sparkle/star icon above, on an off-white background. Not a sheet — standalone logo/hero asset.
+- **nav-home.jpg** — 256×256px, 13 KB. Bottom nav Home icon: single tiger balancing on one leg, other leg raised high and held by the paw, white background. Framed so a circular mask clips nothing.
+- **nav-book.jpg** — 256×256px, 13 KB. Bottom nav Book Classes icon: single tiger in dancer pose, white background. Framed so a circular mask clips nothing.

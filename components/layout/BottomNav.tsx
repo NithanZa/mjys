@@ -1,33 +1,28 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import { CalendarCheck, House, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-interface LucideNavItem {
-    href: string;
-    label: string;
-    icon: LucideIcon;
-    match: (pathname: string) => boolean;
-}
-
-interface ImageNavItem {
+interface NavItem {
     href: string;
     label: string;
     image: string;
     match: (pathname: string) => boolean;
 }
 
-type NavItem = LucideNavItem | ImageNavItem;
-
 const items: NavItem[] = [
-    { href: "/", label: "Home", icon: House, match: (p) => p === "/" },
+    {
+        href: "/",
+        label: "Home",
+        image: "/tigers/nav-home.jpg",
+        match: (p) => p === "/",
+    },
     {
         href: "/book",
         label: "Book Classes",
-        icon: CalendarCheck,
+        image: "/tigers/nav-book.jpg",
         match: (p) => p.startsWith("/book"),
     },
     {
@@ -72,28 +67,6 @@ export function BottomNav() {
                             ? "text-primary-500"
                             : "text-neutral-text-3 hover:text-neutral-text-2",
                     );
-
-                    if ("icon" in item) {
-                        const Icon = item.icon;
-                        return (
-                            <li key={item.href}>
-                                <Link
-                                    href={item.href}
-                                    aria-current={active ? "page" : undefined}
-                                    className={linkClass}
-                                >
-                                    <Icon
-                                        strokeWidth={active ? 2 : 1.75}
-                                        className="h-6 w-6"
-                                        aria-hidden
-                                    />
-                                    <span className="font-sans text-overline font-medium">
-                                        {item.label}
-                                    </span>
-                                </Link>
-                            </li>
-                        );
-                    }
 
                     return (
                         <li key={item.href}>
