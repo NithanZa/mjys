@@ -1507,6 +1507,7 @@ export const MemberScalarFieldEnum = {
   classesAttended: 'classesAttended',
   level: 'level',
   celebratedLevels: 'celebratedLevels',
+  isAdmin: 'isAdmin',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1541,7 +1542,9 @@ export const ClassOccurrenceScalarFieldEnum = {
   intensity: 'intensity',
   isSpecial: 'isSpecial',
   isCancelled: 'isCancelled',
-  specialPriceTHB: 'specialPriceTHB'
+  specialPriceTHB: 'specialPriceTHB',
+  attendancePromptSentAt: 'attendancePromptSentAt',
+  attendanceFollowUpSentAt: 'attendanceFollowUpSentAt'
 } as const
 
 export type ClassOccurrenceScalarFieldEnum = (typeof ClassOccurrenceScalarFieldEnum)[keyof typeof ClassOccurrenceScalarFieldEnum]
@@ -1556,6 +1559,9 @@ export const AttendanceScalarFieldEnum = {
   checkedInAt: 'checkedInAt',
   reminderSentAt: 'reminderSentAt',
   reminderError: 'reminderError',
+  markedBy: 'markedBy',
+  markedAt: 'markedAt',
+  creditReturnedAt: 'creditReturnedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

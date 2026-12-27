@@ -135,7 +135,8 @@ export async function GET(
 
 /**
  * PATCH /api/admin/members/[id]
- * Sets the member's pooled unexpired remaining-class balance.
+ * Sets the member's pooled unexpired remaining-class balance, or with
+ * { isAdmin } turns their LINE admin access on or off.
  */
 export async function PATCH(
     request: NextRequest,
@@ -148,6 +149,18 @@ export async function PATCH(
 
     try {
         const body = await request.json();
+
+        if (typeof body.isAdmin === "boolean") {
+            const { count } = await prisma.member.updateMany({
+                where: { id },
+                data: { isAdmin: body.isAdmin },
+            });
+            if (count === 0) {
+                return NextResponse.json({ error: "Member profile not found" }, { status: 404 });
+            }
+            return NextResponse.json({ success: true, isAdmin: body.isAdmin });
+        }
+
         const target = body.remainingClasses;
 
         if (typeof target !== "number" || !Number.isInteger(target) || target < 0) {

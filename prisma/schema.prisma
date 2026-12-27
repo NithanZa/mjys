@@ -42,6 +42,8 @@ model Member {
   level            Level    @default(CAT)
   // Track which celebrations have been shown so the toast only fires once per threshold.
   celebratedLevels Level[]  @default([])
+  // Studio admin on LINE: gets the attendance messages and can open /staff/attendance.
+  isAdmin          Boolean  @default(false)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
@@ -87,6 +89,10 @@ model ClassOccurrence {
   isCancelled  Boolean  @default(false)
   specialPriceTHB Int?  // Required & positive when isSpecial is true; null for normal classes
 
+  // Attendance messages to admins (see lib/attendance/notify.ts). Set when a send is claimed.
+  attendancePromptSentAt   DateTime?
+  attendanceFollowUpSentAt DateTime?
+
   instructor     Instructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
   attendances    Attendance[]
   specialPurchases PendingPurchase[]
@@ -113,6 +119,11 @@ model Attendance {
   // is claimed; reminderError holds LINE's reason when the push was rejected.
   reminderSentAt    DateTime?
   reminderError     String?
+  // Who set the outcome: "scanner", "auto" (72h after class) or an admin's member id.
+  markedBy          String?
+  markedAt          DateTime?
+  // Set on an excused NO_SHOW whose class was given back to consumedPackage.
+  creditReturnedAt  DateTime?
   createdAt         DateTime         @default(now())
   updatedAt         DateTime         @updatedAt
 

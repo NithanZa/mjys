@@ -54,6 +54,8 @@ export type ClassOccurrenceMinAggregateOutputType = {
   isSpecial: boolean | null
   isCancelled: boolean | null
   specialPriceTHB: number | null
+  attendancePromptSentAt: Date | null
+  attendanceFollowUpSentAt: Date | null
 }
 
 export type ClassOccurrenceMaxAggregateOutputType = {
@@ -70,6 +72,8 @@ export type ClassOccurrenceMaxAggregateOutputType = {
   isSpecial: boolean | null
   isCancelled: boolean | null
   specialPriceTHB: number | null
+  attendancePromptSentAt: Date | null
+  attendanceFollowUpSentAt: Date | null
 }
 
 export type ClassOccurrenceCountAggregateOutputType = {
@@ -86,6 +90,8 @@ export type ClassOccurrenceCountAggregateOutputType = {
   isSpecial: number
   isCancelled: number
   specialPriceTHB: number
+  attendancePromptSentAt: number
+  attendanceFollowUpSentAt: number
   _all: number
 }
 
@@ -118,6 +124,8 @@ export type ClassOccurrenceMinAggregateInputType = {
   isSpecial?: true
   isCancelled?: true
   specialPriceTHB?: true
+  attendancePromptSentAt?: true
+  attendanceFollowUpSentAt?: true
 }
 
 export type ClassOccurrenceMaxAggregateInputType = {
@@ -134,6 +142,8 @@ export type ClassOccurrenceMaxAggregateInputType = {
   isSpecial?: true
   isCancelled?: true
   specialPriceTHB?: true
+  attendancePromptSentAt?: true
+  attendanceFollowUpSentAt?: true
 }
 
 export type ClassOccurrenceCountAggregateInputType = {
@@ -150,6 +160,8 @@ export type ClassOccurrenceCountAggregateInputType = {
   isSpecial?: true
   isCancelled?: true
   specialPriceTHB?: true
+  attendancePromptSentAt?: true
+  attendanceFollowUpSentAt?: true
   _all?: true
 }
 
@@ -253,6 +265,8 @@ export type ClassOccurrenceGroupByOutputType = {
   isSpecial: boolean
   isCancelled: boolean
   specialPriceTHB: number | null
+  attendancePromptSentAt: Date | null
+  attendanceFollowUpSentAt: Date | null
   _count: ClassOccurrenceCountAggregateOutputType | null
   _avg: ClassOccurrenceAvgAggregateOutputType | null
   _sum: ClassOccurrenceSumAggregateOutputType | null
@@ -292,6 +306,8 @@ export type ClassOccurrenceWhereInput = {
   isSpecial?: Prisma.BoolFilter<"ClassOccurrence"> | boolean
   isCancelled?: Prisma.BoolFilter<"ClassOccurrence"> | boolean
   specialPriceTHB?: Prisma.IntNullableFilter<"ClassOccurrence"> | number | null
+  attendancePromptSentAt?: Prisma.DateTimeNullableFilter<"ClassOccurrence"> | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.DateTimeNullableFilter<"ClassOccurrence"> | Date | string | null
   instructor?: Prisma.XOR<Prisma.InstructorScalarRelationFilter, Prisma.InstructorWhereInput>
   attendances?: Prisma.AttendanceListRelationFilter
   specialPurchases?: Prisma.PendingPurchaseListRelationFilter
@@ -311,6 +327,8 @@ export type ClassOccurrenceOrderByWithRelationInput = {
   isSpecial?: Prisma.SortOrder
   isCancelled?: Prisma.SortOrder
   specialPriceTHB?: Prisma.SortOrderInput | Prisma.SortOrder
+  attendancePromptSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  attendanceFollowUpSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   instructor?: Prisma.InstructorOrderByWithRelationInput
   attendances?: Prisma.AttendanceOrderByRelationAggregateInput
   specialPurchases?: Prisma.PendingPurchaseOrderByRelationAggregateInput
@@ -333,6 +351,8 @@ export type ClassOccurrenceWhereUniqueInput = Prisma.AtLeast<{
   isSpecial?: Prisma.BoolFilter<"ClassOccurrence"> | boolean
   isCancelled?: Prisma.BoolFilter<"ClassOccurrence"> | boolean
   specialPriceTHB?: Prisma.IntNullableFilter<"ClassOccurrence"> | number | null
+  attendancePromptSentAt?: Prisma.DateTimeNullableFilter<"ClassOccurrence"> | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.DateTimeNullableFilter<"ClassOccurrence"> | Date | string | null
   instructor?: Prisma.XOR<Prisma.InstructorScalarRelationFilter, Prisma.InstructorWhereInput>
   attendances?: Prisma.AttendanceListRelationFilter
   specialPurchases?: Prisma.PendingPurchaseListRelationFilter
@@ -352,6 +372,8 @@ export type ClassOccurrenceOrderByWithAggregationInput = {
   isSpecial?: Prisma.SortOrder
   isCancelled?: Prisma.SortOrder
   specialPriceTHB?: Prisma.SortOrderInput | Prisma.SortOrder
+  attendancePromptSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  attendanceFollowUpSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ClassOccurrenceCountOrderByAggregateInput
   _avg?: Prisma.ClassOccurrenceAvgOrderByAggregateInput
   _max?: Prisma.ClassOccurrenceMaxOrderByAggregateInput
@@ -376,6 +398,8 @@ export type ClassOccurrenceScalarWhereWithAggregatesInput = {
   isSpecial?: Prisma.BoolWithAggregatesFilter<"ClassOccurrence"> | boolean
   isCancelled?: Prisma.BoolWithAggregatesFilter<"ClassOccurrence"> | boolean
   specialPriceTHB?: Prisma.IntNullableWithAggregatesFilter<"ClassOccurrence"> | number | null
+  attendancePromptSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ClassOccurrence"> | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ClassOccurrence"> | Date | string | null
 }
 
 export type ClassOccurrenceCreateInput = {
@@ -391,6 +415,8 @@ export type ClassOccurrenceCreateInput = {
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: number | null
+  attendancePromptSentAt?: Date | string | null
+  attendanceFollowUpSentAt?: Date | string | null
   instructor: Prisma.InstructorCreateNestedOneWithoutOccurrencesInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutClassOccurrenceInput
   specialPurchases?: Prisma.PendingPurchaseCreateNestedManyWithoutClassOccurrenceInput
@@ -410,6 +436,8 @@ export type ClassOccurrenceUncheckedCreateInput = {
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: number | null
+  attendancePromptSentAt?: Date | string | null
+  attendanceFollowUpSentAt?: Date | string | null
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutClassOccurrenceInput
   specialPurchases?: Prisma.PendingPurchaseUncheckedCreateNestedManyWithoutClassOccurrenceInput
 }
@@ -427,6 +455,8 @@ export type ClassOccurrenceUpdateInput = {
   isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCancelled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   specialPriceTHB?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attendancePromptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   instructor?: Prisma.InstructorUpdateOneRequiredWithoutOccurrencesNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutClassOccurrenceNestedInput
   specialPurchases?: Prisma.PendingPurchaseUpdateManyWithoutClassOccurrenceNestedInput
@@ -446,6 +476,8 @@ export type ClassOccurrenceUncheckedUpdateInput = {
   isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCancelled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   specialPriceTHB?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attendancePromptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutClassOccurrenceNestedInput
   specialPurchases?: Prisma.PendingPurchaseUncheckedUpdateManyWithoutClassOccurrenceNestedInput
 }
@@ -464,6 +496,8 @@ export type ClassOccurrenceCreateManyInput = {
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: number | null
+  attendancePromptSentAt?: Date | string | null
+  attendanceFollowUpSentAt?: Date | string | null
 }
 
 export type ClassOccurrenceUpdateManyMutationInput = {
@@ -479,6 +513,8 @@ export type ClassOccurrenceUpdateManyMutationInput = {
   isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCancelled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   specialPriceTHB?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attendancePromptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ClassOccurrenceUncheckedUpdateManyInput = {
@@ -495,6 +531,8 @@ export type ClassOccurrenceUncheckedUpdateManyInput = {
   isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCancelled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   specialPriceTHB?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attendancePromptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ClassOccurrenceListRelationFilter = {
@@ -521,6 +559,8 @@ export type ClassOccurrenceCountOrderByAggregateInput = {
   isSpecial?: Prisma.SortOrder
   isCancelled?: Prisma.SortOrder
   specialPriceTHB?: Prisma.SortOrder
+  attendancePromptSentAt?: Prisma.SortOrder
+  attendanceFollowUpSentAt?: Prisma.SortOrder
 }
 
 export type ClassOccurrenceAvgOrderByAggregateInput = {
@@ -544,6 +584,8 @@ export type ClassOccurrenceMaxOrderByAggregateInput = {
   isSpecial?: Prisma.SortOrder
   isCancelled?: Prisma.SortOrder
   specialPriceTHB?: Prisma.SortOrder
+  attendancePromptSentAt?: Prisma.SortOrder
+  attendanceFollowUpSentAt?: Prisma.SortOrder
 }
 
 export type ClassOccurrenceMinOrderByAggregateInput = {
@@ -560,6 +602,8 @@ export type ClassOccurrenceMinOrderByAggregateInput = {
   isSpecial?: Prisma.SortOrder
   isCancelled?: Prisma.SortOrder
   specialPriceTHB?: Prisma.SortOrder
+  attendancePromptSentAt?: Prisma.SortOrder
+  attendanceFollowUpSentAt?: Prisma.SortOrder
 }
 
 export type ClassOccurrenceSumOrderByAggregateInput = {
@@ -672,6 +716,8 @@ export type ClassOccurrenceCreateWithoutInstructorInput = {
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: number | null
+  attendancePromptSentAt?: Date | string | null
+  attendanceFollowUpSentAt?: Date | string | null
   attendances?: Prisma.AttendanceCreateNestedManyWithoutClassOccurrenceInput
   specialPurchases?: Prisma.PendingPurchaseCreateNestedManyWithoutClassOccurrenceInput
 }
@@ -689,6 +735,8 @@ export type ClassOccurrenceUncheckedCreateWithoutInstructorInput = {
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: number | null
+  attendancePromptSentAt?: Date | string | null
+  attendanceFollowUpSentAt?: Date | string | null
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutClassOccurrenceInput
   specialPurchases?: Prisma.PendingPurchaseUncheckedCreateNestedManyWithoutClassOccurrenceInput
 }
@@ -736,6 +784,8 @@ export type ClassOccurrenceScalarWhereInput = {
   isSpecial?: Prisma.BoolFilter<"ClassOccurrence"> | boolean
   isCancelled?: Prisma.BoolFilter<"ClassOccurrence"> | boolean
   specialPriceTHB?: Prisma.IntNullableFilter<"ClassOccurrence"> | number | null
+  attendancePromptSentAt?: Prisma.DateTimeNullableFilter<"ClassOccurrence"> | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.DateTimeNullableFilter<"ClassOccurrence"> | Date | string | null
 }
 
 export type ClassOccurrenceCreateWithoutAttendancesInput = {
@@ -751,6 +801,8 @@ export type ClassOccurrenceCreateWithoutAttendancesInput = {
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: number | null
+  attendancePromptSentAt?: Date | string | null
+  attendanceFollowUpSentAt?: Date | string | null
   instructor: Prisma.InstructorCreateNestedOneWithoutOccurrencesInput
   specialPurchases?: Prisma.PendingPurchaseCreateNestedManyWithoutClassOccurrenceInput
 }
@@ -769,6 +821,8 @@ export type ClassOccurrenceUncheckedCreateWithoutAttendancesInput = {
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: number | null
+  attendancePromptSentAt?: Date | string | null
+  attendanceFollowUpSentAt?: Date | string | null
   specialPurchases?: Prisma.PendingPurchaseUncheckedCreateNestedManyWithoutClassOccurrenceInput
 }
 
@@ -801,6 +855,8 @@ export type ClassOccurrenceUpdateWithoutAttendancesInput = {
   isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCancelled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   specialPriceTHB?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attendancePromptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   instructor?: Prisma.InstructorUpdateOneRequiredWithoutOccurrencesNestedInput
   specialPurchases?: Prisma.PendingPurchaseUpdateManyWithoutClassOccurrenceNestedInput
 }
@@ -819,6 +875,8 @@ export type ClassOccurrenceUncheckedUpdateWithoutAttendancesInput = {
   isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCancelled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   specialPriceTHB?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attendancePromptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   specialPurchases?: Prisma.PendingPurchaseUncheckedUpdateManyWithoutClassOccurrenceNestedInput
 }
 
@@ -835,6 +893,8 @@ export type ClassOccurrenceCreateWithoutSpecialPurchasesInput = {
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: number | null
+  attendancePromptSentAt?: Date | string | null
+  attendanceFollowUpSentAt?: Date | string | null
   instructor: Prisma.InstructorCreateNestedOneWithoutOccurrencesInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutClassOccurrenceInput
 }
@@ -853,6 +913,8 @@ export type ClassOccurrenceUncheckedCreateWithoutSpecialPurchasesInput = {
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: number | null
+  attendancePromptSentAt?: Date | string | null
+  attendanceFollowUpSentAt?: Date | string | null
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutClassOccurrenceInput
 }
 
@@ -885,6 +947,8 @@ export type ClassOccurrenceUpdateWithoutSpecialPurchasesInput = {
   isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCancelled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   specialPriceTHB?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attendancePromptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   instructor?: Prisma.InstructorUpdateOneRequiredWithoutOccurrencesNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutClassOccurrenceNestedInput
 }
@@ -903,6 +967,8 @@ export type ClassOccurrenceUncheckedUpdateWithoutSpecialPurchasesInput = {
   isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCancelled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   specialPriceTHB?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attendancePromptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutClassOccurrenceNestedInput
 }
 
@@ -919,6 +985,8 @@ export type ClassOccurrenceCreateManyInstructorInput = {
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: number | null
+  attendancePromptSentAt?: Date | string | null
+  attendanceFollowUpSentAt?: Date | string | null
 }
 
 export type ClassOccurrenceUpdateWithoutInstructorInput = {
@@ -934,6 +1002,8 @@ export type ClassOccurrenceUpdateWithoutInstructorInput = {
   isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCancelled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   specialPriceTHB?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attendancePromptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.AttendanceUpdateManyWithoutClassOccurrenceNestedInput
   specialPurchases?: Prisma.PendingPurchaseUpdateManyWithoutClassOccurrenceNestedInput
 }
@@ -951,6 +1021,8 @@ export type ClassOccurrenceUncheckedUpdateWithoutInstructorInput = {
   isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCancelled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   specialPriceTHB?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attendancePromptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutClassOccurrenceNestedInput
   specialPurchases?: Prisma.PendingPurchaseUncheckedUpdateManyWithoutClassOccurrenceNestedInput
 }
@@ -968,6 +1040,8 @@ export type ClassOccurrenceUncheckedUpdateManyWithoutInstructorInput = {
   isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isCancelled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   specialPriceTHB?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  attendancePromptSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attendanceFollowUpSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -1024,6 +1098,8 @@ export type ClassOccurrenceSelect<ExtArgs extends runtime.Types.Extensions.Inter
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: boolean
+  attendancePromptSentAt?: boolean
+  attendanceFollowUpSentAt?: boolean
   instructor?: boolean | Prisma.InstructorDefaultArgs<ExtArgs>
   attendances?: boolean | Prisma.ClassOccurrence$attendancesArgs<ExtArgs>
   specialPurchases?: boolean | Prisma.ClassOccurrence$specialPurchasesArgs<ExtArgs>
@@ -1044,6 +1120,8 @@ export type ClassOccurrenceSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: boolean
+  attendancePromptSentAt?: boolean
+  attendanceFollowUpSentAt?: boolean
   instructor?: boolean | Prisma.InstructorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["classOccurrence"]>
 
@@ -1061,6 +1139,8 @@ export type ClassOccurrenceSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: boolean
+  attendancePromptSentAt?: boolean
+  attendanceFollowUpSentAt?: boolean
   instructor?: boolean | Prisma.InstructorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["classOccurrence"]>
 
@@ -1078,9 +1158,11 @@ export type ClassOccurrenceSelectScalar = {
   isSpecial?: boolean
   isCancelled?: boolean
   specialPriceTHB?: boolean
+  attendancePromptSentAt?: boolean
+  attendanceFollowUpSentAt?: boolean
 }
 
-export type ClassOccurrenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "instructorId" | "startsAt" | "durationMin" | "capacity" | "bookedCount" | "name" | "description" | "tagline" | "intensity" | "isSpecial" | "isCancelled" | "specialPriceTHB", ExtArgs["result"]["classOccurrence"]>
+export type ClassOccurrenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "instructorId" | "startsAt" | "durationMin" | "capacity" | "bookedCount" | "name" | "description" | "tagline" | "intensity" | "isSpecial" | "isCancelled" | "specialPriceTHB" | "attendancePromptSentAt" | "attendanceFollowUpSentAt", ExtArgs["result"]["classOccurrence"]>
 export type ClassOccurrenceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   instructor?: boolean | Prisma.InstructorDefaultArgs<ExtArgs>
   attendances?: boolean | Prisma.ClassOccurrence$attendancesArgs<ExtArgs>
@@ -1115,6 +1197,8 @@ export type $ClassOccurrencePayload<ExtArgs extends runtime.Types.Extensions.Int
     isSpecial: boolean
     isCancelled: boolean
     specialPriceTHB: number | null
+    attendancePromptSentAt: Date | null
+    attendanceFollowUpSentAt: Date | null
   }, ExtArgs["result"]["classOccurrence"]>
   composites: {}
 }
@@ -1554,6 +1638,8 @@ export interface ClassOccurrenceFieldRefs {
   readonly isSpecial: Prisma.FieldRef<"ClassOccurrence", 'Boolean'>
   readonly isCancelled: Prisma.FieldRef<"ClassOccurrence", 'Boolean'>
   readonly specialPriceTHB: Prisma.FieldRef<"ClassOccurrence", 'Int'>
+  readonly attendancePromptSentAt: Prisma.FieldRef<"ClassOccurrence", 'DateTime'>
+  readonly attendanceFollowUpSentAt: Prisma.FieldRef<"ClassOccurrence", 'DateTime'>
 }
     
 

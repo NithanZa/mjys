@@ -183,6 +183,10 @@ export async function PATCH(
                 where: { classOccurrenceId: id },
                 data: { reminderSentAt: null, reminderError: null },
             });
+            await prisma.classOccurrence.update({
+                where: { id },
+                data: { attendancePromptSentAt: null, attendanceFollowUpSentAt: null },
+            });
         }
 
         expireCacheTags(CACHE_TAGS.classes, CACHE_TAGS.staffStats);
