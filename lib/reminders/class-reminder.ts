@@ -1,45 +1,23 @@
 // Class reminders over LINE.
 //
-// Rule: remind 3 hours before class, except classes starting before 10:00
+// Rule: remind 5 hours before class, except classes starting before noon
 // (studio time) are reminded at 21:00 the evening before. A booking made after
 // its reminder time is reminded on the next run, as long as the class hasn't
-// started. Each booking gets at most one reminder.
+// started. Each booking gets at most one reminder. Timing and wording are in
+// lib/reminders/class-reminder-plan.ts.
 
-import { addMinutes, startOfDay, subDays, subHours, setHours } from "date-fns";
-import { fromZonedTime, toZonedTime } from "date-fns-tz";
+import { addMinutes } from "date-fns";
+import { canReturnCredit } from "@/lib/attendance/mark";
 import { prisma } from "@/lib/db";
-import { STUDIO_TZ, formatTime, isSameStudioDay } from "@/lib/dates";
 import { pushMessage, retryKeyFor } from "@/lib/line/messaging";
-
-const EARLY_CLASS_CUTOFF_HOUR = 10;
-const EVENING_BEFORE_HOUR = 21;
-const HOURS_BEFORE = 3;
-
-// Longest gap between reminder and class: a 00:00 class is reminded 3h before;
-// a 09:59 class at 21:00 the evening before (~13h). Bounds the candidate query.
-const MAX_LEAD_MINUTES = 13 * 60;
+import {
+    MAX_LEAD_MINUTES,
+    freeCancelDeadline,
+    reminderText,
+    reminderTimeFor,
+} from "@/lib/reminders/class-reminder-plan";
 
 const BATCH_LIMIT = 500;
-
-export function reminderTimeFor(startsAt: Date): Date {
-    const local = toZonedTime(startsAt, STUDIO_TZ);
-    if (local.getHours() < EARLY_CLASS_CUTOFF_HOUR) {
-        const eveningBefore = setHours(subDays(startOfDay(local), 1), EVENING_BEFORE_HOUR);
-        return fromZonedTime(eveningBefore, STUDIO_TZ);
-    }
-    return subHours(startsAt, HOURS_BEFORE);
-}
-
-function reminderText(c: { name: string; startsAt: Date; instructorName: string }, now: Date): string {
-    const day = isSameStudioDay(c.startsAt, now) ? "today" : "tomorrow";
-    return [
-        "⏰ Class reminder",
-        "",
-        `${c.name} with ${c.instructorName} starts ${day} at ${formatTime(c.startsAt)}.`,
-        "",
-        "See you at the studio! 🐯",
-    ].join("\n");
-}
 
 export type ReminderRunSummary = {
     due: number;
@@ -62,8 +40,9 @@ export async function sendDueClassReminders(now = new Date()): Promise<ReminderR
             id: true,
             member: { select: { lineUserId: true } },
             classOccurrence: {
-                select: { name: true, startsAt: true, instructor: { select: { name: true } } },
+                select: { name: true, startsAt: true, isSpecial: true, instructor: { select: { name: true } } },
             },
+            consumedPackage: { select: { expiresAt: true, offer: { select: { type: true } } } },
         },
         orderBy: { classOccurrence: { startsAt: "asc" } },
         take: BATCH_LIMIT,
@@ -81,9 +60,10 @@ export async function sendDueClassReminders(now = new Date()): Promise<ReminderR
         if (claimed.count === 0) continue;
 
         const { classOccurrence: c } = a;
+        const refundable = !c.isSpecial && canReturnCredit(a, freeCancelDeadline(c.startsAt));
         const result = await pushMessage(
             a.member.lineUserId,
-            [{ type: "text", text: reminderText({ ...c, instructorName: c.instructor.name }, now) }],
+            [{ type: "text", text: reminderText({ ...c, instructorName: c.instructor.name }, now, refundable) }],
             retryKeyFor(`class-reminder:${a.id}:${c.startsAt.toISOString()}`),
         );
 

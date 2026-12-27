@@ -79,8 +79,9 @@ Never run the seed against prod. It deletes every class occurrence.
 ## Class reminders
 
 Members get a LINE push from the MitrJourney Official Account before each booked class:
-3 hours before, or at 21:00 the evening before for classes starting before 10:00.
-The logic is in `lib/reminders/class-reminder.ts`.
+5 hours before, or at 21:00 the evening before for classes starting before noon. It says when
+free cancellation ends (3 hours before class), if cancelling would give the class back.
+The logic is in `lib/reminders/class-reminder.ts` and `lib/reminders/class-reminder-plan.ts`.
 
 - An Upstash QStash schedule (`class-reminders`, region eu-central-1) calls
   `POST https://www.mitrjourneyyogastudio.com/api/cron/class-reminders` every 15 minutes.
