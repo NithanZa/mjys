@@ -91,6 +91,23 @@ The logic is in `lib/reminders/class-reminder.ts`.
   records why LINE refused one, usually because the member hasn't added the account as a
   friend, or the monthly message quota is used up.
 
+## Attendance messages
+
+After each class, every member with "Studio admin on LINE" switched on (Admin > Members)
+gets a LINE card linking to `/staff/attendance`, unless everyone booked was already
+scanned in. Classes still unfinished at 21:00 studio time are listed in one follow-up;
+a class ending after 21:00 goes in the next evening's. Anyone unmarked 72 hours after
+class counts as attended, and admins can change any mark for 7 days after class.
+
+- Timing rules are in `lib/attendance/plan.ts`, sending in `lib/attendance/notify.ts`.
+  `lib/attendance/mark.ts` is the only code that records an outcome; the QR scanner uses it too.
+- An Upstash QStash schedule (`attendance-checks`) calls
+  `POST https://www.mitrjourneyyogastudio.com/api/cron/attendance-checks` every 15 minutes.
+  Create it with `scripts/setup-attendance-schedule.ts`. Only `www` should have one.
+- Nothing is sent or auto-marked while no member is an admin. Classes admins were never
+  asked about are left alone, so history from before launch doesn't change.
+- `Attendance.markedBy` is `scanner`, `auto` or the admin's member ID.
+
 ## Package expiry warnings
 
 Members with unused classes get at most one LINE Flex card a day, at 10:00 studio time,

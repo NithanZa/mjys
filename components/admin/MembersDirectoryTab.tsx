@@ -28,6 +28,7 @@ interface Member {
     phone: string;
     classesAttended: number;
     level: "CAT" | "TIGER" | "LEOPARD";
+    isAdmin: boolean;
     createdAt: string;
     lastCheckedInAt?: string | null;
     riskStatus?: "active" | "inactive" | "expiring";
@@ -90,6 +91,9 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
     const [remainingClasses, setRemainingClasses] = useState(0);
     const [balanceInput, setBalanceInput] = useState<number | "">(0);
     const [savingBalance, setSavingBalance] = useState(false);
+    const [savingAdmin, setSavingAdmin] = useState(false);
+    // The admin access change waiting for confirmation.
+    const [adminChange, setAdminChange] = useState<{ member: Member; isAdmin: boolean } | null>(null);
     const [attendances, setAttendances] = useState<Attendance[]>([]);
     const [milestones, setMilestones] = useState<Milestone[]>([]);
     const [sixMonthAttendanceTrend, setSixMonthAttendanceTrend] = useState<number[]>([]);
@@ -245,6 +249,32 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
             alert("Network error.");
         } finally {
             setSavingBalance(false);
+        }
+    };
+
+    const handleConfirmAdminChange = async () => {
+        if (!adminChange) return;
+        const { member, isAdmin } = adminChange;
+        setSavingAdmin(true);
+        try {
+            const res = await fetch(`/api/admin/members/${member.id}`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ isAdmin }),
+            });
+            if (res.ok) {
+                setMembers((prev) => prev.map((m) => (m.id === member.id ? { ...m, isAdmin } : m)));
+                setSelectedMember((prev) => (prev?.id === member.id ? { ...prev, isAdmin } : prev));
+                setAdminChange(null);
+            } else {
+                const err = await res.json();
+                alert(err.error || "Failed to update admin access.");
+            }
+        } catch (err) {
+            console.error("Failed to update admin access:", err);
+            alert("Network error.");
+        } finally {
+            setSavingAdmin(false);
         }
     };
 
@@ -704,6 +734,26 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
                             </div>
                         </Card>
 
+                        {/* LINE admin access */}
+                        <Card className="border border-neutral-line p-4">
+                            <label className="flex items-start gap-3">
+                                <input
+                                    type="checkbox"
+                                    className="mt-0.5 h-5 w-5 shrink-0 accent-primary-600"
+                                    checked={selectedMember.isAdmin}
+                                    disabled={savingAdmin}
+                                    onChange={(e) => setAdminChange({ member: selectedMember, isAdmin: e.target.checked })}
+                                />
+                                <span>
+                                    <span className="block text-body-sm font-semibold text-neutral-ink">Studio admin on LINE</span>
+                                    <span className="block text-caption text-neutral-text-3">
+                                        Gets attendance messages after each class and can mark who came. They need to have added
+                                        the studio&apos;s LINE account as a friend.
+                                    </span>
+                                </span>
+                            </label>
+                        </Card>
+
                         {/* Favorite Instructor */}
                         {favoriteInstructor && (
                             <Card className="border border-neutral-line p-4 flex flex-col gap-3 bg-primary-50/30">
@@ -914,7 +964,9 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
                                                         {att.status === "CHECKED_IN"
                                                             ? "Attended"
                                                             : att.status === "BOOKED"
-                                                              ? "Upcoming"
+                                                              ? parseISO(att.classOccurrence.startsAt) > new Date()
+                                                                  ? "Upcoming"
+                                                                  : "Not marked"
                                                               : att.status === "CANCELLED"
                                                                 ? "Cancelled"
                                                                 : "No Show"}
@@ -1023,6 +1075,44 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
                             </Button>
                         </div>
                     </form>
+                )}
+            </Modal>
+
+            {/* ADMIN ACCESS CONFIRMATION */}
+            <Modal
+                open={adminChange !== null}
+                onClose={() => {
+                    if (!savingAdmin) setAdminChange(null);
+                }}
+                title={adminChange?.isAdmin ? "Make this person an admin?" : "Remove admin access?"}
+            >
+                {adminChange && (
+                    <div className="flex flex-col gap-4 font-sans">
+                        <div>
+                            <p className="font-display text-body font-bold text-neutral-ink">{adminChange.member.displayName}</p>
+                            <p className="text-caption text-neutral-text-3">
+                                {adminChange.member.phone} · {adminChange.member.email}
+                            </p>
+                        </div>
+                        <p className="text-body-sm text-neutral-text-2">
+                            {adminChange.isAdmin
+                                ? "They'll see the names of everyone booked, mark who came, and give classes back. They'll also get a LINE message after each class."
+                                : "They'll stop getting attendance messages and won't be able to open the attendance page."}
+                        </p>
+                        <div className="flex justify-end gap-3 border-t border-neutral-line pt-4">
+                            <Button type="button" variant="ghost" disabled={savingAdmin} onClick={() => setAdminChange(null)}>
+                                Cancel
+                            </Button>
+                            <Button
+                                type="button"
+                                variant={adminChange.isAdmin ? "primary" : "destructive"}
+                                loading={savingAdmin}
+                                onClick={() => void handleConfirmAdminChange()}
+                            >
+                                {adminChange.isAdmin ? "Make admin" : "Remove access"}
+                            </Button>
+                        </div>
+                    </div>
                 )}
             </Modal>
 

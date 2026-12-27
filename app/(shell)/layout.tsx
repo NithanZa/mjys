@@ -20,6 +20,7 @@ import { useState, type ReactNode } from "react";
 /** Pages that act on a member's own data. Everything else is open to guests. */
 const MEMBER_ONLY_ROUTES = [
   /^\/profile(\/|$)/,
+  /^\/staff(\/|$)/,
   /^\/book\/[^/]+\/pay$/,
   /^\/promotion\/[^/]+\/pay$/,
 ];

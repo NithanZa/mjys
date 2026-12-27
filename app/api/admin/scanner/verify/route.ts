@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { decodeMemberPassSecure } from "@/lib/qr";
-import { newlyCrossedThresholds } from "@/lib/levels";
+import { applyOutcome } from "@/lib/attendance/mark";
 import { studioToday } from "@/lib/dates";
 import { addDays } from "date-fns";
 import { verifyAdmin } from "@/lib/admin-auth";
@@ -78,75 +78,20 @@ export async function POST(request: NextRequest) {
 
             if (!booking) throw new Error("NO_BOOKINGS_TODAY");
 
-            // 3. Complete checkout and check-in steps
-            const prevAttended = member.classesAttended;
-            const newAttended = prevAttended + 1;
-
-            // Update member's classesAttended count
-            const updatedMember = await tx.member.update({
-                where: { id: member.id },
-                data: {
-                    classesAttended: newAttended,
-                },
+            // 3. Check in: attendance, class count, level and milestones
+            const marked = await applyOutcome(tx, {
+                attendanceId: booking.id,
+                outcome: "ATTENDED",
+                by: "scanner",
+                checkedInAt: new Date(),
             });
-
-            // Update attendance status to CHECKED_IN
-            const updatedAttendance = await tx.attendance.update({
-                where: { id: booking.id },
-                data: {
-                    status: "CHECKED_IN",
-                    checkedInAt: new Date(),
-                },
-            });
-
-            // 4. Calculate milestone unlocks
-            const crossed = newlyCrossedThresholds(prevAttended, newAttended);
-            const unlockedMilestones: string[] = [];
-
-            for (const threshold of crossed) {
-                // Determine milestone code based on threshold
-                const milestoneCode = `milestone_${threshold}`;
-                const milestone = await tx.milestone.findUnique({
-                    where: { code: milestoneCode },
-                });
-
-                if (milestone) {
-                    await tx.memberMilestone.create({
-                        data: {
-                            memberId: member.id,
-                            milestoneId: milestone.id,
-                            unlockedAt: new Date(),
-                        },
-                    });
-                    unlockedMilestones.push(milestone.name);
-                }
-            }
-
-            // Check if member needs level upgrade
-            let newLevel = member.level;
-            if (newAttended >= 100) {
-                newLevel = "LEOPARD";
-            } else if (newAttended >= 50) {
-                newLevel = "LEOPARD";
-            } else if (newAttended >= 20) {
-                newLevel = "TIGER";
-            }
-
-            if (newLevel !== member.level) {
-                await tx.member.update({
-                    where: { id: member.id },
-                    data: {
-                        level: newLevel,
-                    },
-                });
-            }
 
             return {
-                member: updatedMember,
-                booking: updatedAttendance,
+                member: marked.member,
+                booking: marked.attendance,
                 classOccurrence: booking.classOccurrence,
-                unlockedMilestones,
-                newLevelCrossed: newLevel !== member.level ? newLevel : null,
+                unlockedMilestones: marked.unlockedMilestones,
+                newLevelCrossed: marked.member.level !== member.level ? marked.member.level : null,
             };
         });
 

@@ -29,6 +29,7 @@ export interface Member {
     classesAttended: number;
     level: Level;
     celebratedLevels: Level[];
+    isAdmin: boolean;
     createdAt: string;
     updatedAt: string;
 }

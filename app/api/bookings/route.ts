@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { resolveAuthenticatedMember } from "@/lib/auth/member-request";
 import { usableLotsWhere } from "@/lib/packages/balance";
+import { isLateCancellation } from "@/lib/attendance/plan";
 import { CACHE_TAGS, expireCacheTag } from "@/lib/cache/tags";
 
 export const dynamic = "force-dynamic";
@@ -306,11 +307,12 @@ export async function DELETE(request: NextRequest) {
                 throw new Error("PAID_SPECIAL_CANCELLATION_CONTACT_STUDIO");
             }
 
-            // 2. Perform late cancellation checks (Phase 5: late cancel is < 12 hours)
-            const classStartTime = attendance.classOccurrence.startsAt.getTime();
-            const now = Date.now();
-            const hoursDiff = (classStartTime - now) / (1000 * 60 * 60);
-            const isLateCancel = hoursDiff < 12;
+            // 2. Once the class has started, staff record who came; members can't
+            // cancel their way out of the attendance record.
+            const now = new Date();
+            const { startsAt } = attendance.classOccurrence;
+            if (startsAt <= now) throw new Error("CLASS_STARTED");
+            const isLateCancel = isLateCancellation(startsAt, now);
 
             // 3. Delete or transition attendance to CANCELLED
             await tx.attendance.update({
@@ -375,6 +377,12 @@ export async function DELETE(request: NextRequest) {
         }
         if (msg === "BOOKING_NOT_FOUND") {
             return NextResponse.json({ error: "Active booking not found." }, { status: 404 });
+        }
+        if (msg === "CLASS_STARTED") {
+            return NextResponse.json(
+                { error: "This class has already started, so it can't be cancelled." },
+                { status: 409 },
+            );
         }
         if (msg === "PAID_SPECIAL_CANCELLATION_CONTACT_STUDIO") {
             return NextResponse.json(
