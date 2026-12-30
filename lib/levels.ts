@@ -1,83 +1,89 @@
-// Level system from user-flow.md §10–11 + brand-guideline.md.
-// Thresholds (from plan AC5): 20, 50, 100.
-//
-//   0–19   → CAT
-//   20–49  → TIGER     (celebration at 20)
-//   50–99  → LEOPARD   (celebration at 50)
-//   100+   → LEOPARD ★ (celebration at 100 — "100 Club")
+// Member levels. The four tiers are fixed; their names and class counts are
+// edited at /admin/settings, so callers pass in the current tiers.
 
 export type Level = "CAT" | "TIGER" | "LEOPARD";
 
-export const LEVEL_THRESHOLDS = [
-  { at: 0, level: "CAT" as const, label: "Cat" },
-  { at: 20, level: "TIGER" as const, label: "Tiger" },
-  { at: 50, level: "LEOPARD" as const, label: "Leopard" },
-  { at: 100, level: "LEOPARD" as const, label: "Leopard ★ 100 Club" },
+export const TIER_CODES = ["cat", "tiger", "leopard", "century"] as const;
+export type TierCode = (typeof TIER_CODES)[number];
+/** Tiers that trigger a one-time celebration. */
+export type CelebratedTierCode = Exclude<TierCode, "cat">;
+
+export interface MemberTier {
+  code: TierCode;
+  label: string;
+  /** Classes attended needed to reach this tier. */
+  at: number;
+}
+
+/** Ascending by `at`, starting at 0. */
+export const DEFAULT_MEMBER_TIERS: MemberTier[] = [
+  { code: "cat", label: "Cat", at: 0 },
+  { code: "tiger", label: "Tiger", at: 20 },
+  { code: "leopard", label: "Leopard", at: 50 },
+  { code: "century", label: "Leopard ★ 100 Club", at: 100 },
 ];
 
-/** Thresholds that should trigger a one-time celebration toast. */
-export const CELEBRATION_THRESHOLDS = [20, 50, 100] as const;
+/** The DB enum has no value for the top tier, so it is stored as LEOPARD. */
+export const TIER_LEVEL: Record<TierCode, Level> = {
+  cat: "CAT",
+  tiger: "TIGER",
+  leopard: "LEOPARD",
+  century: "LEOPARD",
+};
+
+/** `Member.celebratedLevels` value per tier. CAT is never celebrated itself, so it marks the top tier. */
+export const CELEBRATION_MARKER: Record<CelebratedTierCode, Level> = {
+  tiger: "TIGER",
+  leopard: "LEOPARD",
+  century: "CAT",
+};
+
+export function isCelebratedTier(code: string): code is CelebratedTierCode {
+  return code in CELEBRATION_MARKER;
+}
+
+export function celebratedTierCodes(celebratedLevels: Level[]): CelebratedTierCode[] {
+  return (Object.keys(CELEBRATION_MARKER) as CelebratedTierCode[]).filter((code) =>
+    celebratedLevels.includes(CELEBRATION_MARKER[code]),
+  );
+}
 
 export interface LevelInfo {
+  code: TierCode;
   level: Level;
   label: string;
-  /** True once classesAttended ≥ 100. */
+  /** True on the top tier. */
   isCentury: boolean;
-  /** 0-based index into LEVEL_THRESHOLDS for the current band. */
-  index: number;
-  /** Next milestone above the current one, or null if at 100+. */
-  next: { at: number; level: Level; label: string } | null;
+  /** Next tier above the current one, or null on the top tier. */
+  next: MemberTier | null;
   /** Progress within the current band, 0..1. */
   progress: number;
-  /** Classes left until the next milestone, or 0 if at 100+. */
+  /** Classes left until the next tier, or 0 on the top tier. */
   remaining: number;
 }
 
-export function getLevel(classesAttended: number): LevelInfo {
+export function getLevel(classesAttended: number, tiers: MemberTier[]): LevelInfo {
   const safe = Math.max(0, Math.floor(classesAttended));
+  const index = Math.max(0, tiers.findLastIndex((tier) => safe >= tier.at));
+  const current = tiers[index];
+  const next = tiers[index + 1] ?? null;
 
-  let index = 0;
-  for (let i = LEVEL_THRESHOLDS.length - 1; i >= 0; i--) {
-    if (safe >= LEVEL_THRESHOLDS[i].at) {
-      index = i;
-      break;
-    }
-  }
-  const current = LEVEL_THRESHOLDS[index];
-  const next = LEVEL_THRESHOLDS[index + 1] ?? null;
-
-  if (!next) {
-    return {
-      level: current.level,
-      label: current.label,
-      isCentury: true,
-      index,
-      next: null,
-      progress: 1,
-      remaining: 0,
-    };
-  }
-
-  const bandSize = next.at - current.at;
-  const inBand = safe - current.at;
   return {
-    level: current.level,
+    code: current.code,
+    level: TIER_LEVEL[current.code],
     label: current.label,
-    isCentury: safe >= 100,
-    index,
+    isCentury: current.code === "century",
     next,
-    progress: bandSize > 0 ? Math.min(1, inBand / bandSize) : 1,
-    remaining: Math.max(0, next.at - safe),
+    progress: next ? (safe - current.at) / (next.at - current.at) : 1,
+    remaining: next ? next.at - safe : 0,
   };
 }
 
-/**
- * Given the previous attended count and the new count, return any thresholds
- * that were just crossed and should be celebrated.
- */
-export function newlyCrossedThresholds(
+/** Tiers reached by going from `previous` to `next` classes attended. */
+export function newlyReachedTiers(
   previous: number,
   next: number,
-): number[] {
-  return CELEBRATION_THRESHOLDS.filter((t) => previous < t && next >= t);
+  tiers: MemberTier[],
+): MemberTier[] {
+  return tiers.filter((tier) => previous < tier.at && next >= tier.at);
 }

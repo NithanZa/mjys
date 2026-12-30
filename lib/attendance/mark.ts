@@ -4,8 +4,9 @@
 
 import type { Prisma } from "@/generated/prisma/client";
 import { outcomeOf, type AttendanceOutcome } from "@/lib/attendance/plan";
-import { getLevel, newlyCrossedThresholds } from "@/lib/levels";
+import { getLevel, newlyReachedTiers } from "@/lib/levels";
 import { syncLotStatus } from "@/lib/packages/balance";
+import { getStudioSettings } from "@/lib/settings/server";
 
 export class AttendanceError extends Error {}
 
@@ -95,19 +96,20 @@ export async function applyOutcome(
         return { changed: true, member, attendance: updatedAttendance, unlockedMilestones: [] as string[] };
     }
 
+    const { memberLevels } = await getStudioSettings(tx);
     const updatedMember = await tx.member.update({
         where: { id: memberId },
-        data: { classesAttended: after, level: getLevel(after).level },
+        data: { classesAttended: after, level: getLevel(after, memberLevels).level },
     });
 
-    const lost = newlyCrossedThresholds(after, before).map((t) => `milestone_${t}`);
+    const lost = newlyReachedTiers(after, before, memberLevels).map((tier): string => tier.code);
     if (lost.length > 0) {
         await tx.memberMilestone.deleteMany({
             where: { memberId, redeemedAt: null, milestone: { code: { in: lost } } },
         });
     }
 
-    const gained = newlyCrossedThresholds(before, after).map((t) => `milestone_${t}`);
+    const gained = newlyReachedTiers(before, after, memberLevels).map((tier): string => tier.code);
     const unlocked =
         gained.length === 0
             ? []

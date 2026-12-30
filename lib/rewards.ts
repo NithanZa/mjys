@@ -5,6 +5,7 @@
 // add a server-side `awardForAttendance(member)` that persists to
 // `MemberToyPart` / `MemberMilestone`.
 
+import { DEFAULT_MEMBER_TIERS, type MemberTier } from "@/lib/levels";
 import { MILESTONES, TOY_PARTS, type Milestone, type ToyPart } from "@/lib/mock/rewards";
 
 export interface ToyPartStatus {
@@ -32,9 +33,26 @@ export function countEarnedParts(classesAttended: number): number {
   return getToyPartStatuses(classesAttended).filter((p) => p.earned).length;
 }
 
-export function getMilestoneStatuses(classesAttended: number): MilestoneStatus[] {
+/** Milestones with level ones (tiger, leopard, century) following the editable member levels. */
+function currentMilestones(tiers: MemberTier[]): Milestone[] {
+  return MILESTONES.map((milestone) => {
+    const tier = tiers.find((t) => t.code === milestone.code);
+    if (!tier) return milestone;
+    const renamed = tier.label !== DEFAULT_MEMBER_TIERS.find((t) => t.code === tier.code)?.label;
+    return {
+      ...milestone,
+      name: renamed ? tier.label : milestone.name,
+      classesRequired: tier.at,
+    };
+  });
+}
+
+export function getMilestoneStatuses(
+  classesAttended: number,
+  tiers: MemberTier[],
+): MilestoneStatus[] {
   const safe = Math.max(0, Math.floor(classesAttended));
-  return [...MILESTONES]
+  return currentMilestones(tiers)
     .sort((a, b) => a.classesRequired - b.classesRequired)
     .map((milestone) => {
       const unlocked = safe >= milestone.classesRequired;
@@ -53,9 +71,10 @@ export function getMilestoneStatuses(classesAttended: number): MilestoneStatus[]
 export function getUnseenUnlockedMilestones(
   classesAttended: number,
   seenCodes: string[],
+  tiers: MemberTier[],
 ): Milestone[] {
   const seen = new Set(seenCodes);
-  return getMilestoneStatuses(classesAttended)
+  return getMilestoneStatuses(classesAttended, tiers)
     .filter((s) => s.unlocked && !seen.has(s.milestone.code))
     .map((s) => s.milestone);
 }

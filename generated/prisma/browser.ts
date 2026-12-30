@@ -48,6 +48,11 @@ export type HomeContent = Prisma.HomeContentModel
  */
 export type HomeBanner = Prisma.HomeBannerModel
 /**
+ * Model StudioSettings
+ * 
+ */
+export type StudioSettings = Prisma.StudioSettingsModel
+/**
  * Model PackageOffer
  * 
  */

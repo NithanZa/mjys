@@ -12,7 +12,7 @@ import {
     useState,
     type ReactNode,
 } from "react";
-import { type Level } from "@/lib/levels";
+import { CELEBRATION_MARKER, type CelebratedTierCode, type Level } from "@/lib/levels";
 
 export interface Member {
     id: string;
@@ -29,6 +29,7 @@ export interface Member {
     classesAttended: number;
     level: Level;
     celebratedLevels: Level[];
+    seenMilestones: string[];
     isAdmin: boolean;
     createdAt: string;
     updatedAt: string;
@@ -71,7 +72,9 @@ export interface UseMemberResult {
         email: string;
         password?: string;
     }) => Promise<Member>;
-    markCelebrated: (threshold: number) => Promise<void>;
+    markCelebrated: (tier: CelebratedTierCode) => Promise<void>;
+    /** Dismiss a milestone card that isn't tied to a level. */
+    markMilestoneSeen: (code: string) => Promise<void>;
     /** Set the "Who's going" opt-out and/or acknowledge its notice. Throws on failure. */
     updateAttendeePrivacy: (body: AttendeePrivacyUpdate) => Promise<void>;
     reset: () => Promise<void>;
@@ -221,16 +224,9 @@ function useMemberState(): UseMemberResult {
     const member = account.kind === "member" ? account.member : null;
 
     const markCelebrated = useCallback(
-        async (threshold: number) => {
+        async (tier: CelebratedTierCode) => {
             if (!member) return;
-            const levelMap: Record<number, Level> = {
-                20: "TIGER",
-                50: "LEOPARD",
-            };
-            const crossedLevel = levelMap[threshold];
-            if (!crossedLevel) return;
-
-            const nextCelebrated = [...member.celebratedLevels, crossedLevel];
+            const nextCelebrated = [...member.celebratedLevels, CELEBRATION_MARKER[tier]];
 
             try {
                 const res = await fetch("/api/members", {
@@ -248,6 +244,24 @@ function useMemberState(): UseMemberResult {
             }
         },
         [member, setMember],
+    );
+
+    const markMilestoneSeen = useCallback(
+        async (code: string) => {
+            try {
+                const res = await fetch("/api/members", {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ seenMilestone: code }),
+                });
+                if (!res.ok) throw new Error("Failed to dismiss milestone");
+                const data = await res.json();
+                setMember(data.member);
+            } catch (err) {
+                console.error("Failed to dismiss milestone:", err);
+            }
+        },
+        [setMember],
     );
 
     const updateAttendeePrivacy = useCallback(
@@ -321,6 +335,7 @@ function useMemberState(): UseMemberResult {
         register,
         login,
         markCelebrated,
+        markMilestoneSeen,
         updateAttendeePrivacy,
         reset,
         deleteAccount,

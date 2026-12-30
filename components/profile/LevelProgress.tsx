@@ -22,7 +22,7 @@ export function LevelProgress({
             {info.remaining} to {info.next.label}
           </span>
         ) : (
-          <span className="font-medium text-primary-700">100 Club</span>
+          <span className="font-medium text-primary-700">{info.label}</span>
         )}
       </div>
       <div

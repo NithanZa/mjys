@@ -18,6 +18,8 @@ import {
   RotateCcw,
   Check,
 } from "lucide-react";
+import { getLevel } from "@/lib/levels";
+import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { playSuccessBeep, playErrorBeep } from "@/lib/audio";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -55,6 +57,7 @@ interface CheckInResponse {
 }
 
 export default function AdminScannerPage() {
+  const { memberLevels } = useStudioSettings().settings;
   const [activeTab, setActiveTab] = useState<"camera" | "manual">("camera");
   const [scanning, setScanning] = useState(false);
   const [cameras, setCameras] = useState<CameraDevice[]>([]);
@@ -484,8 +487,8 @@ export default function AdminScannerPage() {
                       <div>
                         <div className="font-display text-body font-semibold text-neutral-ink flex items-center gap-2">
                           {member.displayName}
-                          <Badge tone="neutral" className="capitalize text-caption">
-                            {member.level.toLowerCase()}
+                          <Badge tone="neutral" className="text-caption">
+                            {getLevel(member.classesAttended, memberLevels).label}
                           </Badge>
                         </div>
                         <div className="font-sans text-caption text-neutral-text-2 mt-1 space-y-0.5">
@@ -571,8 +574,8 @@ export default function AdminScannerPage() {
                         {checkInResult.member.displayName}
                       </h4>
                       <div className="flex items-center gap-2 mt-1">
-                        <Badge tone="neutral" className="capitalize text-caption">
-                          {checkInResult.member.level.toLowerCase()} level
+                        <Badge tone="neutral" className="text-caption">
+                          {getLevel(checkInResult.member.classesAttended, memberLevels).label} level
                         </Badge>
                         <span className="text-caption text-neutral-text-3">
                           • {checkInResult.member.classesAttended} classes attended
@@ -608,7 +611,7 @@ export default function AdminScannerPage() {
                           ))}
                           {checkInResult.newLevelCrossed && (
                             <li>
-                              Level Up! Promoted to <strong className="capitalize">{checkInResult.newLevelCrossed.toLowerCase()}</strong>! 🎉
+                              Level Up! Promoted to <strong>{checkInResult.newLevelCrossed}</strong>! 🎉
                             </li>
                           )}
                         </ul>

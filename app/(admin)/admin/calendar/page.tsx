@@ -31,7 +31,8 @@ import {
     UserPlus,
     X,
 } from "lucide-react";
-import { INTENSITIES, INTENSITY_LABELS } from "@/lib/intensity";
+import { INTENSITIES, intensityLabel } from "@/lib/intensity";
+import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import {
     readAdminCalendarPreferences,
     writeAdminCalendarPreferences,
@@ -81,6 +82,7 @@ interface RosterItem {
 }
 
 export default function AdminCalendarPage() {
+    const { classLevels } = useStudioSettings().settings;
     const [currentDate, setCurrentDate] = useState<Date>(new Date());
     const [occurrences, setOccurrences] = useState<Occurrence[]>([]);
     const [instructors, setInstructors] = useState<Instructor[]>([]);
@@ -1195,7 +1197,7 @@ export default function AdminCalendarPage() {
                             >
                                 {INTENSITIES.map((code) => (
                                     <option key={code} value={code}>
-                                        {INTENSITY_LABELS[code]} ({code})
+                                        {classLevels[code]} ({code})
                                     </option>
                                 ))}
                             </select>
@@ -1351,7 +1353,7 @@ export default function AdminCalendarPage() {
                                     </Badge>
                                 )}
                                 <Badge tone="neutral" className="text-caption font-medium">
-                                    {INTENSITY_LABELS[selectedOcc.intensity as keyof typeof INTENSITY_LABELS] ?? selectedOcc.intensity} Intensity
+                                    {intensityLabel(selectedOcc.intensity, classLevels)} Intensity
                                 </Badge>
                                 {selectedOcc.isSpecial && (
                                     <Badge tone="primary" className="text-caption font-medium">
@@ -1415,7 +1417,7 @@ export default function AdminCalendarPage() {
                                     >
                                         {INTENSITIES.map((code) => (
                                             <option key={code} value={code}>
-                                                {INTENSITY_LABELS[code]} ({code})
+                                                {classLevels[code]} ({code})
                                             </option>
                                         ))}
                                     </select>

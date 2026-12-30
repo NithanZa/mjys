@@ -5,7 +5,7 @@ import { BookButton, PaidSpecialClassContactModal, SlotsRemaining, WhosGoing } f
 import { Avatar, Badge, Button, Card, EmptyState } from "@/components/ui";
 import { formatDateLong, formatTime } from "@/lib/dates";
 import { fetchOccurrence, OccurrenceView } from "@/lib/api/classes";
-import { INTENSITY_LABELS } from "@/lib/intensity";
+import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { useBookings } from "@/lib/api/bookings";
 import { useOccurrenceAttendees } from "@/lib/api/attendees";
 import { useSpecialAdmission } from "@/lib/api/special-purchases";
@@ -38,6 +38,7 @@ export default function ClassDetailPage({ params }: ClassDetailPageProps) {
     loading: balanceLoading,
   } = usePurchases();
   const { account, member } = useMember();
+  const { classLevels } = useStudioSettings().settings;
   // Wait for the session so a member never gets the guest shape. The key
   // includes the visibility toggle so the card refetches when it changes.
   const {
@@ -119,7 +120,7 @@ export default function ClassDetailPage({ params }: ClassDetailPageProps) {
             <h1 className="font-display text-display font-semibold text-neutral-ink">
               {name}
             </h1>
-            <Badge tone="primary">{INTENSITY_LABELS[intensity]}</Badge>
+            <Badge tone="primary">{classLevels[intensity]}</Badge>
           </div>
           <p className="font-sans text-body text-neutral-text-2">
             {tagline}

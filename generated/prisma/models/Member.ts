@@ -87,6 +87,7 @@ export type MemberCountAggregateOutputType = {
   classesAttended: number
   level: number
   celebratedLevels: number
+  seenMilestones: number
   isAdmin: number
   createdAt: number
   updatedAt: number
@@ -155,6 +156,7 @@ export type MemberCountAggregateInputType = {
   classesAttended?: true
   level?: true
   celebratedLevels?: true
+  seenMilestones?: true
   isAdmin?: true
   createdAt?: true
   updatedAt?: true
@@ -262,6 +264,7 @@ export type MemberGroupByOutputType = {
   classesAttended: number
   level: $Enums.Level
   celebratedLevels: $Enums.Level[]
+  seenMilestones: string[]
   isAdmin: boolean
   createdAt: Date
   updatedAt: Date
@@ -305,6 +308,7 @@ export type MemberWhereInput = {
   classesAttended?: Prisma.IntFilter<"Member"> | number
   level?: Prisma.EnumLevelFilter<"Member"> | $Enums.Level
   celebratedLevels?: Prisma.EnumLevelNullableListFilter<"Member">
+  seenMilestones?: Prisma.StringNullableListFilter<"Member">
   isAdmin?: Prisma.BoolFilter<"Member"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Member"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Member"> | Date | string
@@ -330,6 +334,7 @@ export type MemberOrderByWithRelationInput = {
   classesAttended?: Prisma.SortOrder
   level?: Prisma.SortOrder
   celebratedLevels?: Prisma.SortOrder
+  seenMilestones?: Prisma.SortOrder
   isAdmin?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -358,6 +363,7 @@ export type MemberWhereUniqueInput = Prisma.AtLeast<{
   classesAttended?: Prisma.IntFilter<"Member"> | number
   level?: Prisma.EnumLevelFilter<"Member"> | $Enums.Level
   celebratedLevels?: Prisma.EnumLevelNullableListFilter<"Member">
+  seenMilestones?: Prisma.StringNullableListFilter<"Member">
   isAdmin?: Prisma.BoolFilter<"Member"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Member"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Member"> | Date | string
@@ -383,6 +389,7 @@ export type MemberOrderByWithAggregationInput = {
   classesAttended?: Prisma.SortOrder
   level?: Prisma.SortOrder
   celebratedLevels?: Prisma.SortOrder
+  seenMilestones?: Prisma.SortOrder
   isAdmin?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -411,6 +418,7 @@ export type MemberScalarWhereWithAggregatesInput = {
   classesAttended?: Prisma.IntWithAggregatesFilter<"Member"> | number
   level?: Prisma.EnumLevelWithAggregatesFilter<"Member"> | $Enums.Level
   celebratedLevels?: Prisma.EnumLevelNullableListFilter<"Member">
+  seenMilestones?: Prisma.StringNullableListFilter<"Member">
   isAdmin?: Prisma.BoolWithAggregatesFilter<"Member"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Member"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Member"> | Date | string
@@ -431,6 +439,7 @@ export type MemberCreateInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -456,6 +465,7 @@ export type MemberUncheckedCreateInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -481,6 +491,7 @@ export type MemberUpdateInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -506,6 +517,7 @@ export type MemberUncheckedUpdateInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -531,6 +543,7 @@ export type MemberCreateManyInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -551,6 +564,7 @@ export type MemberUpdateManyMutationInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -571,6 +585,7 @@ export type MemberUncheckedUpdateManyInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -581,6 +596,14 @@ export type EnumLevelNullableListFilter<$PrismaModel = never> = {
   has?: $Enums.Level | Prisma.EnumLevelFieldRefInput<$PrismaModel> | null
   hasEvery?: $Enums.Level[] | Prisma.ListEnumLevelFieldRefInput<$PrismaModel>
   hasSome?: $Enums.Level[] | Prisma.ListEnumLevelFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
   isEmpty?: boolean
 }
 
@@ -599,6 +622,7 @@ export type MemberCountOrderByAggregateInput = {
   classesAttended?: Prisma.SortOrder
   level?: Prisma.SortOrder
   celebratedLevels?: Prisma.SortOrder
+  seenMilestones?: Prisma.SortOrder
   isAdmin?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -659,6 +683,10 @@ export type MemberCreatecelebratedLevelsInput = {
   set: $Enums.Level[]
 }
 
+export type MemberCreateseenMilestonesInput = {
+  set: string[]
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -690,6 +718,11 @@ export type EnumLevelFieldUpdateOperationsInput = {
 export type MemberUpdatecelebratedLevelsInput = {
   set?: $Enums.Level[]
   push?: $Enums.Level | $Enums.Level[]
+}
+
+export type MemberUpdateseenMilestonesInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -781,6 +814,7 @@ export type MemberCreateWithoutAttendancesInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -805,6 +839,7 @@ export type MemberUncheckedCreateWithoutAttendancesInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -845,6 +880,7 @@ export type MemberUpdateWithoutAttendancesInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -869,6 +905,7 @@ export type MemberUncheckedUpdateWithoutAttendancesInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -893,6 +930,7 @@ export type MemberCreateWithoutPendingPurchasesInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -917,6 +955,7 @@ export type MemberUncheckedCreateWithoutPendingPurchasesInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -957,6 +996,7 @@ export type MemberUpdateWithoutPendingPurchasesInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -981,6 +1021,7 @@ export type MemberUncheckedUpdateWithoutPendingPurchasesInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1005,6 +1046,7 @@ export type MemberCreateWithoutPackagesInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1029,6 +1071,7 @@ export type MemberUncheckedCreateWithoutPackagesInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1069,6 +1112,7 @@ export type MemberUpdateWithoutPackagesInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1093,6 +1137,7 @@ export type MemberUncheckedUpdateWithoutPackagesInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1117,6 +1162,7 @@ export type MemberCreateWithoutToyPartsInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1141,6 +1187,7 @@ export type MemberUncheckedCreateWithoutToyPartsInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1181,6 +1228,7 @@ export type MemberUpdateWithoutToyPartsInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1205,6 +1253,7 @@ export type MemberUncheckedUpdateWithoutToyPartsInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1229,6 +1278,7 @@ export type MemberCreateWithoutMilestonesInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1253,6 +1303,7 @@ export type MemberUncheckedCreateWithoutMilestonesInput = {
   classesAttended?: number
   level?: $Enums.Level
   celebratedLevels?: Prisma.MemberCreatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberCreateseenMilestonesInput | string[]
   isAdmin?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1293,6 +1344,7 @@ export type MemberUpdateWithoutMilestonesInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1317,6 +1369,7 @@ export type MemberUncheckedUpdateWithoutMilestonesInput = {
   classesAttended?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.EnumLevelFieldUpdateOperationsInput | $Enums.Level
   celebratedLevels?: Prisma.MemberUpdatecelebratedLevelsInput | $Enums.Level[]
+  seenMilestones?: Prisma.MemberUpdateseenMilestonesInput | string[]
   isAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1408,6 +1461,7 @@ export type MemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   classesAttended?: boolean
   level?: boolean
   celebratedLevels?: boolean
+  seenMilestones?: boolean
   isAdmin?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1434,6 +1488,7 @@ export type MemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   classesAttended?: boolean
   level?: boolean
   celebratedLevels?: boolean
+  seenMilestones?: boolean
   isAdmin?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1454,6 +1509,7 @@ export type MemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   classesAttended?: boolean
   level?: boolean
   celebratedLevels?: boolean
+  seenMilestones?: boolean
   isAdmin?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1474,12 +1530,13 @@ export type MemberSelectScalar = {
   classesAttended?: boolean
   level?: boolean
   celebratedLevels?: boolean
+  seenMilestones?: boolean
   isAdmin?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lineUserId" | "displayName" | "pictureUrl" | "showInAttendeeList" | "attendeeListNoticeAt" | "email" | "phone" | "dob" | "address" | "tocAccepted" | "classesAttended" | "level" | "celebratedLevels" | "isAdmin" | "createdAt" | "updatedAt", ExtArgs["result"]["member"]>
+export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lineUserId" | "displayName" | "pictureUrl" | "showInAttendeeList" | "attendeeListNoticeAt" | "email" | "phone" | "dob" | "address" | "tocAccepted" | "classesAttended" | "level" | "celebratedLevels" | "seenMilestones" | "isAdmin" | "createdAt" | "updatedAt", ExtArgs["result"]["member"]>
 export type MemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attendances?: boolean | Prisma.Member$attendancesArgs<ExtArgs>
   pendingPurchases?: boolean | Prisma.Member$pendingPurchasesArgs<ExtArgs>
@@ -1515,6 +1572,7 @@ export type $MemberPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     classesAttended: number
     level: $Enums.Level
     celebratedLevels: $Enums.Level[]
+    seenMilestones: string[]
     isAdmin: boolean
     createdAt: Date
     updatedAt: Date
@@ -1960,6 +2018,7 @@ export interface MemberFieldRefs {
   readonly classesAttended: Prisma.FieldRef<"Member", 'Int'>
   readonly level: Prisma.FieldRef<"Member", 'Level'>
   readonly celebratedLevels: Prisma.FieldRef<"Member", 'Level[]'>
+  readonly seenMilestones: Prisma.FieldRef<"Member", 'String[]'>
   readonly isAdmin: Prisma.FieldRef<"Member", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Member", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Member", 'DateTime'>

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { decodeMemberPassSecure } from "@/lib/qr";
 import { applyOutcome } from "@/lib/attendance/mark";
+import { getLevel } from "@/lib/levels";
+import { getStudioSettings } from "@/lib/settings/server";
 import { studioToday } from "@/lib/dates";
 import { addDays } from "date-fns";
 import { verifyAdmin } from "@/lib/admin-auth";
@@ -37,6 +39,8 @@ export async function POST(request: NextRequest) {
                 { status: 400 },
             );
         }
+
+        const { memberLevels } = await getStudioSettings();
 
         // Run the entire check-in workflow inside a safe database transaction
         const checkInResult = await prisma.$transaction(async (tx) => {
@@ -91,7 +95,10 @@ export async function POST(request: NextRequest) {
                 booking: marked.attendance,
                 classOccurrence: booking.classOccurrence,
                 unlockedMilestones: marked.unlockedMilestones,
-                newLevelCrossed: marked.member.level !== member.level ? marked.member.level : null,
+                newLevelCrossed:
+                    marked.member.level !== member.level
+                        ? getLevel(marked.member.classesAttended, memberLevels).label
+                        : null,
             };
         });
 

@@ -11,7 +11,7 @@ import { formatTime } from "@/lib/dates";
 import type { OccurrenceView } from "@/lib/api/classes";
 import type { AttendeesPreview } from "@/lib/api/attendees";
 import { formatGoingCaption } from "@/lib/attendees/format";
-import { INTENSITY_LABELS } from "@/lib/intensity";
+import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import Link from "next/link";
 
 export interface ClassCardProps {
@@ -43,6 +43,7 @@ export function ClassCard({
   going,
   className,
 }: ClassCardProps) {
+  const { classLevels } = useStudioSettings().settings;
   const isFull = occurrence.slotsLeft <= 0;
   const { name, intensity, tagline, instructor, startsAt, durationMin, isSpecial, specialPriceTHB } = occurrence;
 
@@ -67,7 +68,7 @@ export function ClassCard({
               </span>
             )}
           </div>
-          <Badge tone={intensityTone[intensity]}>{INTENSITY_LABELS[intensity]}</Badge>
+          <Badge tone={intensityTone[intensity]}>{classLevels[intensity]}</Badge>
         </div>
 
         <div className="flex items-center gap-2">

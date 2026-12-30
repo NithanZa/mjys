@@ -390,6 +390,7 @@ export async function DELETE(
                         classesAttended: 0,
                         level: "CAT",
                         celebratedLevels: [],
+                        seenMilestones: [],
                     },
                 }),
             ]);

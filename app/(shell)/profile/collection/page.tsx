@@ -5,10 +5,12 @@ import { MilestoneCard, ToyGrid } from "@/components/rewards";
 import { Card, EmptyState } from "@/components/ui";
 import { useMember } from "@/lib/profile/use-member";
 import { getMilestoneStatuses, getToyPartStatuses } from "@/lib/rewards";
+import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { Sparkles } from "lucide-react";
 
 export default function CollectionPage() {
     const { member, loading } = useMember();
+    const { memberLevels } = useStudioSettings().settings;
 
     if (loading) {
         return (
@@ -35,7 +37,7 @@ export default function CollectionPage() {
     }
 
     const toyStatuses = getToyPartStatuses(member.classesAttended);
-    const milestoneStatuses = getMilestoneStatuses(member.classesAttended);
+    const milestoneStatuses = getMilestoneStatuses(member.classesAttended, memberLevels);
 
     return (
         <>

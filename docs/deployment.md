@@ -160,6 +160,8 @@ Neither migrations nor the seed create them. A new Supabase project, `mjys-dev`
 included, needs them created by hand in the Supabase dashboard, with the same
 public/private settings as prod. Otherwise slip and image uploads fail there.
 
+The `banners` bucket also holds the bottom bar pictures uploaded at `/admin/settings`.
+
 ## LINE console settings
 
 For each internal channel in the LINE Developers Console:

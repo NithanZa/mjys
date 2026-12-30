@@ -27,7 +27,8 @@ import {
   readBookPreferences,
   writeBookPreferences,
 } from "@/lib/cache/client-preferences";
-import { INTENSITIES, INTENSITY_LABELS } from "@/lib/intensity";
+import { INTENSITIES } from "@/lib/intensity";
+import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { useBookings } from "@/lib/api/bookings";
 import { useAttendeesPreviews } from "@/lib/api/attendees";
 import { useMember } from "@/lib/profile/use-member";
@@ -51,6 +52,8 @@ export default function BookPage() {
     () => new Set(defaultClassMonthKeys(today)),
     [today],
   );
+
+  const { classLevels } = useStudioSettings().settings;
 
   // Filter States - default selected is null (unfiltered/all upcoming)
   const [selected, setSelected] = useState<Date | null>(null);
@@ -503,7 +506,7 @@ export default function BookPage() {
                 <option value="all">All Intensities</option>
                 {INTENSITIES.map((code) => (
                   <option key={code} value={code}>
-                    {INTENSITY_LABELS[code]}
+                    {classLevels[code]}
                   </option>
                 ))}
               </select>
