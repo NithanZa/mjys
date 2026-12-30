@@ -57,6 +57,7 @@ export const ModelName = {
   Attendance: 'Attendance',
   HomeContent: 'HomeContent',
   HomeBanner: 'HomeBanner',
+  StudioSettings: 'StudioSettings',
   PackageOffer: 'PackageOffer',
   PendingPurchase: 'PendingPurchase',
   Package: 'Package',
@@ -98,6 +99,7 @@ export const MemberScalarFieldEnum = {
   classesAttended: 'classesAttended',
   level: 'level',
   celebratedLevels: 'celebratedLevels',
+  seenMilestones: 'seenMilestones',
   isAdmin: 'isAdmin',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -190,6 +192,17 @@ export const HomeBannerScalarFieldEnum = {
 } as const
 
 export type HomeBannerScalarFieldEnum = (typeof HomeBannerScalarFieldEnum)[keyof typeof HomeBannerScalarFieldEnum]
+
+
+export const StudioSettingsScalarFieldEnum = {
+  id: 'id',
+  memberLevels: 'memberLevels',
+  classLevels: 'classLevels',
+  navIcons: 'navIcons',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudioSettingsScalarFieldEnum = (typeof StudioSettingsScalarFieldEnum)[keyof typeof StudioSettingsScalarFieldEnum]
 
 
 export const PackageOfferScalarFieldEnum = {
@@ -303,6 +316,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const JsonNullValueInput = {

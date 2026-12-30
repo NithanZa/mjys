@@ -390,6 +390,7 @@ export const ModelName = {
   Attendance: 'Attendance',
   HomeContent: 'HomeContent',
   HomeBanner: 'HomeBanner',
+  StudioSettings: 'StudioSettings',
   PackageOffer: 'PackageOffer',
   PendingPurchase: 'PendingPurchase',
   Package: 'Package',
@@ -413,7 +414,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "member" | "instructor" | "classOccurrence" | "attendance" | "homeContent" | "homeBanner" | "packageOffer" | "pendingPurchase" | "package" | "packageExpiryWarning" | "toyPart" | "memberToyPart" | "milestone" | "memberMilestone"
+    modelProps: "member" | "instructor" | "classOccurrence" | "attendance" | "homeContent" | "homeBanner" | "studioSettings" | "packageOffer" | "pendingPurchase" | "package" | "packageExpiryWarning" | "toyPart" | "memberToyPart" | "milestone" | "memberMilestone"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -858,6 +859,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.HomeBannerCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.HomeBannerCountAggregateOutputType> | number
+        }
+      }
+    }
+    StudioSettings: {
+      payload: Prisma.$StudioSettingsPayload<ExtArgs>
+      fields: Prisma.StudioSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StudioSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudioSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StudioSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudioSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.StudioSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudioSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StudioSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudioSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.StudioSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudioSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.StudioSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudioSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.StudioSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StudioSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudioSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.StudioSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudioSettingsPayload>
+        }
+        update: {
+          args: Prisma.StudioSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudioSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.StudioSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StudioSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StudioSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudioSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.StudioSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudioSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.StudioSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStudioSettings>
+        }
+        groupBy: {
+          args: Prisma.StudioSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudioSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StudioSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudioSettingsCountAggregateOutputType> | number
         }
       }
     }
@@ -1507,6 +1582,7 @@ export const MemberScalarFieldEnum = {
   classesAttended: 'classesAttended',
   level: 'level',
   celebratedLevels: 'celebratedLevels',
+  seenMilestones: 'seenMilestones',
   isAdmin: 'isAdmin',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1599,6 +1675,17 @@ export const HomeBannerScalarFieldEnum = {
 } as const
 
 export type HomeBannerScalarFieldEnum = (typeof HomeBannerScalarFieldEnum)[keyof typeof HomeBannerScalarFieldEnum]
+
+
+export const StudioSettingsScalarFieldEnum = {
+  id: 'id',
+  memberLevels: 'memberLevels',
+  classLevels: 'classLevels',
+  navIcons: 'navIcons',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudioSettingsScalarFieldEnum = (typeof StudioSettingsScalarFieldEnum)[keyof typeof StudioSettingsScalarFieldEnum]
 
 
 export const PackageOfferScalarFieldEnum = {
@@ -1712,6 +1799,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const JsonNullValueInput = {
@@ -1830,6 +1925,20 @@ export type ListEnumAttendanceStatusFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'PackageType'
  */
 export type EnumPackageTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PackageType'>
@@ -1882,20 +1991,6 @@ export type EnumPackageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'PackageStatus[]'
  */
 export type ListEnumPackageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PackageStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2028,6 +2123,7 @@ export type GlobalOmitConfig = {
   attendance?: Prisma.AttendanceOmit
   homeContent?: Prisma.HomeContentOmit
   homeBanner?: Prisma.HomeBannerOmit
+  studioSettings?: Prisma.StudioSettingsOmit
   packageOffer?: Prisma.PackageOfferOmit
   pendingPurchase?: Prisma.PendingPurchaseOmit
   package?: Prisma.PackageOmit

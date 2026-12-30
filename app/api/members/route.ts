@@ -6,7 +6,8 @@ import { supabase } from "@/lib/supabase";
 import { authenticateRequest, resolveAuthenticatedMember } from "@/lib/auth/member-request";
 import { isStandaloneMode } from "@/lib/auth/mode";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { LEVEL_THRESHOLDS } from "@/lib/levels";
+import { TIER_LEVEL } from "@/lib/levels";
+import { getStudioSettings } from "@/lib/settings/server";
 import {
     createSessionToken,
     SESSION_COOKIE_NAME,
@@ -170,13 +171,12 @@ export async function POST(request: NextRequest) {
     }
 }
 export async function PATCH(request: NextRequest) {
-    // Members may only record which level celebrations they've seen.
+    // Members may only record which level celebrations and milestone cards they've seen.
     // classesAttended and level are set server-side (check-in) and never by the member.
-    const updateSchema = z
-        .object({
-            celebratedLevels: z.array(z.enum(["CAT", "TIGER", "LEOPARD"])).max(3),
-        })
-        .strict();
+    const updateSchema = z.union([
+        z.strictObject({ celebratedLevels: z.array(z.enum(["CAT", "TIGER", "LEOPARD"])).max(3) }),
+        z.strictObject({ seenMilestone: z.enum(["first_step", "steady"]) }),
+    ]);
 
     const result = await resolveAuthenticatedMember(request);
     if (!result.ok) {
@@ -192,10 +192,26 @@ export async function PATCH(request: NextRequest) {
                 { status: 400 },
             );
         }
+        if ("seenMilestone" in parsed.data) {
+            const seenMilestones = [
+                ...new Set([...result.member.seenMilestones, parsed.data.seenMilestone]),
+            ];
+            const member = await prisma.member.update({
+                where: { id: result.member.id },
+                data: { seenMilestones },
+            });
+            return NextResponse.json({ member });
+        }
+
         // Only levels the member has actually reached can be marked as celebrated.
-        const reached = new Set(
-            LEVEL_THRESHOLDS.filter((t) => result.member.classesAttended >= t.at).map((t) => t.level),
-        );
+        // Past celebrations stay valid even if the admin has since raised a threshold.
+        const { memberLevels } = await getStudioSettings();
+        const reached = new Set([
+            ...memberLevels
+                .filter((tier) => result.member.classesAttended >= tier.at)
+                .map((tier) => TIER_LEVEL[tier.code]),
+            ...result.member.celebratedLevels,
+        ]);
         const celebratedLevels = [...new Set(parsed.data.celebratedLevels)];
         if (celebratedLevels.some((level) => !reached.has(level))) {
             return NextResponse.json({ error: "Level not reached yet" }, { status: 400 });

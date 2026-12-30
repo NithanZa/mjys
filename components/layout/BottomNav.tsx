@@ -1,52 +1,49 @@
 "use client";
 
 import { cn } from "@/lib/cn";
+import { NAV_LABELS, type NavKey } from "@/lib/settings/schema";
+import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 interface NavItem {
+    key: NavKey;
     href: string;
-    label: string;
-    image: string;
     match: (pathname: string) => boolean;
 }
 
 const items: NavItem[] = [
     {
+        key: "home",
         href: "/",
-        label: "Home",
-        image: "/tigers/nav-home.jpg",
         match: (p) => p === "/",
     },
     {
+        key: "book",
         href: "/book",
-        label: "Book Classes",
-        image: "/tigers/nav-book.jpg",
         match: (p) => p.startsWith("/book"),
     },
     {
+        key: "promotion",
         href: "/promotion",
-        label: "Promotion",
-        image: "/tigers/LINE_ALBUM_tiger_260719_12.jpg",
         match: (p) => p.startsWith("/promotion"),
     },
     {
+        key: "about",
         href: "/about",
-        label: "About Mitr",
-        image: "/tigers/LINE_ALBUM_tiger_260719_13.jpg",
         match: (p) => p.startsWith("/about") || p.startsWith("/instructors"),
     },
     {
+        key: "profile",
         href: "/profile",
-        label: "Profile",
-        image: "/tigers/LINE_ALBUM_tiger_260719_14.jpg",
         match: (p) => p.startsWith("/profile"),
     },
 ];
 
 export function BottomNav() {
     const pathname = usePathname();
+    const { settings } = useStudioSettings();
 
     return (
         <nav
@@ -82,15 +79,15 @@ export function BottomNav() {
                                     )}
                                 >
                                     <Image
-                                        src={item.image}
-                                        alt={item.label}
+                                        src={settings.navIcons[item.key]}
+                                        alt={NAV_LABELS[item.key]}
                                         fill
                                         sizes="24px"
                                         className="object-cover"
                                     />
                                 </div>
                                 <span className="font-sans text-overline font-medium">
-                                    {item.label}
+                                    {NAV_LABELS[item.key]}
                                 </span>
                             </Link>
                         </li>

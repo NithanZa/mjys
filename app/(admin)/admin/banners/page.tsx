@@ -14,6 +14,7 @@ import {
     EyeOff,
 } from "lucide-react";
 import Cropper, { type Area } from "react-easy-crop";
+import { getCroppedImg } from "@/lib/crop-image";
 
 interface HomeBanner {
     id: string;
@@ -27,49 +28,6 @@ interface HomeBanner {
 
 function isExternal(href: string) {
     return /^https?:\/\//i.test(href);
-}
-
-async function getCroppedImg(
-    imageSrc: string,
-    pixelCrop: Area,
-): Promise<Blob> {
-    const image = new Image();
-    image.crossOrigin = "anonymous";
-    image.src = imageSrc;
-    await new Promise((resolve, reject) => {
-        image.onload = resolve;
-        image.onerror = reject;
-    });
-
-    // Cap output at 1200px wide to keep file size reasonable
-    const maxW = 1200;
-    const scale = Math.min(1, maxW / pixelCrop.width);
-    const outW = Math.round(pixelCrop.width * scale);
-    const outH = Math.round(pixelCrop.height * scale);
-
-    const canvas = document.createElement("canvas");
-    canvas.width = outW;
-    canvas.height = outH;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("Failed to get canvas context");
-
-    ctx.drawImage(
-        image,
-        pixelCrop.x,
-        pixelCrop.y,
-        pixelCrop.width,
-        pixelCrop.height,
-        0,
-        0,
-        outW,
-        outH,
-    );
-
-    const blob = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob(resolve, "image/jpeg", 0.9),
-    );
-    if (!blob) throw new Error("Failed to export cropped image");
-    return blob;
 }
 
 export default function AdminBannersPage() {
@@ -161,7 +119,7 @@ export default function AdminBannersPage() {
         setUploading(true);
         setFormError("");
         try {
-            const blob = await getCroppedImg(cropSrc, croppedAreaPixels);
+            const blob = await getCroppedImg(cropSrc, croppedAreaPixels, 1200);
             const formData = new FormData();
             formData.append("file", new File([blob], "banner.jpg", { type: "image/jpeg" }));
 

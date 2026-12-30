@@ -8,6 +8,8 @@ import {
 } from "@/components/home";
 import { MilestoneCelebrationCard } from "@/components/rewards";
 import { useMember } from "@/lib/profile/use-member";
+import { celebratedTierCodes, isCelebratedTier } from "@/lib/levels";
+import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { getUnseenUnlockedMilestones } from "@/lib/rewards";
 import { motion } from "motion/react";
 import { useMemo, useCallback, useEffect, useState } from "react";
@@ -35,54 +37,31 @@ const itemVariants = {
 };
 
 export default function HomePage() {
-    const { member, markCelebrated } = useMember();
+    const { member, markCelebrated, markMilestoneSeen } = useMember();
+    const { memberLevels } = useStudioSettings().settings;
     const [banners, setBanners] = useState<HomeBannerDTO[]>([]);
 
     useEffect(() => {
         getHomeBanners().then(setBanners);
     }, []);
 
-    const celebratedNumbers = useMemo<number[]>(() => {
-        if (!member) return [];
-        const nums: number[] = [];
-        if (member.celebratedLevels.includes("TIGER")) nums.push(20);
-        if (member.celebratedLevels.includes("LEOPARD")) nums.push(50);
-        if (member.celebratedLevels.includes("CAT")) nums.push(100);
-        return nums;
-    }, [member]);
-
-    const seenMilestones = useMemo<string[]>(() => {
-        if (!member) return [];
-        const seen: string[] = [];
-        if (celebratedNumbers.includes(20)) seen.push("tiger");
-        if (celebratedNumbers.includes(50)) seen.push("leopard");
-        if (celebratedNumbers.includes(100)) seen.push("century");
-        return seen;
-    }, [member, celebratedNumbers]);
-
     // Show the first unseen unlocked milestone, if any.
     const unseenMilestones = useMemo(() => {
         if (!member) return [];
         return getUnseenUnlockedMilestones(
             member.classesAttended,
-            seenMilestones,
+            [...celebratedTierCodes(member.celebratedLevels), ...member.seenMilestones],
+            memberLevels,
         );
-    }, [member, seenMilestones]);
+    }, [member, memberLevels]);
 
     const nextMilestone = unseenMilestones[0] ?? null;
 
     const handleDismiss = useCallback(async () => {
         if (!nextMilestone) return;
-        const thresholdMap: Record<string, number> = {
-            tiger: 20,
-            leopard: 50,
-            century: 100,
-        };
-        const threshold = thresholdMap[nextMilestone.code];
-        if (threshold) {
-            await markCelebrated(threshold);
-        }
-    }, [nextMilestone, markCelebrated]);
+        if (isCelebratedTier(nextMilestone.code)) await markCelebrated(nextMilestone.code);
+        else await markMilestoneSeen(nextMilestone.code);
+    }, [nextMilestone, markCelebrated, markMilestoneSeen]);
 
     return (
         <>

@@ -5,6 +5,7 @@ export const CACHE_TAGS = {
   instructors: "instructors",
   packageOffers: "package-offers",
   homeBanners: "home-banners",
+  studioSettings: "studio-settings",
   memberStats: "admin-member-stats",
   staffStats: "admin-staff-stats",
 } as const;

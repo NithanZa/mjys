@@ -140,7 +140,7 @@ export async function POST(request: NextRequest) {
                 continue;
             }
             if (!INTENSITIES.includes(intensity)) {
-                rowErrors.push(`Row ${rowNum}: intensity must be A (All Level), B (Basic), or I (Intermediate)`);
+                rowErrors.push(`Row ${rowNum}: intensity must be A, B, or I`);
                 continue;
             }
 

@@ -38,7 +38,7 @@ export interface Milestone {
   code: string;
   name: string;
   description: string;
-  /** Required number of classes attended to unlock. */
+  /** Classes needed to unlock. Level milestones use the level's own count instead (see lib/rewards.ts). */
   classesRequired: number;
   /** Reward copy shown on the milestone card. */
   rewardLabel: string;
@@ -69,7 +69,7 @@ export const MILESTONES: Milestone[] = [
   {
     code: "tiger",
     name: "Tiger Pack",
-    description: "Twenty classes. You earned your stripes.",
+    description: "You earned your stripes.",
     classesRequired: 20,
     rewardLabel: "Free Yin & Sound class",
     ctaHref: "/book",
@@ -78,7 +78,7 @@ export const MILESTONES: Milestone[] = [
   {
     code: "leopard",
     name: "Leopard Path",
-    description: "Fifty classes — your practice radiates.",
+    description: "Your practice radiates.",
     classesRequired: 50,
     rewardLabel: "MiTR-branded mat strap",
     ctaHref: "/contact",
@@ -87,7 +87,7 @@ export const MILESTONES: Milestone[] = [
   {
     code: "century",
     name: "100 Club",
-    description: "One hundred classes. You are MiTR.",
+    description: "You are MiTR.",
     classesRequired: 100,
     rewardLabel: "Custom Tiger Toys figurine",
     ctaHref: "/contact",

@@ -42,6 +42,8 @@ model Member {
   level            Level    @default(CAT)
   // Track which celebrations have been shown so the toast only fires once per threshold.
   celebratedLevels Level[]  @default([])
+  // Codes of the non-level milestone cards (First Step, Steady Practice) dismissed on Home.
+  seenMilestones   String[] @default([])
   // Studio admin on LINE: gets the attendance messages and can open /staff/attendance.
   isAdmin          Boolean  @default(false)
   createdAt        DateTime @default(now())
@@ -166,6 +168,16 @@ model HomeBanner {
   updatedAt DateTime @updatedAt
 
   @@index([sortOrder])
+}
+
+// Studio-wide settings edited at /admin/settings. One row ("singleton").
+// A null column means the defaults in lib/settings/schema.ts.
+model StudioSettings {
+  id           String   @id @default("singleton")
+  memberLevels Json?    // [{ code, label, at }]
+  classLevels  Json?    // { A, B, I } display names
+  navIcons     Json?    // { home?, book?, ... } image URLs
+  updatedAt    DateTime @updatedAt
 }
 
 enum PackageType {

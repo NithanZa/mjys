@@ -1,7 +1,10 @@
+"use client";
+
 import { LevelBadge } from "@/components/profile/LevelBadge";
 import { Avatar } from "@/components/ui/Avatar";
 import { cn } from "@/lib/cn";
 import { getLevel } from "@/lib/levels";
+import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 
 export interface ProfileHeroCardProps {
     displayName: string;
@@ -16,7 +19,7 @@ export function ProfileHeroCard({
     classesAttended,
     className,
 }: ProfileHeroCardProps) {
-    const level = getLevel(classesAttended);
+    const level = getLevel(classesAttended, useStudioSettings().settings.memberLevels);
 
     return (
         <div

@@ -13,6 +13,7 @@ import { PurchasesProvider } from "@/lib/api/purchases";
 import { isStandaloneMode } from "@/lib/auth/mode";
 import { LiffProvider, useLiff } from "@/lib/liff";
 import { MemberProvider, useMember } from "@/lib/profile/use-member";
+import { StudioSettingsProvider, useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { LogIn, Smartphone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
@@ -31,23 +32,26 @@ function isMemberOnly(pathname: string): boolean {
 
 export default function ShellLayout({ children }: { children: ReactNode }) {
   return (
-    <LiffProvider>
-      <MemberProvider>
-        <PurchasesProvider>
-          <BookingsProvider>
-            <ShellLayoutContent>{children}</ShellLayoutContent>
-          </BookingsProvider>
-        </PurchasesProvider>
-      </MemberProvider>
-    </LiffProvider>
+    <StudioSettingsProvider>
+      <LiffProvider>
+        <MemberProvider>
+          <PurchasesProvider>
+            <BookingsProvider>
+              <ShellLayoutContent>{children}</ShellLayoutContent>
+            </BookingsProvider>
+          </PurchasesProvider>
+        </MemberProvider>
+      </LiffProvider>
+    </StudioSettingsProvider>
   );
 }
 
 function ShellLayoutContent({ children }: { children: ReactNode }) {
   const { account, browsingAsGuest, requestSignIn } = useMember();
+  const { ready: settingsReady } = useStudioSettings();
   const pathname = usePathname();
 
-  if (account.kind === "loading") {
+  if (account.kind === "loading" || !settingsReady) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-neutral-bg">
         <LineSpinner label="Connecting to MiTR" />

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { verifyAdmin } from "@/lib/admin-auth";
+import { getLevel } from "@/lib/levels";
+import { getStudioSettings } from "@/lib/settings/server";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +42,6 @@ export async function GET(request: NextRequest) {
         displayName: true,
         email: true,
         phone: true,
-        level: true,
         classesAttended: true,
         createdAt: true,
       },
@@ -53,6 +54,8 @@ export async function GET(request: NextRequest) {
         { status: 404 }
       );
     }
+
+    const { memberLevels } = await getStudioSettings();
 
     // Generate CSV
     const headers = [
@@ -68,7 +71,7 @@ export async function GET(request: NextRequest) {
       `"${member.displayName.replace(/"/g, '""')}"`, // Escape quotes in names
       `"${member.email}"`,
       `"${member.phone}"`,
-      member.level,
+      `"${getLevel(member.classesAttended, memberLevels).label.replace(/"/g, '""')}"`,
       member.classesAttended,
       new Date(member.createdAt).toLocaleDateString(),
     ]);

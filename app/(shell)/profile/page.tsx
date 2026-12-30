@@ -13,7 +13,13 @@ import {
 } from "@/components/profile";
 import { RecentActivityList } from "@/components/rewards";
 import { Button, Card, Modal, Input } from "@/components/ui";
-import { getLevel } from "@/lib/levels";
+import {
+    celebratedTierCodes,
+    getLevel,
+    isCelebratedTier,
+    type MemberTier,
+} from "@/lib/levels";
+import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { useMember } from "@/lib/profile/use-member";
 import { useClassHistory } from "@/lib/profile/use-class-history";
 import { usePurchases } from "@/lib/api/purchases";
@@ -21,15 +27,21 @@ import { LockIcon, LogOut, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-const CELEBRATION_MESSAGES: Record<number, string> = {
-    20: "Welcome to the Tiger pack. You earned it.",
-    50: "Leopard unlocked. Your practice shines.",
-    100: "100 Club. You are the heart of MiTR.",
-};
+function celebrationMessage(tier: MemberTier): string {
+    switch (tier.code) {
+        case "tiger":
+            return `Welcome to the ${tier.label} pack. You earned it.`;
+        case "leopard":
+            return `${tier.label} unlocked. Your practice shines.`;
+        default:
+            return `${tier.label}. You are the heart of MiTR.`;
+    }
+}
 
 export default function ProfilePage() {
     const { member, markCelebrated, reset, deleteAccount } =
         useMember();
+    const { memberLevels } = useStudioSettings().settings;
 
     const handleLogout = async () => {
         await reset();
@@ -55,30 +67,24 @@ export default function ProfilePage() {
         }
     };
 
-    // Map DB celebratedLevels strings (Level enum) back to celebration thresholds
-    const celebratedNumbers = useMemo<number[]>(() => {
-        if (!member) return [];
-        const nums: number[] = [];
-        if (member.celebratedLevels.includes("TIGER")) nums.push(20);
-        if (member.celebratedLevels.includes("LEOPARD")) nums.push(50);
-        if (member.celebratedLevels.includes("CAT")) nums.push(100);
-        return nums;
-    }, [member]);
-
     // Derive the active celebration from member state — no useEffect needed.
-    const pendingCelebration = useMemo<number | null>(() => {
+    const pendingCelebration = useMemo<MemberTier | null>(() => {
         if (!member) return null;
+        const celebrated: string[] = celebratedTierCodes(member.celebratedLevels);
         return (
-            [20, 50, 100].find(
-                (t) =>
-                    member.classesAttended >= t &&
-                    !celebratedNumbers.includes(t),
+            memberLevels.find(
+                (tier) =>
+                    isCelebratedTier(tier.code) &&
+                    member.classesAttended >= tier.at &&
+                    !celebrated.includes(tier.code),
             ) ?? null
         );
-    }, [member, celebratedNumbers]);
+    }, [member, memberLevels]);
 
     function dismissCelebration() {
-        if (pendingCelebration !== null) markCelebrated(pendingCelebration);
+        if (pendingCelebration && isCelebratedTier(pendingCelebration.code)) {
+            markCelebrated(pendingCelebration.code);
+        }
     }
 
     const nextBooking = useMemo(() => {
@@ -106,7 +112,7 @@ export default function ProfilePage() {
         return null;
     }
 
-    const level = getLevel(member.classesAttended);
+    const level = getLevel(member.classesAttended, memberLevels);
 
     return (
         <>
@@ -226,13 +232,8 @@ export default function ProfilePage() {
 
             <CelebrationToast
                 open={pendingCelebration !== null}
-                threshold={pendingCelebration}
-                message={
-                    pendingCelebration !== null
-                        ? (CELEBRATION_MESSAGES[pendingCelebration] ??
-                          "Keep going.")
-                        : ""
-                }
+                threshold={pendingCelebration?.at ?? null}
+                message={pendingCelebration ? celebrationMessage(pendingCelebration) : ""}
                 onClose={dismissCelebration}
             />
 

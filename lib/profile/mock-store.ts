@@ -8,7 +8,7 @@
 // backend pass lands. Shape is kept close to the planned Prisma `Member`.
 
 import { useCallback, useSyncExternalStore } from "react";
-import { newlyCrossedThresholds, type Level } from "@/lib/levels";
+import { type Level } from "@/lib/levels";
 
 const STORAGE_KEY = "mjys.member.v1";
 const CHANGE_EVENT = "mjys:member-changed";

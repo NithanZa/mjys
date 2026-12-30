@@ -5,6 +5,7 @@ import { format, parseISO } from "date-fns";
 import { toZonedTime } from "date-fns-tz";
 import { STUDIO_TZ } from "@/lib/dates";
 import { getLevel } from "@/lib/levels";
+import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { cn } from "@/lib/cn";
 import { Button, Card, Badge, Sheet, Modal, Input, Sparkline } from "@/components/ui";
 import {
@@ -117,6 +118,7 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
 
     // Bulk actions state
     const [selectedMemberIds, setSelectedMemberIds] = useState<Set<string>>(new Set());
+    const { memberLevels } = useStudioSettings().settings;
     const [levelFilter, setLevelFilter] = useState<"" | "CAT" | "TIGER" | "LEOPARD">("");
     const [statusFilter, setStatusFilter] = useState<"" | "active" | "inactive" | "expiring">("");
     const [bulkGrantModalOpen, setBulkGrantModalOpen] = useState(false);
@@ -437,9 +439,9 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
                         className="h-9 px-3 rounded-sm bg-neutral-bg border border-neutral-line text-neutral-text focus-visible:outline-primary-500 text-body-sm"
                     >
                         <option value="">All Levels</option>
-                        <option value="CAT">Cat</option>
-                        <option value="TIGER">Tiger</option>
-                        <option value="LEOPARD">Leopard</option>
+                        <option value="CAT">{memberLevels[0].label}</option>
+                        <option value="TIGER">{memberLevels[1].label}</option>
+                        <option value="LEOPARD">{memberLevels[2].label} and above</option>
                     </select>
 
                     <select
@@ -533,7 +535,7 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
                             <tbody className="divide-y divide-neutral-line">
                                 {filteredMembers.map((member) => {
                                     const createdLocal = toZonedTime(parseISO(member.createdAt), STUDIO_TZ);
-                                    const levelInfo = getLevel(member.classesAttended);
+                                    const levelInfo = getLevel(member.classesAttended, memberLevels);
                                     const isSelected = selectedMemberIds.has(member.id);
                                     return (
                                         <tr key={member.id} className={`hover:bg-neutral-bg/50 transition-colors ${isSelected ? "bg-primary-50" : ""}`}>
@@ -666,27 +668,27 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
                                     Current Tier Level
                                 </span>
                                 <h3 className="font-display text-h3 font-bold text-neutral-ink mt-0.5">
-                                    {getLevel(selectedMember.classesAttended).label}
+                                    {getLevel(selectedMember.classesAttended, memberLevels).label}
                                 </h3>
                                 <p className="text-caption text-neutral-text-2 mt-1">
                                     Progress: {selectedMember.classesAttended} classes attended total.
-                                    {getLevel(selectedMember.classesAttended).next && (
-                                        <span> Only {getLevel(selectedMember.classesAttended).remaining} left to reach next rank!</span>
+                                    {getLevel(selectedMember.classesAttended, memberLevels).next && (
+                                        <span> Only {getLevel(selectedMember.classesAttended, memberLevels).remaining} left to reach next rank!</span>
                                     )}
                                 </p>
-                                {getLevel(selectedMember.classesAttended).next ? (
+                                {getLevel(selectedMember.classesAttended, memberLevels).next ? (
                                     <div className="mt-3 flex flex-col gap-1.5">
                                         <div className="flex justify-between text-caption">
-                                            <span className="font-medium text-neutral-text-2">Progress to {getLevel(selectedMember.classesAttended).next!.label}</span>
+                                            <span className="font-medium text-neutral-text-2">Progress to {getLevel(selectedMember.classesAttended, memberLevels).next!.label}</span>
                                             <span className="font-semibold text-primary-700">
-                                                {Math.round(getLevel(selectedMember.classesAttended).progress * 100)}%
+                                                {Math.round(getLevel(selectedMember.classesAttended, memberLevels).progress * 100)}%
                                             </span>
                                         </div>
                                         <div className="w-full h-2 bg-primary-200 rounded-full overflow-hidden">
                                             <div
                                                 className="h-full bg-primary-600 transition-all duration-300"
                                                 style={{
-                                                    width: `${Math.min(100, getLevel(selectedMember.classesAttended).progress * 100)}%`,
+                                                    width: `${Math.min(100, getLevel(selectedMember.classesAttended, memberLevels).progress * 100)}%`,
                                                 }}
                                             />
                                         </div>

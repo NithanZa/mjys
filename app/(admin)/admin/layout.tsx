@@ -18,13 +18,19 @@ import {
     Shield,
     UserCog,
     Image as ImageIcon,
+    SlidersHorizontal,
 } from "lucide-react";
+import { StudioSettingsProvider } from "@/lib/settings/use-studio-settings";
 
-export default function AdminLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+    return (
+        <StudioSettingsProvider>
+            <AdminShell>{children}</AdminShell>
+        </StudioSettingsProvider>
+    );
+}
+
+function AdminShell({ children }: { children: React.ReactNode }) {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [desktopSidebarCollapsed, setDesktopSidebarCollapsed] = useState(false);
     const [desktopSidebarHovered, setDesktopSidebarHovered] = useState(false);
@@ -67,6 +73,7 @@ export default function AdminLayout({
         { name: "Staff Directory", href: "/admin/staff", icon: UserCog },
         { name: "Members Directory", href: "/admin/members", icon: Users },
         { name: "QR Scanner", href: "/admin/scanner", icon: Scan },
+        { name: "Levels & Icons", href: "/admin/settings", icon: SlidersHorizontal },
     ];
 
     return (
