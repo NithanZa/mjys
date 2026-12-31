@@ -6,14 +6,25 @@ import { resolveStudioSettings, type StudioSettings } from "@/lib/settings/schem
 
 export const STUDIO_SETTINGS_ID = "singleton";
 
+function findRow(db: Prisma.TransactionClient) {
+    return db.studioSettings.findUnique({ where: { id: STUDIO_SETTINGS_ID } });
+}
+
 export async function getStudioSettings(
     db: Prisma.TransactionClient = prisma,
 ): Promise<StudioSettings> {
-    const row = await db.studioSettings.findUnique({ where: { id: STUDIO_SETTINGS_ID } });
-    return resolveStudioSettings(row);
+    return resolveStudioSettings(await findRow(db));
 }
 
-export const getCachedStudioSettings = unstable_cache(() => getStudioSettings(), ["studio-settings"], {
+const getCachedRow = unstable_cache(() => findRow(prisma), ["studio-settings-row"], {
     revalidate: 3 * 60,
     tags: [CACHE_TAGS.studioSettings],
 });
+
+/**
+ * Caches the stored row, not the resolved settings: the cache outlives a deploy,
+ * so new code must be able to read what old code cached.
+ */
+export async function getCachedStudioSettings(): Promise<StudioSettings> {
+    return resolveStudioSettings(await getCachedRow());
+}
