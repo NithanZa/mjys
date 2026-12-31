@@ -27,7 +27,7 @@ import {
   readBookPreferences,
   writeBookPreferences,
 } from "@/lib/cache/client-preferences";
-import { INTENSITIES } from "@/lib/intensity";
+import { isClassLevel } from "@/lib/intensity";
 import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { useBookings } from "@/lib/api/bookings";
 import { useAttendeesPreviews } from "@/lib/api/attendees";
@@ -59,7 +59,9 @@ export default function BookPage() {
   const [selected, setSelected] = useState<Date | null>(null);
   const [instructorId, setInstructorId] = useState<string>("all");
   const [classType, setClassType] = useState<string>("all");
-  const [intensity, setIntensity] = useState<string>("all");
+  const [chosenIntensity, setIntensity] = useState<string>("all");
+  // A remembered filter can name a level that has since been removed.
+  const intensity = isClassLevel(chosenIntensity, classLevels) ? chosenIntensity : "all";
   const [onlyAvailable, setOnlyAvailable] = useState<boolean>(false);
   const [visibleMonth, setVisibleMonth] = useState(today);
   const [calendarInitialMonth, setCalendarInitialMonth] = useState(today);
@@ -504,9 +506,9 @@ export default function BookPage() {
                 className="w-full h-8 px-2 rounded-md bg-neutral-bg border border-neutral-line/30 text-body-sm font-sans text-neutral-text-2 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-shadow outline-none"
               >
                 <option value="all">All Intensities</option>
-                {INTENSITIES.map((code) => (
+                {classLevels.map(({ code, label }) => (
                   <option key={code} value={code}>
-                    {classLevels[code]}
+                    {label}
                   </option>
                 ))}
               </select>

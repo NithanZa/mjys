@@ -12,7 +12,6 @@ import {
     useState,
     type ReactNode,
 } from "react";
-import { CELEBRATION_MARKER, type CelebratedTierCode, type Level } from "@/lib/levels";
 
 export interface Member {
     id: string;
@@ -27,8 +26,6 @@ export interface Member {
     address: string;
     tocAccepted: boolean;
     classesAttended: number;
-    level: Level;
-    celebratedLevels: Level[];
     seenMilestones: string[];
     isAdmin: boolean;
     createdAt: string;
@@ -72,8 +69,7 @@ export interface UseMemberResult {
         email: string;
         password?: string;
     }) => Promise<Member>;
-    markCelebrated: (tier: CelebratedTierCode) => Promise<void>;
-    /** Dismiss a milestone card that isn't tied to a level. */
+    /** Dismiss a milestone card or level celebration, by milestone or level code. */
     markMilestoneSeen: (code: string) => Promise<void>;
     /** Set the "Who's going" opt-out and/or acknowledge its notice. Throws on failure. */
     updateAttendeePrivacy: (body: AttendeePrivacyUpdate) => Promise<void>;
@@ -223,29 +219,6 @@ function useMemberState(): UseMemberResult {
 
     const member = account.kind === "member" ? account.member : null;
 
-    const markCelebrated = useCallback(
-        async (tier: CelebratedTierCode) => {
-            if (!member) return;
-            const nextCelebrated = [...member.celebratedLevels, CELEBRATION_MARKER[tier]];
-
-            try {
-                const res = await fetch("/api/members", {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ celebratedLevels: nextCelebrated }),
-                });
-
-                if (!res.ok) throw new Error("Failed to update celebration");
-
-                const data = await res.json();
-                setMember(data.member);
-            } catch (err) {
-                console.error("Failed to mark celebrated:", err);
-            }
-        },
-        [member, setMember],
-    );
-
     const markMilestoneSeen = useCallback(
         async (code: string) => {
             try {
@@ -334,7 +307,6 @@ function useMemberState(): UseMemberResult {
         requestSignIn,
         register,
         login,
-        markCelebrated,
         markMilestoneSeen,
         updateAttendeePrivacy,
         reset,

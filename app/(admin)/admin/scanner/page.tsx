@@ -34,7 +34,6 @@ interface Member {
   email: string | null;
   phone: string | null;
   classesAttended: number;
-  level: string;
 }
 
 interface CheckInResponse {

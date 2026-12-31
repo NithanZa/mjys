@@ -104,12 +104,11 @@ async function main() {
         classesAttended: Math.floor(rand() * 70),
     }));
     for (const m of members) {
-        const level = m.classesAttended >= 50 ? "LEOPARD" : m.classesAttended >= 20 ? "TIGER" : "CAT";
         await prisma.member.create({
             data: {
                 id: m.id, lineUserId: `Udemo${String(m.id).padStart(28, "0")}`, displayName: `${m.name} Demo`,
                 email: `demo${m.id.slice(9)}@example.com`, phone: "0800000000", dob: "1995-01-01", address: "Demo",
-                tocAccepted: true, classesAttended: m.classesAttended, level,
+                tocAccepted: true, classesAttended: m.classesAttended,
                 showInAttendeeList: m.showInAttendeeList, attendeeListNoticeAt: m.noticed ? now : null,
             },
         });

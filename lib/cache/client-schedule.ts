@@ -31,7 +31,7 @@ function isStoredOccurrence(value: unknown): value is StoredOccurrence {
     typeof occurrence.name === "string" &&
     typeof occurrence.description === "string" &&
     typeof occurrence.tagline === "string" &&
-    ["A", "B", "I"].includes(String(occurrence.intensity)) &&
+    typeof occurrence.intensity === "string" &&
     typeof occurrence.isSpecial === "boolean" &&
     typeof occurrence.isCancelled === "boolean" &&
     (occurrence.specialPriceTHB === null ||

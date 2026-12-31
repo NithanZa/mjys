@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { decodeMemberPassSecure } from "@/lib/qr";
 import { applyOutcome } from "@/lib/attendance/mark";
-import { getLevel } from "@/lib/levels";
+import { newlyReachedTiers } from "@/lib/levels";
 import { getStudioSettings } from "@/lib/settings/server";
 import { studioToday } from "@/lib/dates";
 import { addDays } from "date-fns";
@@ -90,15 +90,18 @@ export async function POST(request: NextRequest) {
                 checkedInAt: new Date(),
             });
 
+            const newTier = newlyReachedTiers(
+                member.classesAttended,
+                marked.member.classesAttended,
+                memberLevels,
+            ).at(-1);
+
             return {
                 member: marked.member,
                 booking: marked.attendance,
                 classOccurrence: booking.classOccurrence,
                 unlockedMilestones: marked.unlockedMilestones,
-                newLevelCrossed:
-                    marked.member.level !== member.level
-                        ? getLevel(marked.member.classesAttended, memberLevels).label
-                        : null,
+                newLevelCrossed: newTier?.label ?? null,
             };
         });
 

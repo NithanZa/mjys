@@ -28,7 +28,6 @@ interface Member {
     email: string;
     phone: string;
     classesAttended: number;
-    level: "CAT" | "TIGER" | "LEOPARD";
     isAdmin: boolean;
     createdAt: string;
     lastCheckedInAt?: string | null;
@@ -119,7 +118,7 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
     // Bulk actions state
     const [selectedMemberIds, setSelectedMemberIds] = useState<Set<string>>(new Set());
     const { memberLevels } = useStudioSettings().settings;
-    const [levelFilter, setLevelFilter] = useState<"" | "CAT" | "TIGER" | "LEOPARD">("");
+    const [levelFilter, setLevelFilter] = useState("");
     const [statusFilter, setStatusFilter] = useState<"" | "active" | "inactive" | "expiring">("");
     const [bulkGrantModalOpen, setBulkGrantModalOpen] = useState(false);
     const [bulkGrantOfferId, setBulkGrantOfferId] = useState("");
@@ -396,7 +395,7 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
 
     // Filter members based on active filters
     const filteredMembers = members.filter((member) => {
-        if (levelFilter && member.level !== levelFilter) return false;
+        if (levelFilter && getLevel(member.classesAttended, memberLevels).code !== levelFilter) return false;
         if (statusFilter && member.riskStatus !== statusFilter) return false;
         return true;
     });
@@ -435,13 +434,13 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
                 <div className="flex gap-3 items-center flex-wrap">
                     <select
                         value={levelFilter}
-                        onChange={(e) => setLevelFilter(e.target.value as typeof levelFilter)}
+                        onChange={(e) => setLevelFilter(e.target.value)}
                         className="h-9 px-3 rounded-sm bg-neutral-bg border border-neutral-line text-neutral-text focus-visible:outline-primary-500 text-body-sm"
                     >
                         <option value="">All Levels</option>
-                        <option value="CAT">{memberLevels[0].label}</option>
-                        <option value="TIGER">{memberLevels[1].label}</option>
-                        <option value="LEOPARD">{memberLevels[2].label} and above</option>
+                        {memberLevels.map((tier) => (
+                            <option key={tier.code} value={tier.code}>{tier.label}</option>
+                        ))}
                     </select>
 
                     <select
@@ -569,9 +568,9 @@ export function MembersDirectoryTab({ onLoading }: MembersDirectoryTabProps) {
                                             <td className="p-4">
                                                 <Badge
                                                     tone={
-                                                        member.level === "CAT"
+                                                        levelInfo.tone === "base"
                                                             ? "neutral"
-                                                            : member.level === "TIGER"
+                                                            : levelInfo.tone === "mid"
                                                               ? "primary"
                                                               : "accent"
                                                     }

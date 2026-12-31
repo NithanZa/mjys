@@ -13,7 +13,7 @@ export interface ClassOccurrenceBase {
     name: string;
     description: string;
     tagline: string;
-    intensity: "A" | "B" | "I";
+    intensity: string;
     isSpecial: boolean;
     isCancelled: boolean;
     specialPriceTHB: number | null;

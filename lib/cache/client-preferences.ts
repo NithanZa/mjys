@@ -53,7 +53,7 @@ export function readBookPreferences(): BookPreferences | null {
     typeof value.instructorId !== "string" ||
     value.instructorId.length > 128 ||
     !["all", "regular", "special"].includes(value.classType) ||
-    !["all", "A", "B", "I"].includes(value.intensity) ||
+    typeof value.intensity !== "string" ||
     typeof value.onlyAvailable !== "boolean" ||
     (value.selectedDate !== null &&
       !isReasonableDate(value.selectedDate, 3))

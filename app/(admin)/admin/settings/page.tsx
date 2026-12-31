@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Cropper, { type Area } from "react-easy-crop";
-import { Loader, RotateCcw, SlidersHorizontal, Upload } from "lucide-react";
+import { Loader, Plus, RotateCcw, SlidersHorizontal, Trash2, Upload } from "lucide-react";
 import { Button, Card, Input, Modal } from "@/components/ui";
 import { getCroppedImg } from "@/lib/crop-image";
-import { INTENSITIES, type IntensityLabels } from "@/lib/intensity";
+import type { ClassLevel } from "@/lib/intensity";
 import type { MemberTier } from "@/lib/levels";
 import {
     DEFAULT_NAV_ICONS,
@@ -22,8 +22,10 @@ const ICON_SIZE = 256;
 
 type SaveBody =
     | { memberLevels: MemberTier[] }
-    | { classLevels: IntensityLabels }
+    | { classLevels: ClassLevel[]; moveTo: Record<string, string> }
     | { navIcon: { key: NavKey; url: string | null } };
+
+type Save = (body: SaveBody) => Promise<StudioSettings>;
 
 function errorMessage(error: unknown): string {
     return error instanceof Error ? error.message : "Something went wrong.";
@@ -47,7 +49,7 @@ export default function AdminSettingsPage() {
             .catch((error) => setLoadError(errorMessage(error)));
     }, []);
 
-    async function save(body: SaveBody) {
+    async function save(body: SaveBody): Promise<StudioSettings> {
         const res = await fetch("/api/admin/settings", {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
@@ -56,6 +58,7 @@ export default function AdminSettingsPage() {
         const data = await readJson<{ settings: StudioSettings }>(res, "Failed to save.");
         setSettings(data.settings);
         update(data.settings);
+        return data.settings;
     }
 
     return (
@@ -123,7 +126,7 @@ function SettingsForm({
 
     return (
         <Card>
-            <form onSubmit={handleSubmit} onChange={() => setSaved(false)} className="flex flex-col gap-4">
+            <form onSubmit={handleSubmit} onChange={() => setSaved(false)} onClick={() => setSaved(false)} className="flex flex-col gap-4">
                 <div>
                     <h2 className="font-display text-h3 font-semibold text-neutral-ink">{title}</h2>
                     <p className="text-body-sm text-neutral-text-2">{description}</p>
@@ -141,31 +144,81 @@ function SettingsForm({
     );
 }
 
-function MemberLevelsForm({
-    initial,
-    onSave,
+function AddLevelButton({ onClick }: { onClick: () => void }) {
+    return (
+        <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="self-start"
+            leftIcon={<Plus className="h-4 w-4" />}
+            onClick={onClick}
+        >
+            Add level
+        </Button>
+    );
+}
+
+function RemoveLevelButton({
+    label,
+    disabled,
+    onClick,
 }: {
-    initial: MemberTier[];
-    onSave: (body: SaveBody) => Promise<void>;
+    label: string;
+    disabled: boolean;
+    onClick: () => void;
 }) {
-    // Counts stay as text while typing so a field can be cleared.
-    const [rows, setRows] = useState(() => initial.map((tier) => ({ ...tier, at: String(tier.at) })));
+    return (
+        <button
+            type="button"
+            aria-label={`Remove ${label || "new level"}`}
+            title="Remove"
+            disabled={disabled}
+            onClick={onClick}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-sm text-error-fg hover:bg-error-bg/20 disabled:pointer-events-none disabled:opacity-30"
+        >
+            <Trash2 className="h-4 w-4" strokeWidth={1.75} />
+        </button>
+    );
+}
+
+/** Counts stay as text while typing so a field can be cleared. */
+function toMemberRows(tiers: MemberTier[]) {
+    return tiers.map((tier) => ({ ...tier, at: String(tier.at) }));
+}
+
+function MemberLevelsForm({ initial, onSave }: { initial: MemberTier[]; onSave: Save }) {
+    const [rows, setRows] = useState(() => toMemberRows(initial));
 
     function change(index: number, patch: { label?: string; at?: string }) {
         setRows((prev) => prev.map((row, i) => (i === index ? { ...row, ...patch } : row)));
     }
 
+    function remove(index: number) {
+        setRows((prev) =>
+            prev
+                .filter((_, i) => i !== index)
+                // Whoever is first is where new members start.
+                .map((row, i) => (i === 0 ? { ...row, at: "0" } : row)),
+        );
+    }
+
+    async function submit() {
+        const memberLevels = rows
+            .map((row) => ({ ...row, at: Number(row.at) }))
+            .sort((a, b) => a.at - b.at);
+        setRows(toMemberRows((await onSave({ memberLevels })).memberLevels));
+    }
+
     return (
         <SettingsForm
             title="Member levels"
-            description="Members move up as they attend classes. Changing a class count updates every member's level."
-            onSubmit={() =>
-                onSave({ memberLevels: rows.map((row) => ({ ...row, at: parseInt(row.at, 10) })) })
-            }
+            description="Members move up as they attend classes. Saving applies to everyone right away, and levels are put in order of class count."
+            onSubmit={submit}
         >
-            <div className="grid grid-cols-[1fr_7rem] items-center gap-x-3 gap-y-2">
+            <div className="grid grid-cols-[1fr_6rem_2.75rem] items-center gap-x-2 gap-y-2">
                 <span className="text-caption font-medium text-neutral-text-2">Name</span>
-                <span className="text-caption font-medium text-neutral-text-2">From classes</span>
+                <span className="col-span-2 text-caption font-medium text-neutral-text-2">From classes</span>
                 {rows.map((row, i) => (
                     <div key={row.code} className="contents">
                         <Input
@@ -185,42 +238,135 @@ function MemberLevelsForm({
                             disabled={i === 0}
                             onChange={(e) => change(i, { at: e.target.value })}
                         />
-                    </div>
-                ))}
-            </div>
-        </SettingsForm>
-    );
-}
-
-function ClassLevelsForm({
-    initial,
-    onSave,
-}: {
-    initial: IntensityLabels;
-    onSave: (body: SaveBody) => Promise<void>;
-}) {
-    const [labels, setLabels] = useState(initial);
-
-    return (
-        <SettingsForm
-            title="Class levels"
-            description="The names shown on classes. The letter codes used in CSV files stay the same."
-            onSubmit={() => onSave({ classLevels: labels })}
-        >
-            <div className="flex flex-col gap-2">
-                {INTENSITIES.map((code) => (
-                    <div key={code} className="flex items-center gap-3">
-                        <span className="w-6 text-center font-semibold text-neutral-text-2">{code}</span>
-                        <Input
-                            aria-label={`Class level ${code} name`}
-                            value={labels[code]}
-                            maxLength={30}
-                            required
-                            onChange={(e) => setLabels((prev) => ({ ...prev, [code]: e.target.value }))}
+                        <RemoveLevelButton
+                            label={row.label}
+                            disabled={rows.length === 1}
+                            onClick={() => remove(i)}
                         />
                     </div>
                 ))}
             </div>
+            <AddLevelButton
+                onClick={() =>
+                    setRows((prev) => [...prev, { code: `level-${crypto.randomUUID()}`.slice(0, 40), label: "", at: "" }])
+                }
+            />
+        </SettingsForm>
+    );
+}
+
+interface ClassLevelRow extends ClassLevel {
+    /** React key: a new level's code changes while it is typed. */
+    id: string;
+    /** Classes may already use a saved level's code, so it can't be edited. */
+    saved: boolean;
+}
+
+function toClassRows(levels: ClassLevel[]): ClassLevelRow[] {
+    return levels.map((level) => ({ ...level, id: level.code, saved: true }));
+}
+
+function ClassLevelsForm({ initial, onSave }: { initial: ClassLevel[]; onSave: Save }) {
+    const [rows, setRows] = useState(() => toClassRows(initial));
+    const [removed, setRemoved] = useState<(ClassLevelRow & { moveToId: string })[]>([]);
+
+    function change(id: string, patch: Partial<ClassLevel>) {
+        setRows((prev) => prev.map((row) => (row.id === id ? { ...row, ...patch } : row)));
+    }
+
+    function remove(row: ClassLevelRow) {
+        setRows((prev) => prev.filter((r) => r.id !== row.id));
+        if (row.saved) setRemoved((prev) => [...prev, { ...row, moveToId: "" }]);
+    }
+
+    function undo(level: ClassLevelRow) {
+        setRemoved((prev) => prev.filter((r) => r.id !== level.id));
+        const { id, code, label, saved } = level;
+        setRows((prev) => [...prev, { id, code, label, saved }]);
+    }
+
+    async function submit() {
+        const moveTo: Record<string, string> = {};
+        for (const level of removed) {
+            const target = rows.find((row) => row.id === level.moveToId);
+            if (target) moveTo[level.code] = target.code;
+        }
+        const { classLevels } = await onSave({
+            classLevels: rows.map(({ code, label }) => ({ code, label })),
+            moveTo,
+        });
+        setRows(toClassRows(classLevels));
+        setRemoved([]);
+    }
+
+    return (
+        <SettingsForm
+            title="Class levels"
+            description="The names shown on classes. The short code is what CSV files use, and can't change once saved."
+            onSubmit={submit}
+        >
+            <div className="grid grid-cols-[4.5rem_1fr_2.75rem] items-center gap-2">
+                <span className="text-caption font-medium text-neutral-text-2">Code</span>
+                <span className="col-span-2 text-caption font-medium text-neutral-text-2">Name</span>
+                {rows.map((row, i) => (
+                    <div key={row.id} className="contents">
+                        <Input
+                            aria-label={`Class level ${i + 1} code`}
+                            value={row.code}
+                            maxLength={3}
+                            pattern="[A-Z0-9]{1,3}"
+                            title="1 to 3 letters or numbers"
+                            required
+                            disabled={row.saved}
+                            onChange={(e) => change(row.id, { code: e.target.value.toUpperCase() })}
+                        />
+                        <Input
+                            aria-label={`Class level ${i + 1} name`}
+                            value={row.label}
+                            maxLength={30}
+                            required
+                            onChange={(e) => change(row.id, { label: e.target.value })}
+                        />
+                        <RemoveLevelButton
+                            label={row.label}
+                            disabled={rows.length === 1}
+                            onClick={() => remove(row)}
+                        />
+                    </div>
+                ))}
+            </div>
+            <AddLevelButton
+                onClick={() =>
+                    setRows((prev) => [...prev, { id: crypto.randomUUID(), code: "", label: "", saved: false }])
+                }
+            />
+            {removed.map((level) => (
+                <div
+                    key={level.id}
+                    className="flex flex-wrap items-center gap-2 rounded-sm border border-neutral-line p-3 text-body-sm text-neutral-text-2"
+                >
+                    <label htmlFor={`move-${level.id}`} className="flex-1">
+                        Removing <strong className="text-neutral-ink">{level.label}</strong>. Move its classes to:
+                    </label>
+                    <select
+                        id={`move-${level.id}`}
+                        value={rows.some((row) => row.id === level.moveToId) ? level.moveToId : ""}
+                        required
+                        onChange={(e) =>
+                            setRemoved((prev) =>
+                                prev.map((r) => (r.id === level.id ? { ...r, moveToId: e.target.value } : r)),
+                            )
+                        }
+                        className="h-9 rounded-sm border border-neutral-line bg-neutral-card px-2 text-neutral-text focus-visible:outline-primary-500"
+                    >
+                        <option value="">Choose a level</option>
+                        {rows.map((row) => (
+                            <option key={row.id} value={row.id}>{row.label || row.code || "New level"}</option>
+                        ))}
+                    </select>
+                    <Button type="button" variant="ghost" size="sm" onClick={() => undo(level)}>Undo</Button>
+                </div>
+            ))}
         </SettingsForm>
     );
 }
@@ -230,7 +376,7 @@ function NavIconsSection({
     onSave,
 }: {
     icons: NavIcons;
-    onSave: (body: SaveBody) => Promise<void>;
+    onSave: Save;
 }) {
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [editing, setEditing] = useState<NavKey | null>(null);
@@ -313,7 +459,7 @@ function NavIconsSection({
                                 disabled={busy}
                                 aria-label={`Reset ${NAV_LABELS[key]} picture`}
                                 leftIcon={<RotateCcw className="h-4 w-4" />}
-                                onClick={() => run(() => onSave({ navIcon: { key, url: null } }))}
+                                onClick={() => run(async () => void (await onSave({ navIcon: { key, url: null } })))}
                             >
                                 Reset
                             </Button>

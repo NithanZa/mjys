@@ -388,8 +388,6 @@ export async function DELETE(
                     where: { id },
                     data: {
                         classesAttended: 0,
-                        level: "CAT",
-                        celebratedLevels: [],
                         seenMilestones: [],
                     },
                 }),

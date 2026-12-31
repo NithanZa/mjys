@@ -48,9 +48,9 @@ export function ProfileHeroCard({
                     )}
                     <div className="mt-2">
                         <LevelBadge
-                            level={level.level}
+                            tone={level.tone}
                             label={level.label}
-                            isCentury={level.isCentury}
+                            isTop={level.isTop}
                             size="sm"
                         />
                     </div>

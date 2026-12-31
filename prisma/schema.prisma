@@ -39,10 +39,10 @@ model Member {
   address          String
   tocAccepted      Boolean  @default(false)
   classesAttended  Int      @default(0)
+  // Unused: levels are worked out from classesAttended (lib/levels.ts). Drop both in a later migration.
   level            Level    @default(CAT)
-  // Track which celebrations have been shown so the toast only fires once per threshold.
   celebratedLevels Level[]  @default([])
-  // Codes of the non-level milestone cards (First Step, Steady Practice) dismissed on Home.
+  // Codes of the milestone cards and level celebrations the member has dismissed.
   seenMilestones   String[] @default([])
   // Studio admin on LINE: gets the attendance messages and can open /staff/attendance.
   isAdmin          Boolean  @default(false)
@@ -86,7 +86,7 @@ model ClassOccurrence {
   name         String
   description  String
   tagline      String
-  intensity    String   // "A" (All Level) | "B" (Basic) | "I" (Intermediate)
+  intensity    String   // Class level code, e.g. "A". The list is StudioSettings.classLevels.
   isSpecial    Boolean  @default(false)
   isCancelled  Boolean  @default(false)
   specialPriceTHB Int?  // Required & positive when isSpecial is true; null for normal classes
@@ -175,7 +175,7 @@ model HomeBanner {
 model StudioSettings {
   id           String   @id @default("singleton")
   memberLevels Json?    // [{ code, label, at }]
-  classLevels  Json?    // { A, B, I } display names
+  classLevels  Json?    // [{ code, label }]
   navIcons     Json?    // { home?, book?, ... } image URLs
   updatedAt    DateTime @updatedAt
 }

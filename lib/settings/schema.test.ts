@@ -2,7 +2,7 @@ import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { DEFAULT_MEMBER_TIERS, getLevel, newlyReachedTiers, type MemberTier } from "@/lib/levels";
 import { getUnseenUnlockedMilestones } from "@/lib/rewards";
-import { DEFAULT_STUDIO_SETTINGS, memberLevelsSchema, resolveStudioSettings } from "./schema";
+import { classLevelsSchema, DEFAULT_STUDIO_SETTINGS, memberLevelsSchema, resolveStudioSettings } from "./schema";
 
 function tiers(...at: number[]): MemberTier[] {
     return DEFAULT_MEMBER_TIERS.map((tier, i) => ({ ...tier, at: at[i] }));
@@ -13,14 +13,22 @@ describe("memberLevelsSchema", () => {
         assert.equal(memberLevelsSchema.safeParse(tiers(0, 5, 10, 15)).success, true);
     });
 
+    test("accepts added and removed levels", () => {
+        const [cat] = tiers(0, 5, 10, 15);
+        assert.equal(memberLevelsSchema.safeParse([cat]).success, true);
+        assert.equal(
+            memberLevelsSchema.safeParse([cat, { code: "level-1a", label: "Lion", at: 3 }]).success,
+            true,
+        );
+    });
+
     for (const [name, value] of [
         ["not starting at 0", tiers(1, 5, 10, 15)],
         ["equal counts", tiers(0, 5, 5, 15)],
         ["descending counts", tiers(0, 20, 10, 30)],
         ["fractions", tiers(0, 5.5, 10, 15)],
-        ["a missing level", tiers(0, 5, 10, 15).slice(0, 3)],
         ["an empty list", []],
-        ["reordered levels", tiers(0, 5, 10, 15).map((t, i, all) => ({ ...t, code: all[3 - i].code }))],
+        ["repeated ids", tiers(0, 5, 10, 15).map((t) => ({ ...t, code: "cat" }))],
         ["a blank name", tiers(0, 5, 10, 15).map((t) => ({ ...t, label: "  " }))],
     ] as const) {
         test(`rejects ${name}`, () => {
@@ -29,7 +37,33 @@ describe("memberLevelsSchema", () => {
     }
 });
 
+describe("classLevelsSchema", () => {
+    for (const [name, value, ok] of [
+        ["an added level", [{ code: "A", label: "All" }, { code: "ADV", label: "Advanced" }], true],
+        ["a repeated code", [{ code: "A", label: "All" }, { code: "A", label: "Again" }], false],
+        ["a lowercase code", [{ code: "a", label: "All" }], false],
+        ["an empty list", [], false],
+    ] as const) {
+        test(`${ok ? "accepts" : "rejects"} ${name}`, () => {
+            assert.equal(classLevelsSchema.safeParse(value).success, ok);
+        });
+    }
+});
+
 describe("resolveStudioSettings", () => {
+    test("reads class levels saved in the first format", () => {
+        const { classLevels } = resolveStudioSettings({
+            memberLevels: null,
+            classLevels: { A: "All", B: "Gentle", I: "Mid" },
+            navIcons: null,
+        });
+        assert.deepEqual(classLevels, [
+            { code: "A", label: "All" },
+            { code: "B", label: "Gentle" },
+            { code: "I", label: "Mid" },
+        ]);
+    });
+
     test("uses defaults without a row or with unreadable values", () => {
         assert.deepEqual(resolveStudioSettings(null), DEFAULT_STUDIO_SETTINGS);
         assert.deepEqual(
@@ -59,6 +93,22 @@ describe("levels with edited class counts", () => {
         const info = getLevel(6, edited);
         assert.equal(info.remaining, 4);
         assert.equal(info.progress, 0.2);
+    });
+
+    test("removed and starting levels have no milestone; added ones have none either", () => {
+        const [, tiger, leopard] = edited;
+        const added = { code: "level-1", label: "Lion", at: 7 };
+        const unseen = getUnseenUnlockedMilestones(50, ["first_step", "steady"], [
+            { ...tiger, at: 0 },
+            added,
+            leopard,
+        ]);
+        assert.deepEqual(unseen.map((m) => m.code), ["leopard"]);
+    });
+
+    test("a single level has no next level and isn't marked as the top", () => {
+        const info = getLevel(40, [edited[0]]);
+        assert.deepEqual([info.next, info.isTop, info.progress, info.tone], [null, false, 1, "base"]);
     });
 
     test("newlyReachedTiers reports only the tier just reached", () => {

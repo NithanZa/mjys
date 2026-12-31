@@ -11,6 +11,7 @@ import { formatTime } from "@/lib/dates";
 import type { OccurrenceView } from "@/lib/api/classes";
 import type { AttendeesPreview } from "@/lib/api/attendees";
 import { formatGoingCaption } from "@/lib/attendees/format";
+import { classLevelLabel } from "@/lib/intensity";
 import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import Link from "next/link";
 
@@ -25,10 +26,8 @@ export interface ClassCardProps {
   className?: string;
 }
 
-const intensityTone: Record<
-  OccurrenceView["intensity"],
-  "neutral" | "accent" | "primary"
-> = {
+/** Added levels use the neutral tone. */
+const intensityTone: Record<string, "neutral" | "accent" | "primary"> = {
   B: "accent",
   A: "primary",
   I: "neutral",
@@ -68,7 +67,7 @@ export function ClassCard({
               </span>
             )}
           </div>
-          <Badge tone={intensityTone[intensity]}>{classLevels[intensity]}</Badge>
+          <Badge tone={intensityTone[intensity] ?? "neutral"}>{classLevelLabel(intensity, classLevels)}</Badge>
         </div>
 
         <div className="flex items-center gap-2">
