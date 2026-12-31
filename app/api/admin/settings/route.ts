@@ -3,7 +3,7 @@ import { z } from "zod";
 import { verifyAdmin } from "@/lib/admin-auth";
 import { CACHE_TAGS, expireCacheTags } from "@/lib/cache/tags";
 import { prisma } from "@/lib/db";
-import { TIER_LEVEL } from "@/lib/levels";
+import { classLevelLabel, isClassLevel } from "@/lib/intensity";
 import {
     classLevelsSchema,
     memberLevelsSchema,
@@ -19,12 +19,19 @@ export const dynamic = "force-dynamic";
 
 const updateSchema = z.union([
     z.strictObject({ memberLevels: memberLevelsSchema }),
-    z.strictObject({ classLevels: classLevelsSchema }),
+    // `moveTo` maps each removed level's code to the level its classes get instead.
+    z.strictObject({
+        classLevels: classLevelsSchema,
+        moveTo: z.record(z.string(), z.string()).optional(),
+    }),
     // A null url goes back to the built-in image.
     z.strictObject({
         navIcon: z.strictObject({ key: z.enum(NAV_KEYS), url: z.string().nullable() }),
     }),
 ]);
+
+/** A problem the admin can fix; its message is shown to them. */
+class SettingsError extends Error {}
 
 /** GET /api/admin/settings: current settings, uncached. */
 export async function GET(request: NextRequest) {
@@ -42,7 +49,7 @@ export async function GET(request: NextRequest) {
 /**
  * PATCH /api/admin/settings
  * Updates one section: memberLevels, classLevels or a single navIcon.
- * Changing memberLevels also re-files every member under the new class counts.
+ * Removing a class level moves its classes to the level named in `moveTo`.
  */
 export async function PATCH(request: NextRequest) {
     const authError = await verifyAdmin(request);
@@ -62,13 +69,13 @@ export async function PATCH(request: NextRequest) {
     try {
         const { row, replacedUrl } = await prisma.$transaction(async (tx) => {
             const where = { id: STUDIO_SETTINGS_ID };
+            await tx.studioSettings.upsert({ where, update: {}, create: where });
+            // Lock the row so two saves can't work from the same old values.
+            await tx.$queryRaw`SELECT id FROM "StudioSettings" WHERE id = ${STUDIO_SETTINGS_ID} FOR UPDATE`;
+            const current = await tx.studioSettings.findUniqueOrThrow({ where });
 
             if ("navIcon" in input) {
                 const { key, url } = input.navIcon;
-                await tx.studioSettings.upsert({ where, update: {}, create: where });
-                // Lock the row so two icon saves can't overwrite each other.
-                await tx.$queryRaw`SELECT id FROM "StudioSettings" WHERE id = ${STUDIO_SETTINGS_ID} FOR UPDATE`;
-                const current = await tx.studioSettings.findUniqueOrThrow({ where });
                 const navIcons = { ...storedNavIconsSchema.safeParse(current.navIcons).data };
                 const previous = navIcons[key];
                 if (url) navIcons[key] = url;
@@ -77,26 +84,30 @@ export async function PATCH(request: NextRequest) {
                 return { row, replacedUrl: previous !== url ? previous : undefined };
             }
 
-            const row = await tx.studioSettings.upsert({
-                where,
-                update: input,
-                create: { ...where, ...input },
-            });
-
-            if ("memberLevels" in input) {
-                const [, tiger, leopard] = input.memberLevels;
-                const bands = [
-                    { level: TIER_LEVEL.cat, classesAttended: { lt: tiger.at } },
-                    { level: TIER_LEVEL.tiger, classesAttended: { gte: tiger.at, lt: leopard.at } },
-                    { level: TIER_LEVEL.leopard, classesAttended: { gte: leopard.at } },
-                ];
-                for (const { level, classesAttended } of bands) {
-                    await tx.member.updateMany({
-                        where: { classesAttended, level: { not: level } },
-                        data: { level },
-                    });
+            if ("classLevels" in input) {
+                const { classLevels, moveTo } = input;
+                const saved = resolveStudioSettings(current).classLevels;
+                for (const { code } of saved.filter((level) => !isClassLevel(level.code, classLevels))) {
+                    const target = moveTo?.[code];
+                    if (isClassLevel(target, classLevels)) {
+                        await tx.classOccurrence.updateMany({
+                            where: { intensity: code },
+                            data: { intensity: target },
+                        });
+                    } else if ((await tx.classOccurrence.count({ where: { intensity: code } })) > 0) {
+                        throw new SettingsError(
+                            `Choose which level the ${classLevelLabel(code, saved)} classes should move to.`,
+                        );
+                    }
                 }
+                const row = await tx.studioSettings.update({ where, data: { classLevels } });
+                return { row, replacedUrl: undefined };
             }
+
+            const row = await tx.studioSettings.update({
+                where,
+                data: { memberLevels: input.memberLevels },
+            });
             return { row, replacedUrl: undefined };
         });
 
@@ -107,9 +118,13 @@ export async function PATCH(request: NextRequest) {
             if (error) console.error("[api-admin-settings-patch] Failed to delete old image:", error);
         }
 
-        expireCacheTags(CACHE_TAGS.studioSettings, CACHE_TAGS.memberStats);
+        expireCacheTags(CACHE_TAGS.studioSettings);
+        if ("classLevels" in input) expireCacheTags(CACHE_TAGS.classes);
         return NextResponse.json({ settings: resolveStudioSettings(row) });
     } catch (error) {
+        if (error instanceof SettingsError) {
+            return NextResponse.json({ error: error.message }, { status: 400 });
+        }
         console.error("[api-admin-settings-patch] Error saving settings:", error);
         return NextResponse.json({ error: "Failed to save settings" }, { status: 500 });
     }

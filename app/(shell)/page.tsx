@@ -8,7 +8,6 @@ import {
 } from "@/components/home";
 import { MilestoneCelebrationCard } from "@/components/rewards";
 import { useMember } from "@/lib/profile/use-member";
-import { celebratedTierCodes, isCelebratedTier } from "@/lib/levels";
 import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { getUnseenUnlockedMilestones } from "@/lib/rewards";
 import { motion } from "motion/react";
@@ -37,7 +36,7 @@ const itemVariants = {
 };
 
 export default function HomePage() {
-    const { member, markCelebrated, markMilestoneSeen } = useMember();
+    const { member, markMilestoneSeen } = useMember();
     const { memberLevels } = useStudioSettings().settings;
     const [banners, setBanners] = useState<HomeBannerDTO[]>([]);
 
@@ -50,7 +49,7 @@ export default function HomePage() {
         if (!member) return [];
         return getUnseenUnlockedMilestones(
             member.classesAttended,
-            [...celebratedTierCodes(member.celebratedLevels), ...member.seenMilestones],
+            member.seenMilestones,
             memberLevels,
         );
     }, [member, memberLevels]);
@@ -58,10 +57,8 @@ export default function HomePage() {
     const nextMilestone = unseenMilestones[0] ?? null;
 
     const handleDismiss = useCallback(async () => {
-        if (!nextMilestone) return;
-        if (isCelebratedTier(nextMilestone.code)) await markCelebrated(nextMilestone.code);
-        else await markMilestoneSeen(nextMilestone.code);
-    }, [nextMilestone, markCelebrated, markMilestoneSeen]);
+        if (nextMilestone) await markMilestoneSeen(nextMilestone.code);
+    }, [nextMilestone, markMilestoneSeen]);
 
     return (
         <>

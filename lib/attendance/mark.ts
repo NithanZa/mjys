@@ -1,10 +1,10 @@
 // The one place that records whether a booked member came to class, used by the
 // QR scanner, the staff attendance page and the 72-hour auto-mark. Keeps the
-// member's class count, level, milestones and pack balance in step.
+// member's class count, milestones and pack balance in step.
 
 import type { Prisma } from "@/generated/prisma/client";
 import { outcomeOf, type AttendanceOutcome } from "@/lib/attendance/plan";
-import { getLevel, newlyReachedTiers } from "@/lib/levels";
+import { newlyReachedTiers } from "@/lib/levels";
 import { syncLotStatus } from "@/lib/packages/balance";
 import { getStudioSettings } from "@/lib/settings/server";
 
@@ -99,17 +99,17 @@ export async function applyOutcome(
     const { memberLevels } = await getStudioSettings(tx);
     const updatedMember = await tx.member.update({
         where: { id: memberId },
-        data: { classesAttended: after, level: getLevel(after, memberLevels).level },
+        data: { classesAttended: after },
     });
 
-    const lost = newlyReachedTiers(after, before, memberLevels).map((tier): string => tier.code);
+    const lost = newlyReachedTiers(after, before, memberLevels).map((tier) => tier.code);
     if (lost.length > 0) {
         await tx.memberMilestone.deleteMany({
             where: { memberId, redeemedAt: null, milestone: { code: { in: lost } } },
         });
     }
 
-    const gained = newlyReachedTiers(before, after, memberLevels).map((tier): string => tier.code);
+    const gained = newlyReachedTiers(before, after, memberLevels).map((tier) => tier.code);
     const unlocked =
         gained.length === 0
             ? []

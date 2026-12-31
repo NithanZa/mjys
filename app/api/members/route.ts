@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { authenticateRequest, resolveAuthenticatedMember } from "@/lib/auth/member-request";
 import { isStandaloneMode } from "@/lib/auth/mode";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { TIER_LEVEL } from "@/lib/levels";
+import { getMilestoneStatuses } from "@/lib/rewards";
 import { getStudioSettings } from "@/lib/settings/server";
 import {
     createSessionToken,
@@ -172,11 +172,8 @@ export async function POST(request: NextRequest) {
 }
 export async function PATCH(request: NextRequest) {
     // Members may only record which level celebrations and milestone cards they've seen.
-    // classesAttended and level are set server-side (check-in) and never by the member.
-    const updateSchema = z.union([
-        z.strictObject({ celebratedLevels: z.array(z.enum(["CAT", "TIGER", "LEOPARD"])).max(3) }),
-        z.strictObject({ seenMilestone: z.enum(["first_step", "steady"]) }),
-    ]);
+    // classesAttended is set server-side (check-in) and never by the member.
+    const updateSchema = z.strictObject({ seenMilestone: z.string().min(1).max(40) });
 
     const result = await resolveAuthenticatedMember(request);
     if (!result.ok) {
@@ -192,33 +189,21 @@ export async function PATCH(request: NextRequest) {
                 { status: 400 },
             );
         }
-        if ("seenMilestone" in parsed.data) {
-            const seenMilestones = [
-                ...new Set([...result.member.seenMilestones, parsed.data.seenMilestone]),
-            ];
-            const member = await prisma.member.update({
-                where: { id: result.member.id },
-                data: { seenMilestones },
-            });
-            return NextResponse.json({ member });
-        }
-
-        // Only levels the member has actually reached can be marked as celebrated.
-        // Past celebrations stay valid even if the admin has since raised a threshold.
+        // Only something the member has actually reached can be marked as seen.
+        const { seenMilestone } = parsed.data;
+        const { classesAttended } = result.member;
         const { memberLevels } = await getStudioSettings();
-        const reached = new Set([
-            ...memberLevels
-                .filter((tier) => result.member.classesAttended >= tier.at)
-                .map((tier) => TIER_LEVEL[tier.code]),
-            ...result.member.celebratedLevels,
-        ]);
-        const celebratedLevels = [...new Set(parsed.data.celebratedLevels)];
-        if (celebratedLevels.some((level) => !reached.has(level))) {
-            return NextResponse.json({ error: "Level not reached yet" }, { status: 400 });
+        const reached =
+            memberLevels.some((tier) => tier.code === seenMilestone && classesAttended >= tier.at) ||
+            getMilestoneStatuses(classesAttended, memberLevels).some(
+                (status) => status.unlocked && status.milestone.code === seenMilestone,
+            );
+        if (!reached) {
+            return NextResponse.json({ error: "Not reached yet" }, { status: 400 });
         }
         const member = await prisma.member.update({
             where: { id: result.member.id },
-            data: { celebratedLevels },
+            data: { seenMilestones: [...new Set([...result.member.seenMilestones, seenMilestone])] },
         });
         return NextResponse.json({ member });
     } catch (error) {

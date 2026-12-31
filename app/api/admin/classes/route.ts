@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { parseISO } from "date-fns";
 import { verifyAdmin } from "@/lib/admin-auth";
+import { isClassLevel } from "@/lib/intensity";
+import { getStudioSettings } from "@/lib/settings/server";
 import { CACHE_TAGS, expireCacheTags } from "@/lib/cache/tags";
 
 export const dynamic = "force-dynamic";
@@ -34,6 +36,12 @@ export async function POST(request: NextRequest) {
             );
         }
 
+        const { classLevels } = await getStudioSettings();
+        const classLevel = intensity ?? classLevels[0].code;
+        if (!isClassLevel(classLevel, classLevels)) {
+            return NextResponse.json({ error: "That class level no longer exists. Reload and pick another." }, { status: 400 });
+        }
+
         // Validate instructor exists
         const instructor = await prisma.instructor.findUnique({ where: { id: instructorId } });
         if (!instructor) {
@@ -45,7 +53,7 @@ export async function POST(request: NextRequest) {
                 name,
                 description: description ?? "",
                 tagline: tagline ?? "",
-                intensity: intensity ?? "A",
+                intensity: classLevel,
                 isSpecial: Boolean(isSpecial),
                 specialPriceTHB: parsedSpecialPrice,
                 instructorId,

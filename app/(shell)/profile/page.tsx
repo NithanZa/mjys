@@ -13,12 +13,7 @@ import {
 } from "@/components/profile";
 import { RecentActivityList } from "@/components/rewards";
 import { Button, Card, Modal, Input } from "@/components/ui";
-import {
-    celebratedTierCodes,
-    getLevel,
-    isCelebratedTier,
-    type MemberTier,
-} from "@/lib/levels";
+import { getLevel, type MemberTier } from "@/lib/levels";
 import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { useMember } from "@/lib/profile/use-member";
 import { useClassHistory } from "@/lib/profile/use-class-history";
@@ -33,13 +28,15 @@ function celebrationMessage(tier: MemberTier): string {
             return `Welcome to the ${tier.label} pack. You earned it.`;
         case "leopard":
             return `${tier.label} unlocked. Your practice shines.`;
-        default:
+        case "century":
             return `${tier.label}. You are the heart of MiTR.`;
+        default:
+            return `You reached ${tier.label}. Keep going.`;
     }
 }
 
 export default function ProfilePage() {
-    const { member, markCelebrated, reset, deleteAccount } =
+    const { member, markMilestoneSeen, reset, deleteAccount } =
         useMember();
     const { memberLevels } = useStudioSettings().settings;
 
@@ -70,21 +67,18 @@ export default function ProfilePage() {
     // Derive the active celebration from member state — no useEffect needed.
     const pendingCelebration = useMemo<MemberTier | null>(() => {
         if (!member) return null;
-        const celebrated: string[] = celebratedTierCodes(member.celebratedLevels);
         return (
             memberLevels.find(
                 (tier) =>
-                    isCelebratedTier(tier.code) &&
+                    tier.at > 0 &&
                     member.classesAttended >= tier.at &&
-                    !celebrated.includes(tier.code),
+                    !member.seenMilestones.includes(tier.code),
             ) ?? null
         );
     }, [member, memberLevels]);
 
     function dismissCelebration() {
-        if (pendingCelebration && isCelebratedTier(pendingCelebration.code)) {
-            markCelebrated(pendingCelebration.code);
-        }
+        if (pendingCelebration) markMilestoneSeen(pendingCelebration.code);
     }
 
     const nextBooking = useMemo(() => {

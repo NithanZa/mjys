@@ -8,7 +8,6 @@
 // backend pass lands. Shape is kept close to the planned Prisma `Member`.
 
 import { useCallback, useSyncExternalStore } from "react";
-import { type Level } from "@/lib/levels";
 
 const STORAGE_KEY = "mjys.member.v1";
 const CHANGE_EVENT = "mjys:member-changed";
@@ -23,7 +22,6 @@ export interface MockMember {
     address: string;
     tocAccepted: boolean;
     classesAttended: number;
-    level: Level;
     celebrated: number[];
     /** Milestone codes already shown on the Home celebration card. */
     seenMilestones: string[];
@@ -117,7 +115,6 @@ export function useMockMember(): UseMockMemberResult {
             address: input.address,
             tocAccepted: input.tocAccepted,
             classesAttended: 0,
-            level: "CAT",
             celebrated: [],
             seenMilestones: [],
             createdAt: now,

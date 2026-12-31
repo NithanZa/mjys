@@ -31,7 +31,7 @@ import {
     UserPlus,
     X,
 } from "lucide-react";
-import { INTENSITIES, intensityLabel } from "@/lib/intensity";
+import { classLevelLabel, isClassLevel } from "@/lib/intensity";
 import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import {
     readAdminCalendarPreferences,
@@ -112,7 +112,8 @@ export default function AdminCalendarPage() {
     const [formName, setFormName] = useState("");
     const [formDescription, setFormDescription] = useState("");
     const [formTagline, setFormTagline] = useState("");
-    const [formIntensity, setFormIntensity] = useState("A");
+    const [chosenIntensity, setFormIntensity] = useState("");
+    const formIntensity = isClassLevel(chosenIntensity, classLevels) ? chosenIntensity : classLevels[0].code;
     const [formIsSpecial, setFormIsSpecial] = useState(false);
     const [formSpecialPrice, setFormSpecialPrice] = useState("");
     const [formInstructorId, setFormInstructorId] = useState("");
@@ -130,7 +131,7 @@ export default function AdminCalendarPage() {
     const [editName, setEditName] = useState("");
     const [editDescription, setEditDescription] = useState("");
     const [editTagline, setEditTagline] = useState("");
-    const [editIntensity, setEditIntensity] = useState("A");
+    const [editIntensity, setEditIntensity] = useState("");
     const [editIsSpecial, setEditIsSpecial] = useState(false);
     const [editSpecialPrice, setEditSpecialPrice] = useState("");
     const [submittingEdit, setSubmittingEdit] = useState(false);
@@ -370,7 +371,7 @@ export default function AdminCalendarPage() {
                 setFormName("");
                 setFormDescription("");
                 setFormTagline("");
-                setFormIntensity("A");
+                setFormIntensity("");
                 setFormIsSpecial(false);
                 setFormSpecialPrice("");
                 setFormInstructorId("");
@@ -1195,9 +1196,9 @@ export default function AdminCalendarPage() {
                                 onChange={(e) => setFormIntensity(e.target.value)}
                                 className="w-full h-11 px-3 rounded-sm bg-neutral-card border border-neutral-line text-neutral-text focus-visible:outline-primary-500"
                             >
-                                {INTENSITIES.map((code) => (
+                                {classLevels.map(({ code, label }) => (
                                     <option key={code} value={code}>
-                                        {classLevels[code]} ({code})
+                                        {label} ({code})
                                     </option>
                                 ))}
                             </select>
@@ -1353,7 +1354,7 @@ export default function AdminCalendarPage() {
                                     </Badge>
                                 )}
                                 <Badge tone="neutral" className="text-caption font-medium">
-                                    {intensityLabel(selectedOcc.intensity, classLevels)} Intensity
+                                    {classLevelLabel(selectedOcc.intensity, classLevels)} Intensity
                                 </Badge>
                                 {selectedOcc.isSpecial && (
                                     <Badge tone="primary" className="text-caption font-medium">
@@ -1415,9 +1416,9 @@ export default function AdminCalendarPage() {
                                         onChange={(e) => setEditIntensity(e.target.value)}
                                         className="w-full h-11 px-3 rounded-sm bg-neutral-card border border-neutral-line text-neutral-text focus-visible:outline-primary-500"
                                     >
-                                        {INTENSITIES.map((code) => (
+                                        {classLevels.map(({ code, label }) => (
                                             <option key={code} value={code}>
-                                                {classLevels[code]} ({code})
+                                                {label} ({code})
                                             </option>
                                         ))}
                                     </select>

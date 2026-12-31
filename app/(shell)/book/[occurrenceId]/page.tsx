@@ -5,6 +5,7 @@ import { BookButton, PaidSpecialClassContactModal, SlotsRemaining, WhosGoing } f
 import { Avatar, Badge, Button, Card, EmptyState } from "@/components/ui";
 import { formatDateLong, formatTime } from "@/lib/dates";
 import { fetchOccurrence, OccurrenceView } from "@/lib/api/classes";
+import { classLevelLabel } from "@/lib/intensity";
 import { useStudioSettings } from "@/lib/settings/use-studio-settings";
 import { useBookings } from "@/lib/api/bookings";
 import { useOccurrenceAttendees } from "@/lib/api/attendees";
@@ -120,7 +121,7 @@ export default function ClassDetailPage({ params }: ClassDetailPageProps) {
             <h1 className="font-display text-display font-semibold text-neutral-ink">
               {name}
             </h1>
-            <Badge tone="primary">{classLevels[intensity]}</Badge>
+            <Badge tone="primary">{classLevelLabel(intensity, classLevels)}</Badge>
           </div>
           <p className="font-sans text-body text-neutral-text-2">
             {tagline}

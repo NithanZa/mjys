@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { parseISO } from "date-fns";
 import { verifyAdmin } from "@/lib/admin-auth";
+import { isClassLevel } from "@/lib/intensity";
+import { getStudioSettings } from "@/lib/settings/server";
 import { usableLotsWhere } from "@/lib/packages/balance";
 import { CACHE_TAGS, expireCacheTags } from "@/lib/cache/tags";
 
@@ -142,7 +144,11 @@ export async function PATCH(
         if (tagline !== undefined) {
             updateData.tagline = tagline;
         }
-        if (intensity !== undefined) {
+        if (intensity !== undefined && intensity !== existing.intensity) {
+            const { classLevels } = await getStudioSettings();
+            if (!isClassLevel(intensity, classLevels)) {
+                return NextResponse.json({ error: "That class level no longer exists. Reload and pick another." }, { status: 400 });
+            }
             updateData.intensity = intensity;
         }
         // Resolve the final isSpecial/specialPriceTHB state (falling back to the

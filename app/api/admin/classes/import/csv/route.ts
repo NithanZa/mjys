@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { verifyAdmin } from "@/lib/admin-auth";
+import { isClassLevel } from "@/lib/intensity";
+import { getStudioSettings } from "@/lib/settings/server";
 import Papa from "papaparse";
 import { CACHE_TAGS, expireCacheTags } from "@/lib/cache/tags";
 
@@ -19,7 +21,6 @@ const REQUIRED_HEADERS = [
     "capacity",
 ];
 
-const INTENSITIES = ["A", "B", "I"];
 
 export async function POST(request: NextRequest) {
     const authError = await verifyAdmin(request);
@@ -87,6 +88,7 @@ export async function POST(request: NextRequest) {
             capacity: number;
         }[] = [];
         const rowErrors: string[] = [];
+        const { classLevels } = await getStudioSettings();
 
         for (let i = 0; i < data.length; i++) {
             const row = data[i];
@@ -98,7 +100,7 @@ export async function POST(request: NextRequest) {
             const durationMin = parseInt(row.durationMin, 10);
             const capacity = parseInt(row.capacity, 10);
             const isSpecial = ["true", "1", "yes"].includes(row.isSpecial?.trim().toLowerCase());
-            const intensity = row.intensity?.trim() || "A";
+            const intensity = row.intensity?.trim() || classLevels[0].code;
             const instructorName = (row.instructorName ?? "").trim();
 
             // Parse optional specialPriceTHB. A special class with no price is
@@ -139,8 +141,8 @@ export async function POST(request: NextRequest) {
                 rowErrors.push(`Row ${rowNum}: capacity must be a number >= 1`);
                 continue;
             }
-            if (!INTENSITIES.includes(intensity)) {
-                rowErrors.push(`Row ${rowNum}: intensity must be A, B, or I`);
+            if (!isClassLevel(intensity, classLevels)) {
+                rowErrors.push(`Row ${rowNum}: intensity must be one of ${classLevels.map((level) => level.code).join(", ")}`);
                 continue;
             }
 

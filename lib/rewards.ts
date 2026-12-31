@@ -33,17 +33,16 @@ export function countEarnedParts(classesAttended: number): number {
   return getToyPartStatuses(classesAttended).filter((p) => p.earned).length;
 }
 
-/** Milestones with level ones (tiger, leopard, century) following the editable member levels. */
+/** Milestones, with the built-in level ones (tiger, leopard, century) following the editable levels. */
 function currentMilestones(tiers: MemberTier[]): Milestone[] {
-  return MILESTONES.map((milestone) => {
+  return MILESTONES.flatMap((milestone) => {
+    const builtIn = DEFAULT_MEMBER_TIERS.find((t) => t.code === milestone.code);
+    if (!builtIn) return [milestone];
     const tier = tiers.find((t) => t.code === milestone.code);
-    if (!tier) return milestone;
-    const renamed = tier.label !== DEFAULT_MEMBER_TIERS.find((t) => t.code === tier.code)?.label;
-    return {
-      ...milestone,
-      name: renamed ? tier.label : milestone.name,
-      classesRequired: tier.at,
-    };
+    // Gone if the level was removed, or became the starting level everyone has.
+    if (!tier || tier.at === 0) return [];
+    const name = tier.label === builtIn.label ? milestone.name : tier.label;
+    return [{ ...milestone, name, classesRequired: tier.at }];
   });
 }
 

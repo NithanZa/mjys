@@ -1,15 +1,9 @@
-// Member levels. The four tiers are fixed; their names and class counts are
-// edited at /admin/settings, so callers pass in the current tiers.
-
-export type Level = "CAT" | "TIGER" | "LEOPARD";
-
-export const TIER_CODES = ["cat", "tiger", "leopard", "century"] as const;
-export type TierCode = (typeof TIER_CODES)[number];
-/** Tiers that trigger a one-time celebration. */
-export type CelebratedTierCode = Exclude<TierCode, "cat">;
+// Member levels, worked out from classes attended. Admins add, remove, rename and
+// re-threshold them at /admin/settings, so callers pass in the current tiers.
 
 export interface MemberTier {
-  code: TierCode;
+  /** Stable id. Built-in tiers share theirs with a milestone (see lib/rewards.ts). */
+  code: string;
   label: string;
   /** Classes attended needed to reach this tier. */
   at: number;
@@ -23,37 +17,15 @@ export const DEFAULT_MEMBER_TIERS: MemberTier[] = [
   { code: "century", label: "Leopard ★ 100 Club", at: 100 },
 ];
 
-/** The DB enum has no value for the top tier, so it is stored as LEOPARD. */
-export const TIER_LEVEL: Record<TierCode, Level> = {
-  cat: "CAT",
-  tiger: "TIGER",
-  leopard: "LEOPARD",
-  century: "LEOPARD",
-};
-
-/** `Member.celebratedLevels` value per tier. CAT is never celebrated itself, so it marks the top tier. */
-export const CELEBRATION_MARKER: Record<CelebratedTierCode, Level> = {
-  tiger: "TIGER",
-  leopard: "LEOPARD",
-  century: "CAT",
-};
-
-export function isCelebratedTier(code: string): code is CelebratedTierCode {
-  return code in CELEBRATION_MARKER;
-}
-
-export function celebratedTierCodes(celebratedLevels: Level[]): CelebratedTierCode[] {
-  return (Object.keys(CELEBRATION_MARKER) as CelebratedTierCode[]).filter((code) =>
-    celebratedLevels.includes(CELEBRATION_MARKER[code]),
-  );
-}
+/** How strongly a level's badge is colored. */
+export type LevelTone = "base" | "mid" | "high";
 
 export interface LevelInfo {
-  code: TierCode;
-  level: Level;
+  code: string;
   label: string;
-  /** True on the top tier. */
-  isCentury: boolean;
+  tone: LevelTone;
+  /** True on the highest tier, unless it's the only one. */
+  isTop: boolean;
   /** Next tier above the current one, or null on the top tier. */
   next: MemberTier | null;
   /** Progress within the current band, 0..1. */
@@ -70,9 +42,9 @@ export function getLevel(classesAttended: number, tiers: MemberTier[]): LevelInf
 
   return {
     code: current.code,
-    level: TIER_LEVEL[current.code],
     label: current.label,
-    isCentury: current.code === "century",
+    tone: index === 0 ? "base" : index >= tiers.length / 2 ? "high" : "mid",
+    isTop: !next && index > 0,
     next,
     progress: next ? (safe - current.at) / (next.at - current.at) : 1,
     remaining: next ? next.at - safe : 0,
